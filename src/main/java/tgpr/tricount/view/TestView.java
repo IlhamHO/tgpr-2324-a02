@@ -9,6 +9,7 @@ import tgpr.framework.Margin;
 import tgpr.framework.Spacing;
 import tgpr.tricount.controller.TestController;
 import tgpr.tricount.model.User;
+import tgpr.tricount.model.Security;
 
 import java.util.List;
 
@@ -21,7 +22,7 @@ public class TestView extends DialogWindow {
     private final Label lbl;
 
     public TestView(TestController controller) {
-        super("Test");
+        super(Security.getLoggedUser() + " est connecté(e).");
         setHints(List.of(Hint.EXPANDED));
 
         this.controller = controller;
