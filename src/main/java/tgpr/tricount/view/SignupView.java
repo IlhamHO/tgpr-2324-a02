@@ -45,39 +45,70 @@ public class SignupView extends DialogWindow {
         Panel root = new Panel();
         root.setLayoutManager(new GridLayout(2).setTopMarginSize(2));
 
-        labelMail = new Label("Mail : ").addTo(root).sizeTo(15);
-        txtboxMail = new TextBox(new TerminalSize(30,1)).addTo(root);
+        labelMail = new Label("Mail : ").addTo(root).sizeTo(18);
+        txtboxMail = new TextBox(new TerminalSize(30,1)).addTo(root)/**.setTextChangeListener((txt, byUser) -> validate("mail"))**/;
         new EmptySpace().addTo(root);
         labelErrMail = new Label("").addTo(root).setForegroundColor(TextColor.ANSI.RED);
 
-        labelFullName = new Label("Full Name : ").addTo(root).sizeTo(15);
+        labelFullName = new Label("Full Name : ").addTo(root).sizeTo(18);
         txtboxFullName = new TextBox(new TerminalSize(30,1)).addTo(root);
         new EmptySpace().addTo(root);
         labelErrFullName = new Label("").addTo(root).setForegroundColor(TextColor.ANSI.RED);
 
-        labelIban = new Label("IBAN : ").addTo(root).sizeTo(15);
+        labelIban = new Label("IBAN : ").addTo(root).sizeTo(18);
         txtboxIban = new TextBox(new TerminalSize(30,1)).addTo(root);
         new EmptySpace().addTo(root);
         labelErrIban = new Label("").addTo(root).setForegroundColor(TextColor.ANSI.RED);
 
-        labelPassword = new Label("Password : ").addTo(root).sizeTo(15);
+        labelPassword = new Label("Password : ").addTo(root).sizeTo(18);
         txtboxPassword = new TextBox(new TerminalSize(30,1)).addTo(root).setMask('*');
         new EmptySpace().addTo(root);
         labelErrPassword = new Label("").addTo(root).setForegroundColor(TextColor.ANSI.RED);
 
-        labelPasswordConfirm = new Label("Confirm Password : ").addTo(root).sizeTo(15);
+        labelPasswordConfirm = new Label("Confirm Password : ").addTo(root).sizeTo(18);
         txtboxPasswordConfirm = new TextBox(new TerminalSize(30,1)).addTo(root).setMask('*');
         new EmptySpace().addTo(root);
         labelErrPasswordConfirm = new Label("").addTo(root).setForegroundColor(TextColor.ANSI.RED);
 
         new EmptySpace().addTo(root);
 
-        root.addTo(ver);
-        Panel btns = Panel.horizontalPanel().addTo(ver);
-        btnSignup = new Button("Sign Up").addTo(ver);
-        btnClose = new Button("Close").addTo(ver);
+        Panel btns = Panel.horizontalPanel().setLayoutManager(new GridLayout(2));
+        btnSignup = new Button("Sign Up", this::signup).addTo(btns);
+        btnClose = new Button("Close", this::closeSignup).addTo(btns);
 
+        btns.addTo(root);
+
+        root.addTo(ver);
 
         setComponent(ver);                 //sans ça, rien ne s'affiche
     }
+    private void signup(){
+        controller.signup(
+                txtboxMail.getText(),
+                txtboxFullName.getText(),
+                txtboxIban.getText(),
+                txtboxPassword.getText(),
+                txtboxPasswordConfirm.getText());
+    }
+
+    private void closeSignup(){
+        controller.closeSignup();
+        close();
+    }
+    public void setErrMailLabel(String errTxt){
+        labelErrMail.setText(errTxt);
+    }
+    public void setErrFullName(String errTxt){
+        labelErrFullName.setText(errTxt);
+    }
+    public void setErrIban(String errIban){
+        labelErrIban.setText(errIban);
+    }
+    public void setErrPassword(String errPassword){
+        labelErrPassword.setText(errPassword);
+    }
+    public void setErrPasswordConfirm(String errPasswordConfirm){
+        labelErrPasswordConfirm.setText(errPasswordConfirm);
+    }
+
 }
