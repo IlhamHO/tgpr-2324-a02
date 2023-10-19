@@ -222,4 +222,9 @@ public class User extends Model {
                 new Params("id", id));
         Assert.isTrue(c == 1, "Something went wrong");
     }
+
+    public static boolean checkCredentials(String mail, String password){
+        var user = User.getByMail(mail);
+        return user != null && user.getHashedPassword().equals(Tools.hash(password));
+    }
 }
