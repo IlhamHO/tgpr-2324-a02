@@ -66,4 +66,8 @@ public class LoginController extends Controller{
     public void exit(){
         System.exit(0);
     }
+    public void signup(){
+        System.out.println("Sign up !");
+        Controller.navigateTo(new SignupController());
+    }
 }
