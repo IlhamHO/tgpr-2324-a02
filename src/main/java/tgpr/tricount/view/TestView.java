@@ -1,12 +1,15 @@
 package tgpr.tricount.view;
 
 import com.googlecode.lanterna.TextColor;
+import com.googlecode.lanterna.gui2.Button;
 import com.googlecode.lanterna.gui2.ComboBox;
 import com.googlecode.lanterna.gui2.Label;
 import com.googlecode.lanterna.gui2.Panel;
 import com.googlecode.lanterna.gui2.dialogs.DialogWindow;
+import tgpr.framework.Controller;
 import tgpr.framework.Margin;
 import tgpr.framework.Spacing;
+import tgpr.tricount.controller.AddTricountController;
 import tgpr.tricount.controller.TestController;
 import tgpr.tricount.model.User;
 import tgpr.tricount.model.Security;
@@ -29,6 +32,9 @@ public class TestView extends DialogWindow {
 
         var root = Panel.gridPanel(1, Margin.of(1), Spacing.of(1));
         setComponent(root);
+
+        Button btn = new Button("Create tricount (test)",this::testCreateTricount).addTo(root);
+
 
         cbo1 = new ComboBox<User>()
                 .sizeTo(25)
@@ -108,5 +114,9 @@ public class TestView extends DialogWindow {
         String fullName = cbo2.getSelectedItem();
         if (fullName == null) return null;
         return User.getByFullName(fullName);
+    }
+
+    private void testCreateTricount(){
+        Controller.navigateTo(new AddTricountController());
     }
 }
