@@ -93,7 +93,6 @@ public class SignupView extends DialogWindow {
 
     private void closeSignup(){
         controller.closeSignup();
-        close();
     }
     public void setErrMailLabel(String errTxt){
         labelErrMail.setText(errTxt);

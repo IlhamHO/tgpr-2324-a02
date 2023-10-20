@@ -1,6 +1,7 @@
 package tgpr.tricount.model;
 
 import tgpr.framework.Error;
+import tgpr.framework.Tools;
 
 import java.util.regex.Pattern;
 
@@ -39,6 +40,14 @@ public abstract class UserValidator{
             return new Error("Confirm Password required", User.Fields.ConfirmPassword);
         if(!(password.compareTo(passwordConfirm)==0))
             return new Error("is not the same as password");
+        return Error.NOERROR;
+    }
+
+    public static Error isExistMail(String mail){
+        var user = User.getByMail(mail);
+        if(user != null){
+            return new Error("This mail already exist !", User.Fields.Mail);
+        }
         return Error.NOERROR;
     }
 }
