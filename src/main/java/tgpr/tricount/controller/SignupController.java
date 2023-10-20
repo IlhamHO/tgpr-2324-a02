@@ -18,23 +18,32 @@ public class SignupController extends Controller{
     public Window getView() {
         return view;
     }
-    public void signup(String mail, String fullName, String iban, String password, String passwordConfirm){
-        System.out.println("Envoi à la DB");
+    public boolean signup(String mail, String fullName, String iban, String password, String passwordConfirm){
+        System.out.println("Verification des erreurs...");
+
+        boolean hasError =  false;
 
         Error error = UserValidator.isValidMail(mail);
         view.setErrMailLabel(error != Error.NOERROR ? error.getMessage() : "");
+        hasError = hasError || error != Error.NOERROR;
 
         error = UserValidator.isValidFullName(fullName);
         view.setErrFullName(error != Error.NOERROR ? error.getMessage() : "");
+        hasError = hasError || error != Error.NOERROR;
 
         error = UserValidator.isValidIban(iban);
         view.setErrIban(error != Error.NOERROR ? error.getMessage() : "");
+        hasError = hasError || error != Error.NOERROR;
 
         error = UserValidator.isValidPassword(password);
         view.setErrPassword(error != Error.NOERROR ? error.getMessage() : "");
+        hasError = hasError || error != Error.NOERROR;
 
         error = UserValidator.isValidPasswordConfirm(password, passwordConfirm);
         view.setErrPasswordConfirm(error != Error.NOERROR ? error.getMessage() : "");
+        hasError = hasError || error != Error.NOERROR;
+
+        return !hasError;
     }
 
     public void closeSignup(){
