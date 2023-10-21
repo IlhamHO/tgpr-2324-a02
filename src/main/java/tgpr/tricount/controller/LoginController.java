@@ -20,7 +20,7 @@ public class LoginController extends Controller{
 
     @Override
     public Window getView() {
-        return view;
+        return new LoginView(this);
     }
 
     public void seedData(){
