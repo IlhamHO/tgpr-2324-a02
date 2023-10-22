@@ -37,7 +37,7 @@ public class LoginController extends Controller{
             if (user != null) {
                 if(User.checkCredentials(mail, password)){
                     Security.login(user);
-                    Controller.navigateTo(new TestController());
+                    Controller.navigateTo(new ListTricountsController());
                 }else{
                     showError(new Error("unknow password"));
                     view.clearTxtPassword();
