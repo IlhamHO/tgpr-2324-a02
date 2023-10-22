@@ -1,6 +1,5 @@
 package tgpr.tricount.view;
 import com.googlecode.lanterna.SGR;
-import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.gui2.Panel;
 import com.googlecode.lanterna.gui2.*;
 import com.googlecode.lanterna.gui2.dialogs.DialogWindow;
@@ -17,11 +16,13 @@ import tgpr.tricount.model.Operation;
 import tgpr.tricount.model.Tricount;
 
 //import java.util.Comparator;
+import java.math.RoundingMode;
+import java.text.DecimalFormat;
 import java.util.List;
 
 
 public class ViewTricountView extends DialogWindow {
-    private ViewTricountController controller;
+    private final ViewTricountController controller;
     private final Tricount tricount;
     private final Button btnBalance;
     private final Button btnNewExpense;
@@ -34,15 +35,13 @@ public class ViewTricountView extends DialogWindow {
     private final Label lblTotalExpenses;
     private final Label lblMyExpenses;
     private final Label lblMyBalance;
-  
-    private final ObjectTable<Operation> tabOperation;
 
+    private final ObjectTable<Operation> tabOperation;
 
     public ViewTricountView(ViewTricountController controller, Tricount tricount) {
         super("View Tricount Detail");
         this.controller = controller;
         this.tricount = tricount;
-
 
         setHints(List.of(Hint.CENTERED,Hint.FIXED_SIZE));
         setCloseWindowWithEscape(true);
@@ -52,18 +51,17 @@ public class ViewTricountView extends DialogWindow {
         Panel root = new Panel();
         setComponent(root);
 
-
         Panel fields = new Panel().setLayoutManager(new GridLayout(2).setTopMarginSize(1)).addTo(root);
 
         fields.addComponent(new Label("Title:").addTo(root));
         lblTitle = new Label("").addTo(fields).addStyle(SGR.BOLD);
-
 
         fields.addComponent(new Label("Descritpion:").addTo(root));
         lblDescription = new Label("").addTo(fields).addStyle(SGR.BOLD);
 
         fields.addComponent(new Label("Created by:").addTo(root));
         lblCreatedby = new Label("").addTo(fields).addStyle(SGR.BOLD);
+
         fields.addComponent(new Label("Date:").addTo(root));
         lblDate = new Label("").addTo(fields).addStyle(SGR.BOLD);
 
@@ -85,11 +83,9 @@ public class ViewTricountView extends DialogWindow {
                 new ColumnSpec<Operation>("Date", m ->m.getOperationDate().asString())
         );
 
-
-
         root.addComponent(tabOperation);
-       tabOperation.setPreferredSize(new TerminalSize(ViewManager.getTerminalColumns(), 20));
-       reloadData();
+        tabOperation.setPreferredSize(new TerminalSize(ViewManager.getTerminalColumns(), 20));
+        reloadData();
 
         Panel buttons = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL)).setLayoutData(Layouts.LINEAR_CENTER).addTo(root);
         btnBalance = new Button("Balance").addTo(buttons);
@@ -101,22 +97,26 @@ public class ViewTricountView extends DialogWindow {
     }
 
     private void refresh(){
+        DecimalFormat df = new DecimalFormat("#.00");
+        df.setRoundingMode(RoundingMode.HALF_DOWN);
+        Double d;
         if(tricount != null){
             lblTitle.setText(tricount.getTitle());
             lblDescription.setText(tricount.getDescription());
             lblCreatedby.setText(tricount.getCreator().toString());
             lblDate.setText(tricount.getCreatedAt().asString());
-            lblTotalExpenses.setText(controller.totalExpenses().toString());
-            lblMyBalance.setText(controller.myBalance().toString());
-            lblMyExpenses.setText(controller.myExpenses().toString());
+            d =controller.totalExpenses();
+            lblTotalExpenses.setText(df.format(d));
+            d =controller.myBalance();
+            lblMyBalance.setText(df.format(d));
+            d =controller.myExpenses();
+            lblMyExpenses.setText(df.format(d));
         }
-
-
-        }
+    }
 
     public void reloadData() {
         tabOperation.clear();
-        var operations = controller.getOperations();
+        var operations = tricount.getOperations();
         tabOperation.add(operations);
     }
 }

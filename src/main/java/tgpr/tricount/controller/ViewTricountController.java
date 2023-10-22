@@ -3,17 +3,14 @@ package tgpr.tricount.controller;
 import java.util.List;
 
 import com.googlecode.lanterna.gui2.Window;
-import tgpr.tricount.model.Operation;
-import tgpr.tricount.model.Repartition;
-import tgpr.tricount.model.Tricount;
-import tgpr.tricount.model.User;
+import tgpr.tricount.model.*;
 import tgpr.tricount.view.ViewTricountView;
 import tgpr.framework.Controller;
 
 
 public class ViewTricountController extends Controller {
-    private Tricount tricount;
-    private User user;
+    private final Tricount tricount;
+    private final User user;
 
     private final ViewTricountView view ;
     public ViewTricountController(Tricount tricount, User user){
@@ -21,7 +18,6 @@ public class ViewTricountController extends Controller {
         this.user= user;
 
         view = new ViewTricountView(this, tricount);
-
     }
 
 
@@ -29,10 +25,6 @@ public class ViewTricountController extends Controller {
     public Window getView() {
         return view;
     }
-
-//    public Tricount getTricount(int id) {
-//        Tricount tricount = getTricount(id);
-//        return t
 
     public Double totalExpenses(){
         List<Operation> operationList=this.tricount.getOperations();
@@ -44,29 +36,36 @@ public class ViewTricountController extends Controller {
     }
 
     public Double myBalance(){
-        return 19.0;
+        double myPayment = 0.0;
+        List<Operation> operationList = this.tricount.getOperations();
+        for (Operation operation : operationList) {
+            if (operation.getInitiator() != this.user)
+                continue;
+            myPayment += operation.getAmount() ;
+        }
+        return this.myExpenses() - myPayment;
     }
 
     public Double myExpenses(){
         Repartition repartition;
-        List<Operation> operationList = this.tricount.getOperations();
+        int sumRepatitionWeight;
         double myExpenses = 0.0;
+        List<Operation> operationList = this.tricount.getOperations();
+        List<User> participants = this.tricount.getParticipants();
         for (Operation operation : operationList) {
+            sumRepatitionWeight = 0;
+            for (User participant : participants) {
+                repartition = Repartition.getByKey(operation.getId(),participant.getId());
+                if (repartition == null)
+                    continue;
+                sumRepatitionWeight += repartition.getWeight();
+            }
             repartition = Repartition.getByKey(operation.getId(),user.getId());
-            myExpenses += operation.getAmount() * ((double) repartition.getWeight() /3);
+            myExpenses += operation.getAmount() * ((double) repartition.getWeight() / sumRepatitionWeight);
         }
         return myExpenses;
     }
 
-    public List<Operation> getOperations() {
-        return tricount.getOperations();
-    }
-    public List<Tricount> getTricount(){return  Tricount.getAll();}
-
-
-    public void exit() {
-        System.exit(0);
-    }
 }
 
 
