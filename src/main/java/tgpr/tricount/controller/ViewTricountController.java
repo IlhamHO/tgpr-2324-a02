@@ -11,43 +11,30 @@ import tgpr.framework.Controller;
 
 
 public class ViewTricountController extends Controller {
-    private final ViewTricountView view = new ViewTricountView(this);
+    private Tricount tricount;
+    private final ViewTricountView view = new ViewTricountView(this,tricount);
 
     @Override
     public Window getView() {
         return view;
     }
 
-    public Tricount getTricount(int id ){
-       Tricount tricount = getTricount(id);
-       return tricount;
-    }
+//    public Tricount getTricount(int id) {
+//        Tricount tricount = getTricount(id);
+//        return tricount;
+//    }
+
     public List<Operation> getOperation() {
         return Operation.getAll();
     }
+    public List<Tricount> getTricount(){return  Tricount.getAll();}
     public List<User> getUsers() {
         return User.getAll();
     }
-    public void exit(){
+
+    public void exit() {
         System.exit(0);
     }
-//    public static Operation findOpertation(int id){
-//       Operation operation;
-//        operation = Operation.getByKey(id);
-//
-//        return operation ;
-//    }
-
-
-
-
-
-    //   @Override
-//    public Window getView() {
-//        return view;
-//    }
-//    public void exit(){
-//        System.exit(0);
-//    }
-
 }
+
+
