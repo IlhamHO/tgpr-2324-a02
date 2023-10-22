@@ -1,7 +1,7 @@
 package tgpr.tricount.controller;
 
+import java.util.Collections;
 import java.util.List;
-
 import com.googlecode.lanterna.gui2.Window;
 import tgpr.tricount.model.*;
 import tgpr.tricount.view.ViewTricountView;
@@ -19,7 +19,6 @@ public class ViewTricountController extends Controller {
 
         view = new ViewTricountView(this, tricount);
     }
-
 
     @Override
     public Window getView() {
@@ -43,7 +42,7 @@ public class ViewTricountController extends Controller {
                 continue;
             myPayment += operation.getAmount() ;
         }
-        return this.myExpenses() - myPayment;
+        return myPayment-this.myExpenses();
     }
 
     public Double myExpenses(){
@@ -66,6 +65,14 @@ public class ViewTricountController extends Controller {
         return myExpenses;
     }
 
+    public List<Operation> tricountOprations(){
+
+        List<Operation> operations = this.tricount.getOperations();
+        // Tri personnalisé basé sur la dernière colonne (Date)
+        Collections.sort(operations, (op1, op2) -> op2.getOperationDate().compareTo(op1.getOperationDate()));
+
+        return operations;
+    }
 }
 
 
