@@ -1,5 +1,6 @@
 package tgpr.tricount.view;
 import com.googlecode.lanterna.SGR;
+import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.gui2.Panel;
 import com.googlecode.lanterna.gui2.*;
 import com.googlecode.lanterna.gui2.dialogs.DialogWindow;
@@ -33,7 +34,7 @@ public class ViewTricountView extends DialogWindow {
     private final Label lblTotalExpenses;
     private final Label lblMyExpenses;
     private final Label lblMyBalance;
- //   private final TextBox txtTitle;
+  
     private final ObjectTable<Operation> tabOperation;
 
 
@@ -41,47 +42,38 @@ public class ViewTricountView extends DialogWindow {
         super("View Tricount Detail");
         this.controller = controller;
         this.tricount = tricount;
-        // this.tricount = tricount;
-        tricount = Tricount.getByKey(4);
-        setHints(List.of(Hint.CENTERED));
+
+
+        setHints(List.of(Hint.CENTERED,Hint.FIXED_SIZE));
         setCloseWindowWithEscape(true);
 
         setFixedSize(new TerminalSize(60, 20));
 
         Panel root = new Panel();
         setComponent(root);
-        new EmptySpace().addTo(root);
+
 
         Panel fields = new Panel().setLayoutManager(new GridLayout(2).setTopMarginSize(1)).addTo(root);
 
-        fields.addComponent(new Label("Title:"+" "+tricount.getTitle()));
+        fields.addComponent(new Label("Title:").addTo(root));
         lblTitle = new Label("").addTo(fields).addStyle(SGR.BOLD);
-       // txtTitle = new TextBox().addTo(fields);
-//        new Label("Pseudo:").addTo(root);
-//        txtPseudo = new TextBox(new TerminalSize(11, 1)).addTo(root)
-//                .setValidationPattern(Pattern.compile("[a-z][a-z\\d]{0,7}"))
-//                .setTextChangeListener((txt, byUser) -> validate())
-//                .setReadOnly(member != null);
-//        new EmptySpace().addTo(root);
-//        errPseudo = new Label("").addTo(root)
-//                .setForegroundColor(TextColor.ANSI.RED);
 
-        fields.addComponent(new Label("Descritpion:"+" "+tricount.getDescription()));
+
+        fields.addComponent(new Label("Descritpion:").addTo(root));
         lblDescription = new Label("").addTo(fields).addStyle(SGR.BOLD);
 
-        fields.addComponent(new Label("Created by:"+" "+ tricount.getCreator()));
+        fields.addComponent(new Label("Created by:").addTo(root));
         lblCreatedby = new Label("").addTo(fields).addStyle(SGR.BOLD);
-
-        fields.addComponent(new Label("Date:" +" "+tricount.getCreatedAt().asString()));
+        fields.addComponent(new Label("Date:").addTo(root));
         lblDate = new Label("").addTo(fields).addStyle(SGR.BOLD);
 
-        fields.addComponent(new Label("Total Expense:"+" "));
+        fields.addComponent(new Label("Total Expense:").addTo(root));
         lblTotalExpenses = new Label("").addTo(fields).addStyle(SGR.BOLD);
 
-        fields.addComponent(new Label("My Expenses:"));
+        fields.addComponent(new Label("My Expenses:").addTo(root));
         lblMyExpenses = new Label("").addTo(fields).addStyle(SGR.BOLD);
 
-        fields.addComponent(new Label("My Balance:"));
+        fields.addComponent(new Label("My Balance:").addTo(root));
         lblMyBalance = new Label("").addTo(fields).addStyle(SGR.BOLD);
 
         new EmptySpace().addTo(root);
@@ -96,21 +88,35 @@ public class ViewTricountView extends DialogWindow {
 
 
         root.addComponent(tabOperation);
-        tabOperation.setPreferredSize(new TerminalSize(ViewManager.getTerminalColumns(), 20));
-        reloadData();
+       tabOperation.setPreferredSize(new TerminalSize(ViewManager.getTerminalColumns(), 20));
+       reloadData();
 
         Panel buttons = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL)).setLayoutData(Layouts.LINEAR_CENTER).addTo(root);
         btnBalance = new Button("Balance").addTo(buttons);
         btnNewExpense = new Button("New Expense").addTo(buttons);
         btnEditTricount = new Button("Edit Tricount").addTo(buttons);
         btnClose = new Button("Close").addTo(buttons);
-        ;
+
+        refresh();
     }
 
+    private void refresh(){
+        if(tricount != null){
+            lblTitle.setText(tricount.getTitle());
+            lblDescription.setText(tricount.getDescription());
+            lblCreatedby.setText(tricount.getCreator().toString());
+            lblDate.setText(tricount.getCreatedAt().asString());
+            lblTotalExpenses.setText(controller.totalExpenses().toString());
+            lblMyBalance.setText(controller.myBalance().toString());
+            lblMyExpenses.setText(controller.myExpenses().toString());
+        }
+
+
+        }
 
     public void reloadData() {
         tabOperation.clear();
-        var operations = controller.getOperation();
+        var operations = controller.getOperations();
         tabOperation.add(operations);
     }
 }
