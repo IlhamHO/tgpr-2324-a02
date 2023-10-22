@@ -62,7 +62,7 @@ public class SignupController extends Controller{
             if(askConfirmation("Are you sure you want to create a new user ? Please confirm." , "Sign up")){
                 System.out.println("nouvel utilisateur créé");
                 var hashedPassword = Tools.hash(password);
-                User newUser = new User(mail, hashedPassword, fullName, Role.User, iban);
+                User newUser = new User(mail.toLowerCase(), hashedPassword, fullName, Role.User, iban);
                 newUser.save();
                 Security.login(newUser);
                 Controller.navigateTo(new TestController());

@@ -17,14 +17,16 @@ public abstract class UserValidator{
     public static Error isValidFullName(String fullName){
         if(fullName == null || fullName.isBlank())
             return new Error("Full Name required", User.Fields.FullName);
+        if(fullName.length()<=3)
+            return new Error("minimum 3 characters", User.Fields.FullName);
         if(!Pattern.matches("^[\\p{L}\\s-]+$", fullName))
             return new Error("Invalid name");
         return Error.NOERROR;
     }
     public static Error isValidIban(String iban){
-        if(iban == null || iban.isBlank())
-            return new Error("Iban required", User.Fields.Iban);
-        if(!Pattern.matches("^[A-Za-z]{2}\\d{14}$", iban))
+        if(iban == null)
+            return Error.NOERROR;
+        else if(!Pattern.matches("^[A-Za-z]{2}\\d{14}$", iban))
             return new Error("Invalid Iban");
         return Error.NOERROR;
     }

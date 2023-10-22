@@ -35,7 +35,7 @@ public class LoginController extends Controller{
 
             var user = User.getByMail(mail);
             if (user != null) {
-                if(User.checkCredentials(mail, password)){
+                if(User.checkCredentials(mail.toLowerCase(), password)){
                     Security.login(user);
                     Controller.navigateTo(new TestController());
                 }else{
