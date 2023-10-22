@@ -1,5 +1,6 @@
 package tgpr.tricount.view;
 
+import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.gui2.BasicWindow;
 import com.googlecode.lanterna.gui2.Panel;
 import com.googlecode.lanterna.gui2.menu.Menu;
@@ -12,6 +13,8 @@ import tgpr.tricount.controller.LoginController;
 import tgpr.tricount.controller.ProfileController;
 import tgpr.tricount.model.Security;
 
+import java.util.List;
+
 import static tgpr.tricount.model.Security.getLoggedUser;
 
 public class ListTricountsView extends BasicWindow {
@@ -23,12 +26,13 @@ public class ListTricountsView extends BasicWindow {
     public ListTricountsView(ListTricountsController controller){
         this.controller = controller;
 
-        setTitle("Tricount (" + getLoggedUser().getMail() + " - " + getLoggedUser().getRole() + ")");
+        setTitle(getTitleMailAndRole());
+        setHints(List.of(Hint.EXPANDED));
 
         Panel root = Panel.verticalPanel(1);
         setComponent(root);
 
-
+        createMenu().addTo(root);
     }
 
     //METHODS
@@ -48,5 +52,8 @@ public class ListTricountsView extends BasicWindow {
         menuFile.add(menuExit);
 
         return menuBar;
+    }
+    private String getTitleMailAndRole(){
+        return "Tricount (" + getLoggedUser().getMail() + " - " + getLoggedUser().getRole() + ")";
     }
 }
