@@ -25,17 +25,18 @@ public class SignupController extends Controller{
         return view;
     }
     public boolean signupCheck(String mail, String fullName, String iban, String password, String passwordConfirm){
-        System.out.println("Verification des erreurs...");
+        //System.out.println("Verification des erreurs...");
 
         boolean hasError =  false;
 
         Error error = UserValidator.isValidMail(mail);
         view.setErrMailLabel(error != Error.NOERROR ? error.getMessage() : "");
         hasError = hasError || error != Error.NOERROR;
-
-        error = UserValidator.isExistMail(mail);
-        view.setErrMailLabel(error != Error.NOERROR ? error.getMessage() : "");
-        hasError = hasError || error != Error.NOERROR;
+        if(!hasError) {
+            error = UserValidator.isExistMail(mail);
+            view.setErrMailLabel(error != Error.NOERROR ? error.getMessage() : "");
+            hasError = hasError || error != Error.NOERROR;
+        }
 
         error = UserValidator.isValidFullName(fullName);
         view.setErrFullName(error != Error.NOERROR ? error.getMessage() : "");
@@ -57,10 +58,10 @@ public class SignupController extends Controller{
     }
     public void signup(String mail, String fullName, String iban, String password, String passwordConfirm){
         boolean error = signupCheck(mail,fullName,iban,password,passwordConfirm);
-        System.out.println(error);
+        //System.out.println(error);
         if(error){
             if(askConfirmation("Are you sure you want to create a new user ? Please confirm." , "Sign up")){
-                System.out.println("nouvel utilisateur créé");
+                //System.out.println("nouvel utilisateur créé");
                 var hashedPassword = Tools.hash(password);
                 User newUser = new User(mail.toLowerCase(), hashedPassword, fullName, Role.User, iban);
                 newUser.save();
@@ -72,7 +73,7 @@ public class SignupController extends Controller{
     }
 
     public void closeSignup(){
-        System.out.println("Je ferme la fenêtre");
+        //System.out.println("Je ferme la fenêtre");
         view.close();
     }
 
