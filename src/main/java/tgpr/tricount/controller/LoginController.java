@@ -35,7 +35,7 @@ public class LoginController extends Controller{
 
             var user = User.getByMail(mail);
             if (user != null) {
-                if(User.checkCredentials(mail, password)){
+                if(User.checkCredentials(mail.toLowerCase(), password)){
                     Security.login(user);
                     Controller.navigateTo(new TestController());
                 }else{
@@ -65,5 +65,9 @@ public class LoginController extends Controller{
 
     public void exit(){
         System.exit(0);
+    }
+    public void signup(){
+        System.out.println("Sign up !");
+        Controller.navigateTo(new SignupController());
     }
 }
