@@ -18,6 +18,8 @@ import tgpr.framework.ObjectTable;
 import tgpr.tricount.model.Operation;
 import tgpr.tricount.model.Tricount;
 
+//import java.util.Comparator;
+import java.awt.*;
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.util.List;
@@ -83,13 +85,11 @@ public class ViewTricountView extends DialogWindow {
 
         tabOperation = new ObjectTable<>(
                 new ColumnSpec<>("Operation               ", Operation::getTitle),
-                new ColumnSpec<>("Amount ", m -> String.format("%10s", df.format(m.getAmount()))),
-                new ColumnSpec<>("Paid by", Operation::getInitiator),
+                new ColumnSpec<>(String.format("%10s","Amount"), m -> String.format("%10s", df.format(m.getAmount()))),
+                new ColumnSpec<>("Paid by    ", Operation::getInitiator),
                 new ColumnSpec<Operation>("Date", m ->m.getOperationDate().asString())
         );
-
-
-        // partie du code apres creation de view_operation
+        // Partie du code apres creation de view operation
 
 //        tabOperation.setSelectAction(() -> {
 //        var member = tabOperation.getSelected();

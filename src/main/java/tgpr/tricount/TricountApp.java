@@ -12,14 +12,14 @@ public class TricountApp {
 
     public static void main(String[] args) {
         //TEST
-//        Tricount tricount = Tricount.getByKey(4);
-//        User user = User.getByKey(1);
+        Tricount tricount = Tricount.getByKey(4);
+        User user = User.getByKey(1);
 
         if (!Model.checkDb(DATABASE_SCRIPT_FILE))
             Controller.abort("Database is not available!");
         else {
             //Controller.navigateTo(new TestController());
-           // Controller.navigateTo(new ViewTricountController(tricount,user));
+           Controller.navigateTo(new ViewTricountController(tricount,user));
         }
 
 
