@@ -12,6 +12,7 @@ import tgpr.framework.Margin;
 import tgpr.framework.Spacing;
 import tgpr.tricount.controller.AddTricountController;
 import tgpr.tricount.controller.ListTricountsController;
+import tgpr.tricount.model.Tricount;
 
 import java.util.List;
 
@@ -133,6 +134,8 @@ public class ListTricountsView extends BasicWindow {
             //For idx inside list
             if (i < tricountList.size()){
 
+                Tricount objTricount = tricountList.get(i);
+
                 //VARS
                 String title = tricountList.get(i).getTitle();
                 String description = tricountList.get(i).getDescription() == null ?
@@ -150,7 +153,9 @@ public class ListTricountsView extends BasicWindow {
                 Label tricountParicipation = new Label("With "
                         + (participants == 0 ? "no":participants) + " friend" + (participants > 1 ? "s":""))
                             .center().addTo(tricount);
-                Button open = new Button("Open").center().addTo(tricount);
+                Button open = new Button("Open", () -> {
+                    openTricount(objTricount);
+                }).center().addTo(tricount);
 
             } else {
 
@@ -160,5 +165,9 @@ public class ListTricountsView extends BasicWindow {
             border.addTo(tricountsGrid);
 
         }
+    }
+
+    private void openTricount(Tricount tricount) {
+        System.out.println(tricount.getTitle());
     }
 }

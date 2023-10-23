@@ -40,7 +40,8 @@ public class ListTricountsController extends Controller {
                         "WHERE t.title LIKE '%"+pattern+"%'\n" +
                         "\tOR t.description LIKE '%"+pattern+"%'\n" +
                         "\tOR u.full_name LIKE '%"+pattern+"%'\n" +
-                        "\tOR o.title LIKE '%"+pattern+"%';");
+                        "\tOR o.title LIKE '%"+pattern+"%'" +
+                        "GROUP BY t.id;");
     }
     @Override
     public Window getView() {
