@@ -14,22 +14,10 @@ public class TricountApp {
     public final static String DATABASE_SCRIPT_FILE = "/database/tgpr-2324-a02.sql";
 
     public static void main(String[] args) {
-        //TEST
-       // Tricount tricount = Tricount.getByKey(4);
-       // User user = User.getByKey(1);
-
         if (!Model.checkDb(DATABASE_SCRIPT_FILE))
             Controller.abort("Database is not available!");
         else {
-            //Controller.navigateTo(new TestController());
-
-            //Controller.navigateTo(new AddTricountController());
             Controller.navigateTo(new LoginController());
-
-           //Controller.navigateTo(new ViewTricountController(tricount,user));
         }
-
-
-
     }
 }

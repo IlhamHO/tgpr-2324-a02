@@ -33,19 +33,19 @@ public class ListTricountsController extends Controller {
     public void getTricountsByPattern(String pattern) {
         tricountsList = Model.queryList(Tricount.class,
                 "SELECT * \n" +
-                        "FROM users u\n" +
-                        "\tJOIN subscriptions s ON s.user=u.id\n" +
-                        "    JOIN tricounts t ON t.id=s.tricount\n" +
-                        "    JOIN operations o ON o.initiator=u.id\n" +
+                        "FROM tricounts t\n" +
+                        "\tLEFT JOIN subscriptions s ON t.id = s.tricount\n" +
+                        "    LEFT JOIN users u ON u.id = s.user\n" +
+                        "    LEFT JOIN operations o ON o.tricount = t.id\n" +
                         "WHERE t.title LIKE '%"+pattern+"%'\n" +
                         "\tOR t.description LIKE '%"+pattern+"%'\n" +
-                        "\tOR u.full_name LIKE '%"+pattern+"%'\n" +
-                        "\tOR o.title LIKE '%"+pattern+"%'" +
+                        "    OR u.full_name LIKE '%"+pattern+"%'\n" +
+                        "    OR o.title LIKE '%"+pattern+"%'\n" +
                         "GROUP BY t.id;");
+
     }
     @Override
     public Window getView() {
         return new ListTricountsView(this);
     }
-
 }

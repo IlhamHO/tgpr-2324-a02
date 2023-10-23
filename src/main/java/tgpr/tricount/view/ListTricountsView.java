@@ -1,20 +1,19 @@
 package tgpr.tricount.view;
 
-import com.googlecode.lanterna.TerminalSize;
+import com.googlecode.lanterna.SGR;
+import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.gui2.*;
 import com.googlecode.lanterna.gui2.menu.Menu;
 import com.googlecode.lanterna.gui2.menu.MenuBar;
 import com.googlecode.lanterna.gui2.menu.MenuItem;
 import com.googlecode.lanterna.input.KeyStroke;
-import tgpr.framework.Controller;
-import tgpr.framework.Layouts;
-import tgpr.framework.Margin;
-import tgpr.framework.Spacing;
+import tgpr.framework.*;
 import tgpr.tricount.controller.AddTricountController;
 import tgpr.tricount.controller.ListTricountsController;
 import tgpr.tricount.model.Tricount;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 import static tgpr.tricount.model.Security.getLoggedUser;
 
@@ -23,28 +22,28 @@ public class ListTricountsView extends BasicWindow {
     private final ListTricountsController controller;
 
     //GRAPHICAL ELEMENTS
-    private final Menu menuFile = new Menu("File");
-    private final Label lblFilter = new Label("Filter: ");
-    private final TextBox filterBox = new TextBox();
-    private final Button btnCreateTricount = new Button("Create a new Tricount",this::createTricount);
-
         //ROOT PANEL
         private Panel root = Panel.verticalPanel(1);
+
+        //MENU
+        private final Menu menuFile = new Menu("File");
+
+        //Filter Line
+        private final Label lblFilter = new Label("Filter: ");
+        private final TextBox filterBox = new TextBox();
 
         //TRICOUNTS GRID
         private Panel tricountsGrid = Panel.gridPanel(3,
                 Margin.of(0),Spacing.of(0)).center();
 
-        //Pagination
-        private final Button btnPaginationFirst = new Button("First");
-        private final Button btnPaginationPrevious = new Button("Previous");
-        private final Label lblPagination = new Label("");
-        private final Button btnPaginationNext = new Button("Next");
-        private final Button btnPaginationLast = new Button("Last");
+        //PAGINATION LINE
+        private final Button btnCreateTricount = new Button("Create a new Tricount",this::createTricount);
+        private Paginator paginator;
 
     //CONSTRUCTORS
     public ListTricountsView(ListTricountsController controller){
         this.controller = controller;
+        this.paginator = new Paginator(this, 12,page -> {updateList();});
 
         //Fenêtre principale
         setTitle(getTitleMailAndRole());
@@ -59,7 +58,7 @@ public class ListTricountsView extends BasicWindow {
             createSearchLine().addTo(root);
 
             //Grille de tricounts
-            updateList();
+            followsTxtBoxFilter();
             tricountsGrid.addTo(root);
 
             //Ligne avec pagination
@@ -90,23 +89,18 @@ public class ListTricountsView extends BasicWindow {
         Panel searchLine = Panel.gridPanel(2);
         lblFilter.addTo(searchLine);
         filterBox.addTo(searchLine).sizeTo(30)
-                .setTextChangeListener((txt, byUser) -> updateList());
+                .setTextChangeListener((txt, byUser) -> followsTxtBoxFilter());
         return searchLine;
     }
     private Panel createPaginationLine(){
         Panel paginationLine = Panel.horizontalPanel();
 
         //LEFT PART : CREATE NEW TRICOUT
-        Panel paginationLineLeft = new Panel().addTo(paginationLine).sizeTo(50);
+        Panel paginationLineLeft = new Panel().addTo(paginationLine).sizeTo(70);
         btnCreateTricount.addTo(paginationLineLeft);
 
         //RIGHT PART : PAGINATION
-        Panel paginationLineRight = Panel.horizontalPanel().addTo(paginationLine).sizeTo(100);
-        btnPaginationFirst.addTo(paginationLineRight);
-        btnPaginationPrevious.addTo(paginationLineRight);
-        lblPagination.addTo(paginationLineRight);
-        btnPaginationNext.addTo(paginationLineRight);
-        btnPaginationLast.addTo(paginationLineRight);
+        paginator.addTo(paginationLine).sizeTo(100);
 
         return paginationLine;
     }
@@ -116,16 +110,25 @@ public class ListTricountsView extends BasicWindow {
     private void createTricount(){
         Controller.navigateTo(new AddTricountController());
     }
-    private void updateList(){
+    private void followsTxtBoxFilter(){
         //RUN QUERY
         controller.getTricountsByPattern(filterBox.getText());
         var tricountList = controller.getTricountsList();
 
+        //TELLS PAGINATOR HOW MANY OBJECTS AND SET PAGE TO 0
+        paginator.setCount(tricountList.size());
+        paginator.setPage(0);
+
+        //LOAD THE FIRST LIST INTO GRID
+        updateList();
+    }
+    private void updateList(){
         //MAIN CONTAINER RESET
         tricountsGrid.removeAllComponents();
 
         //INDIVIDUAL TRICOUNT DISPLAY
-        for (int i = 0; i < 12; ++i) {
+        for (int i = paginator.getStart(); i < paginator.getStart() + paginator.getPageSize(); ++i) {
+            var tricountList = controller.getTricountsList();
 
             //TRICOUNT CONTAINER
             Panel tricount = Panel.verticalPanel().sizeTo(33, 5);
@@ -134,6 +137,7 @@ public class ListTricountsView extends BasicWindow {
             //For idx inside list
             if (i < tricountList.size()){
 
+                //GET CONTEXT TRICOUNT
                 Tricount objTricount = tricountList.get(i);
 
                 //VARS
@@ -144,29 +148,25 @@ public class ListTricountsView extends BasicWindow {
                 int participants = tricountList.get(i).getParticipants().size();
 
                 //CONTENT
-                Label tricountTitle = new Label(title)
+                Label tricountTitle = new Label(title).setForegroundColor(TextColor.ANSI.BLUE_BRIGHT).addStyle(SGR.BOLD)
                         .center().addTo(tricount);
-                Label tricountDescription = new Label(description)
-                        .center().addTo(tricount);
+                Label tricountDescription = new Label(description).setForegroundColor(TextColor.ANSI.BLACK_BRIGHT)
+                        .addStyle(SGR.ITALIC).center().addTo(tricount);
                 Label tricountCreator = new Label("Created by " + creator)
                         .center().addTo(tricount);
                 Label tricountParicipation = new Label("With "
                         + (participants == 0 ? "no":participants) + " friend" + (participants > 1 ? "s":""))
-                            .center().addTo(tricount);
+                        .center().addTo(tricount);
                 Button open = new Button("Open", () -> {
                     openTricount(objTricount);
                 }).center().addTo(tricount);
 
+                border.addTo(tricountsGrid);
             } else {
-
-                tricount.setVisible(false);
-
+                border.setVisible(false).addTo(tricountsGrid);
             }
-            border.addTo(tricountsGrid);
-
         }
     }
-
     private void openTricount(Tricount tricount) {
         System.out.println(tricount.getTitle());
     }
