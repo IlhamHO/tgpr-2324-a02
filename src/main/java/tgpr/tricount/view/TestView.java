@@ -13,6 +13,7 @@ import tgpr.framework.Spacing;
 import tgpr.tricount.controller.AddTricountController;
 import tgpr.tricount.controller.EditTricountController;
 import tgpr.tricount.controller.TestController;
+import tgpr.tricount.model.Tricount;
 import tgpr.tricount.model.User;
 import tgpr.tricount.model.Security;
 
@@ -48,7 +49,7 @@ public class TestView extends BasicWindow {
         Controller.navigateTo(new AddTricountController());
     }
     private void testEditTricount(){
-        Controller.navigateTo(new EditTricountController());
+        Controller.navigateTo(new EditTricountController(Tricount.getByKey(4),User.getByKey(2)));
     }
 
     // la première combo contient des objets de type User

@@ -7,6 +7,7 @@ import tgpr.framework.Margin;
 import tgpr.framework.Spacing;
 import tgpr.tricount.controller.EditTricountController;
 import tgpr.tricount.model.User;
+import tgpr.tricount.model.Tricount;
 
 import java.util.List;
 
@@ -14,6 +15,7 @@ public class EditTricountView extends DialogWindow {
     private final EditTricountController controller;
     private final TextBox txtTitle = new TextBox();
     private final TextBox txtDescription = new TextBox("", TextBox.Style.MULTI_LINE);
+    private final ActionListBox lstUserInTricount = new ActionListBox();
     private final ComboBox<String> comboBox = new ComboBox<>();
     private final Button btnAdd = new Button("Add");
     private final Button btnTemplate = new Button("Template");
@@ -47,8 +49,11 @@ public class EditTricountView extends DialogWindow {
         txtDescription.setTextChangeListener((txt, byUser) -> validate());
 
         panel.addComponent(new Label("Subscribers:"));
-        panel.addComponent(new Label("Ceci est un label\nsur plusieurs\nlignes."));
-
+        lstUserInTricount.addTo(panel);
+        List<User> userInTricount = controller.participants();
+        for(var user : userInTricount){
+            lstUserInTricount.addItem(user.getFullName() + controller.testCreatorTricount(user.getId(), controller.getTricount().getCreatorId()  ), () -> supprimUserFromTricount());
+        }
         return panel;
     }
     private Panel createComboBoxPanel(){
@@ -94,6 +99,9 @@ public class EditTricountView extends DialogWindow {
 
     }
     private void save(){
+
+    }
+    private void supprimUserFromTricount(){
 
     }
 }
