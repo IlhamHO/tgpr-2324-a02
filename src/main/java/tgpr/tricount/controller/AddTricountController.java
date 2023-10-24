@@ -15,6 +15,9 @@ public class AddTricountController extends Controller {
         Tricount tricount = new Tricount(title,description, Security.getLoggedUserId());
         tricount.save();
     }
+    public String sanitizeSql(String sql){
+        return sql.replaceAll("'","\'");
+    }
     @Override
     public Window getView() {
         return view;
