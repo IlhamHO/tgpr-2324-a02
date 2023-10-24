@@ -71,9 +71,13 @@ public class ChangePasswordView extends DialogWindow {
         new Button("Cancel", this::close).addTo(buttons);
     }
     private void add(){
-        controller.savePassword(txtPassword.getText());
+        controller.save(Tools.hash(txtPassword.getText()));
     }
     private void validate(){
-
+        var errors = controller.validate(
+                txtOldPassword.getText(),
+                txtPassword.getText(),
+                txtConfPassword.getText()
+        );
     }
 }
