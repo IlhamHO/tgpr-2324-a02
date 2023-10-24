@@ -20,7 +20,7 @@ public class LoginController extends Controller{
 
     @Override
     public Window getView() {
-        return view;
+        return new LoginView(this);
     }
 
     public void seedData(){
@@ -37,7 +37,7 @@ public class LoginController extends Controller{
             if (user != null) {
                 if(User.checkCredentials(mail, password)){
                     Security.login(user);
-                    Controller.navigateTo(new TestController());
+                    Controller.navigateTo(new ListTricountsController());
                 }else{
                     showError(new Error("unknow password"));
                     view.clearTxtPassword();
@@ -65,5 +65,9 @@ public class LoginController extends Controller{
 
     public void exit(){
         System.exit(0);
+    }
+    public void signup(){
+        //System.out.println("Sign up !");
+        Controller.navigateTo(new SignupController());
     }
 }

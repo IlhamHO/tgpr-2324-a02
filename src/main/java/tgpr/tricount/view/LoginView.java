@@ -38,7 +38,7 @@ public class LoginView extends BasicWindow {
         Panel buttons = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL)).setLayoutData(Layouts.LINEAR_CENTER).addTo(root);
         btnLogin = new Button("Login", this::logAsUser).addTo(buttons);
         addShortcut(btnLogin, KeyStroke.fromString("<A-l>"));
-        btnSignup = new Button("Sign Up").addTo(buttons);
+        btnSignup = new Button("Sign Up",this::signup ).addTo(buttons);
         addShortcut(btnSignup, KeyStroke.fromString("<A-s>"));
         btnExit = new Button("Exit", this::exit).addTo(buttons);
         addShortcut(btnExit, KeyStroke.fromString("<A-e>"));
@@ -70,6 +70,9 @@ public class LoginView extends BasicWindow {
         if (!errors.isEmpty()) {
             txtMail.takeFocus();
         }
+    }
+    private void signup(){
+        controller.signup();
     }
     private void logAsUser(){
         controller.login(txtMail.getText(), txtPassword.getText());

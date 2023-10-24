@@ -1,0 +1,51 @@
+package tgpr.tricount.controller;
+
+import com.googlecode.lanterna.gui2.Window;
+import tgpr.framework.Controller;
+import tgpr.framework.Model;
+import tgpr.tricount.model.Security;
+import tgpr.tricount.model.Tricount;
+import tgpr.tricount.view.ListTricountsView;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ListTricountsController extends Controller {
+    //ATTRIBUTES
+    private List<Tricount> tricountsList = new ArrayList<>();
+
+    //GETTERS
+    public List<Tricount> getTricountsList() {
+        return tricountsList;
+    }
+
+    //METHODS
+    public void viewProfile(){
+        Controller.navigateTo(new ProfileController());
+    }
+    public void logout(){
+        Security.logout();
+        Controller.navigateTo(new LoginController());
+    }
+    public void exit(){
+        System.exit(0);
+    }
+    public void getTricountsByPattern(String pattern) {
+        tricountsList = Model.queryList(Tricount.class,
+                "SELECT * \n" +
+                        "FROM tricounts t\n" +
+                        "\tLEFT JOIN subscriptions s ON t.id = s.tricount\n" +
+                        "    LEFT JOIN users u ON u.id = s.user\n" +
+                        "    LEFT JOIN operations o ON o.tricount = t.id\n" +
+                        "WHERE t.title LIKE '%"+pattern+"%'\n" +
+                        "\tOR t.description LIKE '%"+pattern+"%'\n" +
+                        "    OR u.full_name LIKE '%"+pattern+"%'\n" +
+                        "    OR o.title LIKE '%"+pattern+"%'\n" +
+                        "GROUP BY t.id;");
+
+    }
+    @Override
+    public Window getView() {
+        return new ListTricountsView(this);
+    }
+}
