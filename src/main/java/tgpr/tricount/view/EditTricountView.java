@@ -7,7 +7,6 @@ import tgpr.framework.Margin;
 import tgpr.framework.Spacing;
 import tgpr.tricount.controller.EditTricountController;
 import tgpr.tricount.model.User;
-import tgpr.tricount.model.Tricount;
 
 import java.util.List;
 
@@ -42,17 +41,19 @@ public class EditTricountView extends DialogWindow {
 
         panel.addComponent(new Label("Title:"));
         txtTitle.addTo(panel).setPreferredSize(new TerminalSize(20,1));
+        txtTitle.setText(controller.titleTricount());
         txtTitle.setTextChangeListener((txt, byUser) -> validate());
 
         panel.addComponent(new Label("Description:"));
         txtDescription.addTo(panel).setPreferredSize(new TerminalSize(30,3));
+        txtDescription.setText(controller.descriptionTricount());
         txtDescription.setTextChangeListener((txt, byUser) -> validate());
 
         panel.addComponent(new Label("Subscribers:"));
         lstUserInTricount.addTo(panel);
         List<User> userInTricount = controller.participants();
         for(var user : userInTricount){
-            lstUserInTricount.addItem(user.getFullName() + controller.testCreatorTricount(user.getId(), controller.getTricount().getCreatorId()  ), () -> supprimUserFromTricount());
+            lstUserInTricount.addItem(user.getFullName() + controller.CreatorTricount(user.getId(), controller.getTricount().getCreatorId()  ), () -> supprimUserFromTricount());
         }
         return panel;
     }
