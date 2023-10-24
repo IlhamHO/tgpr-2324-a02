@@ -35,7 +35,7 @@ public abstract class UserValidator{
     public static Error isValidPassword(String password){
         if(password == null || password.isBlank())
             return new Error("Password required", User.Fields.Password);
-        if(!Pattern.matches("^.{8,}$", password))              //min 8 caractères
+        if(!Pattern.matches("^(?=.*[A-Z])(?=.*[a-z])(?=.*[^a-zA-Z0-9])(?=.*\\d).{8,}$", password))              //min 8 caractères
             return new Error("Invalid Password");
         return Error.NOERROR;
     }
