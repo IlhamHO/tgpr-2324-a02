@@ -73,6 +73,27 @@ public class ViewTricountController extends Controller {
 
         return operations;
     }
+
+    public void viewOperation(Operation operation) {
+        System.out.println("en construction");
+    }
+
+    //public void balance() {
+      //  Controller.navigateTo(new ViewbalanceController());
+       // return controller.getBalance;
+    //}
+    public void balance() {
+        //  Controller.navigateTo(new ViewbalanceController());
+        // return controller.getBalance;
+        System.out.println("test");
+    }
+    public void edit(){
+        //  Controller.navigateTo(new EditTricountController());
+        System.out.println("test");
+    }
+    public void newExpense(){
+        System.out.println("new expense");
+    }
 }
 
 

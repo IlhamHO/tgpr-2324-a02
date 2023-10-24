@@ -91,24 +91,36 @@ public class ViewTricountView extends DialogWindow {
         );
         // Partie du code apres creation de view operation
 
-//        tabOperation.setSelectAction(() -> {
-//        var member = tabOperation.getSelected();
-//        controller.viewOperation(operation);
-//        reloadData();
-//        tabOperation.setSelected(member);
-//        });
+        tabOperation.setSelectAction(() -> {
+        var operation = tabOperation.getSelected();
+        controller.viewOperation(operation);
+        reloadData();
+        tabOperation.setSelected(operation);
+        });
         root.addComponent(tabOperation);
         tabOperation.setPreferredSize(new TerminalSize(ViewManager.getTerminalColumns(), 20));
         reloadData();
 
         Panel buttons = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL)).setLayoutData(Layouts.LINEAR_CENTER).addTo(root);
 //les  boutons n'envoient vers rien
-        btnBalance = new Button("Balance").addTo(buttons);
-        btnNewExpense = new Button("New Expense").addTo(buttons);
-        btnEditTricount = new Button("Edit Tricount").addTo(buttons);
+        btnBalance = new Button("Balance",this::balance).addTo(buttons);
+        btnNewExpense = new Button("New Expense",this::newExpense).addTo(buttons);
+        btnEditTricount = new Button("Edit Tricount", this::edit).addTo(buttons);
         btnClose = new Button("Close", this::close).addTo(buttons);
 
         refresh();
+    }
+
+    private void edit() {
+        controller.edit();
+    }
+
+    private void newExpense() {
+        controller.newExpense();
+    }
+
+    private void balance() {
+        controller.balance();
     }
 
     private void refresh(){
