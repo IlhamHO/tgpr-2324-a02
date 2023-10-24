@@ -4,6 +4,9 @@ import tgpr.framework.Controller;
 import tgpr.framework.Model;
 import tgpr.tricount.controller.ProfileController;
 import tgpr.tricount.controller.TestController;
+import tgpr.tricount.controller.ViewOperationController;
+import tgpr.tricount.model.Operation;
+import tgpr.tricount.model.Tricount;
 import tgpr.tricount.model.User;
 
 public class TricountApp {
@@ -16,7 +19,9 @@ public class TricountApp {
             //Controller.navigateTo(new TestController());
 
             User user = User.getByKey(1);
-            Controller.navigateTo(new ProfileController(user));
+            Operation operation  = Operation.getByKey(1);
+            //Controller.navigateTo(new ProfileController(user));
+            Controller.navigateTo(new ViewOperationController(user, operation));
         }
     }
 }
