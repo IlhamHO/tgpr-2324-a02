@@ -15,12 +15,10 @@ import tgpr.tricount.model.Tricount;
 import tgpr.tricount.model.User;
 
 import static tgpr.framework.Controller.navigateTo;
-import static tgpr.tricount.model.Security.getLoggedUser;
+import static tgpr.tricount.model.Security.*;
 
 import java.util.List;
 import java.util.function.Consumer;
-
-import static tgpr.tricount.model.Security.getLoggedUser;
 
 public class ListTricountsView extends BasicWindow {
     //ATTRIBUTES
@@ -173,7 +171,11 @@ public class ListTricountsView extends BasicWindow {
         }
     }
     private void openTricount(Tricount tricount, User user) {
-        user = getLoggedUser();
+        if (user.isAdmin()){
+            user= tricount.getCreator();
+        } else {
+            user = getLoggedUser();
+        }
         controller.openTricount(tricount,user);
     }
 }

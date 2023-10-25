@@ -32,6 +32,7 @@ public class ListTricountsController extends Controller {
         System.exit(0);
     }
     public void getTricountsByPattern(String pattern) {
+        System.out.println(pattern);
         tricountsList = Model.queryList(Tricount.class,
                 "SELECT * \n" +
                         "FROM tricounts t\n" +
