@@ -22,4 +22,4 @@ public class ViewBalanceView extends DialogWindow {
             System.out.println("Clé : " + cle + ", Valeur : " + valeur);
         }
     }
-}
+}///test git pushgit add .
