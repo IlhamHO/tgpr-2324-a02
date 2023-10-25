@@ -10,7 +10,12 @@ import com.googlecode.lanterna.input.KeyStroke;
 import tgpr.framework.*;
 import tgpr.tricount.controller.AddTricountController;
 import tgpr.tricount.controller.ListTricountsController;
+import tgpr.tricount.controller.ViewTricountController;
 import tgpr.tricount.model.Tricount;
+import tgpr.tricount.model.User;
+
+import static tgpr.framework.Controller.navigateTo;
+import static tgpr.tricount.model.Security.getLoggedUser;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -108,7 +113,7 @@ public class ListTricountsView extends BasicWindow {
         return "Tricount (" + getLoggedUser().getMail() + " - " + getLoggedUser().getRole() + ")";
     }
     private void createTricount(){
-        Controller.navigateTo(new AddTricountController());
+        navigateTo(new AddTricountController());
     }
     private void followsTxtBoxFilter(){
         //RUN QUERY
@@ -158,7 +163,7 @@ public class ListTricountsView extends BasicWindow {
                         + (participants == 0 ? "no":participants) + " friend" + (participants > 1 ? "s":""))
                         .center().addTo(tricount);
                 Button open = new Button("Open", () -> {
-                    openTricount(objTricount);
+                    openTricount(objTricount,getLoggedUser());
                 }).center().addTo(tricount);
 
                 border.addTo(tricountsGrid);
@@ -167,7 +172,8 @@ public class ListTricountsView extends BasicWindow {
             }
         }
     }
-    private void openTricount(Tricount tricount) {
-        System.out.println(tricount.getTitle());
+    private void openTricount(Tricount tricount, User user) {
+        user = getLoggedUser();
+        controller.openTricount(tricount,user);
     }
 }
