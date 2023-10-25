@@ -84,9 +84,6 @@ public class ListTricountsView extends BasicWindow {
 
         MenuItem menuViewProfile = new MenuItem("View Profile", controller::viewProfile);
         menuFile.add(menuViewProfile);
-        
-        MenuItem menuViewTricount = new MenuItem("Edit Tricount", controller::editTricount);
-        menuFile.add(menuViewTricount);
 
         MenuItem menuLogout = new MenuItem("Logout", controller::logout);
         menuFile.add(menuLogout);
