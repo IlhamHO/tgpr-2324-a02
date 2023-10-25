@@ -54,7 +54,9 @@ public class ViewTricountController extends Controller {
                 sumRepatitionWeight += repartition.getWeight();
             }
             repartition = Repartition.getByKey(operation.getId(),user.getId());
-            myExpenses += operation.getAmount() * ((double) repartition.getWeight() / sumRepatitionWeight);
+            if (repartition != null) {
+                myExpenses += operation.getAmount() * ((double) repartition.getWeight() / sumRepatitionWeight);
+            }
         }
         return myExpenses;
     }
