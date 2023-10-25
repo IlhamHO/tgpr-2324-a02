@@ -63,7 +63,7 @@ public class EditTricountView extends DialogWindow {
         comboBox.addTo(panel).sizeTo(25);
         comboBox.addItem("-- Select a User --");
 
-        for(var user: controller.getUsers()) {
+        for(var user: controller.getTricount().getNotParticipants()) {
             comboBox.addItem(user.toString());
         }
         btnAdd.addTo(panel).sizeTo(6,2).addListener(button -> add());
@@ -82,7 +82,14 @@ public class EditTricountView extends DialogWindow {
         return panel;
     }
     private void add(){
-
+        controller.btnAddUserOnTricount(comboBox.getText());
+        while (lstUserInTricount.getItemCount() > 0) {
+            lstUserInTricount.removeItem(0);
+        }
+        List<User> userInTricount = controller.participants();
+        for(var user : userInTricount){
+            lstUserInTricount.addItem(user.getFullName() + controller.CreatorTricount(user.getId(), controller.getTricount().getCreatorId()  ), () -> supprimUserFromTricount());
+        };
     }
     private void template(){
 

@@ -62,6 +62,27 @@ public class Tricount extends Model {
                         """,
                 new Params("id", id));
     }
+    public List<User> getNotParticipants(){
+        return queryList(User.class, """
+                        SELECT u.*
+                        FROM users u
+                        LEFT JOIN subscriptions s ON u.id = s.user AND s.tricount = :id
+                        WHERE s.user IS NULL;""",
+                new Params("id", id));
+    }
+    public List<User> usersHaveWeight(){
+        return queryList(User.class, """
+                        SELECT DISTINCT u.*
+                         FROM users u
+                         JOIN repartitions r ON u.id = r.user
+                         WHERE r.operation IN (
+                             SELECT id
+                             FROM operations
+                             WHERE tricount = 4
+                         )
+                         AND r.weight >= 1;""",
+                new Params("id", id));
+    }
 
     public List<Template> getTemplates() {
         return queryList(Template.class, """

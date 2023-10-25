@@ -14,15 +14,30 @@ import java.util.List;
 public class EditTricountController extends Controller{
 
     private final Tricount tricount;
+    private Subscription subscription = null;
     private final User user;
-
+    private final List<String> newTricorder;
 
     public EditTricountController(Tricount tricount, User user) {
 
         this.tricount = tricount;
+        this.subscription = new Subscription();
         this.user = user;
+        this.newTricorder = new ArrayList<>();
+
 
         EditTricountView view = new EditTricountView(this);
+
+    }
+    public void btnAddUserOnTricount(String userAdd){
+        if(userAdd.compareTo("-- Select a User --")!=0){
+            newTricorder.add(userAdd);
+            User user1 = User.getByFullName(userAdd);
+            subscription.setTricountId(tricount.getId());
+            subscription.setUserId(user1.getId());
+            subscription.save();
+            subscription.reload();
+        }
     }
 
     @Override
@@ -35,6 +50,7 @@ public class EditTricountController extends Controller{
     public List<User> participants(){
         return this.tricount.getParticipants();
     }
+
     public Tricount getTricount(){
         return tricount;
     }
