@@ -9,6 +9,7 @@ import com.googlecode.lanterna.gui2.menu.MenuItem;
 import com.googlecode.lanterna.input.KeyStroke;
 import tgpr.framework.*;
 import tgpr.tricount.controller.AddTricountController;
+import tgpr.tricount.controller.EditTricountController;
 import tgpr.tricount.controller.ListTricountsController;
 import tgpr.tricount.controller.ViewTricountController;
 import tgpr.tricount.model.Tricount;
@@ -16,6 +17,10 @@ import tgpr.tricount.model.User;
 
 import static tgpr.framework.Controller.navigateTo;
 import static tgpr.tricount.model.Security.*;
+
+import tgpr.tricount.model.Security;
+import tgpr.tricount.model.Tricount;
+import tgpr.tricount.model.User;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -79,6 +84,9 @@ public class ListTricountsView extends BasicWindow {
 
         MenuItem menuViewProfile = new MenuItem("View Profile", controller::viewProfile);
         menuFile.add(menuViewProfile);
+        
+        MenuItem menuViewTricount = new MenuItem("Edit Tricount", controller::editTricount);
+        menuFile.add(menuViewTricount);
 
         MenuItem menuLogout = new MenuItem("Logout", controller::logout);
         menuFile.add(menuLogout);
@@ -112,6 +120,9 @@ public class ListTricountsView extends BasicWindow {
     }
     private void createTricount(){
         navigateTo(new AddTricountController());
+    }
+    private void editTricount(){
+        Controller.navigateTo(new EditTricountController(Tricount.getByKey(4), User.getByKey(2)));
     }
     private void followsTxtBoxFilter(){
         //RUN QUERY
@@ -170,12 +181,18 @@ public class ListTricountsView extends BasicWindow {
             }
         }
     }
+
     private void openTricount(Tricount tricount, User user) {
-        if (user.isAdmin()){
-            user= tricount.getCreator();
+        if (user.isAdmin()) {
+            user = tricount.getCreator();
         } else {
             user = getLoggedUser();
         }
-        controller.openTricount(tricount,user);
+        controller.openTricount(tricount, user);
+
+//        private void openTricount (Tricount tricount) {
+//            Controller.navigateTo(new ViewTricountController(tricount, Security.getLoggedUser()));
+//
+//        }
     }
 }

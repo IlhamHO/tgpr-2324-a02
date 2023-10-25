@@ -110,6 +110,11 @@ public class ViewTricountView extends DialogWindow {
             if (tricount.getDescription() != null) {
                 lblDescription.setText(tricount.getDescription());
             }
+
+            if (tricount.getDescription() == null) lblDescription.setText("");
+            else lblDescription.setText(tricount.getDescription());
+            
+
             lblCreatedby.setText(tricount.getCreator().toString());
             lblDate.setText(tricount.getCreatedAt().asString());
             d =controller.totalExpenses();

@@ -24,6 +24,9 @@ public class ListTricountsController extends Controller {
     public void viewProfile(){
         Controller.navigateTo(new ProfileController());
     }
+    public void editTricount(){
+        Controller.navigateTo(new EditTricountController(Tricount.getByKey(4), User.getByKey(1)));
+    }
     public void logout(){
         Security.logout();
         Controller.navigateTo(new LoginController());
