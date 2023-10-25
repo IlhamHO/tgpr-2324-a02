@@ -6,7 +6,10 @@ import com.googlecode.lanterna.gui2.GridLayout;
 import com.googlecode.lanterna.gui2.Panel;
 import com.googlecode.lanterna.gui2.*;
 import com.googlecode.lanterna.gui2.dialogs.DialogWindow;
+import tgpr.tricount.controller.EditTricountController;
 import tgpr.tricount.controller.ViewTricountController;
+import tgpr.tricount.model.Security;
+import tgpr.tricount.model.User;
 import tgpr.framework.Layouts;
 import tgpr.framework.ViewManager;
 import com.googlecode.lanterna.gui2.Label;
@@ -20,6 +23,7 @@ import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.util.List;
 import static tgpr.tricount.model.Security.getLoggedUser;
+
 public class ViewTricountView extends DialogWindow {
     private final ViewTricountController controller;
     private final Tricount tricount;
@@ -88,13 +92,20 @@ public class ViewTricountView extends DialogWindow {
 
         btnBalance = new Button("Balance",this::balance).addTo(buttons);
         btnNewExpense = new Button("New Expense",this::newExpense).addTo(buttons);
-        btnEditTricount = new Button("Edit Tricount", this::edit).addTo(buttons);
+        btnEditTricount = new Button("Edit Tricount", this::editTricount).addTo(buttons);
         btnClose = new Button("Close", this::close).addTo(buttons);
         refresh();
     }
-    private void edit() {
-        controller.edit();
+    private void editTricount() {
+        User user = Security.getLoggedUser();
+        if (user.isAdmin()) {
+            user = tricount.getCreator();
+        } else {
+            user = getLoggedUser();
+        }
+        controller.navigateTo(new EditTricountController(tricount, user));
     }
+
     private void newExpense() {
         controller.newExpense();
     }
