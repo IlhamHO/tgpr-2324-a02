@@ -11,6 +11,8 @@ import tgpr.framework.*;
 import tgpr.tricount.controller.AddTricountController;
 import tgpr.tricount.controller.EditTricountController;
 import tgpr.tricount.controller.ListTricountsController;
+import tgpr.tricount.controller.ViewTricountController;
+import tgpr.tricount.model.Security;
 import tgpr.tricount.model.Tricount;
 import tgpr.tricount.model.User;
 
@@ -176,6 +178,6 @@ public class ListTricountsView extends BasicWindow {
         }
     }
     private void openTricount(Tricount tricount) {
-        System.out.println(tricount.getTitle());
+        Controller.navigateTo(new ViewTricountController(tricount, Security.getLoggedUser()));
     }
 }
