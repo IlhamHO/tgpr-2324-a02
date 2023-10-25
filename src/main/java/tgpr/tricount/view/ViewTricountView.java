@@ -6,14 +6,12 @@ import com.googlecode.lanterna.gui2.GridLayout;
 import com.googlecode.lanterna.gui2.Panel;
 import com.googlecode.lanterna.gui2.*;
 import com.googlecode.lanterna.gui2.dialogs.DialogWindow;
+import tgpr.framework.*;
+import tgpr.tricount.controller.AddOperationController;
 import tgpr.tricount.controller.ViewTricountController;
-import tgpr.framework.Layouts;
-import tgpr.framework.ViewManager;
 import com.googlecode.lanterna.gui2.Label;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.gui2.EmptySpace;
-import tgpr.framework.ColumnSpec;
-import tgpr.framework.ObjectTable;
 
 import tgpr.tricount.model.Operation;
 import tgpr.tricount.model.Tricount;
@@ -104,7 +102,7 @@ public class ViewTricountView extends DialogWindow {
         Panel buttons = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL)).setLayoutData(Layouts.LINEAR_CENTER).addTo(root);
 //les  boutons n'envoient vers rien
         btnBalance = new Button("Balance").addTo(buttons);
-        btnNewExpense = new Button("New Expense").addTo(buttons);
+        btnNewExpense = new Button("New Expense",() -> Controller.navigateTo(new AddOperationController(tricount))).addTo(buttons);
         btnEditTricount = new Button("Edit Tricount").addTo(buttons);
         btnClose = new Button("Close", this::close).addTo(buttons);
 
