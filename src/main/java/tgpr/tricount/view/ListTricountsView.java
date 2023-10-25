@@ -9,8 +9,10 @@ import com.googlecode.lanterna.gui2.menu.MenuItem;
 import com.googlecode.lanterna.input.KeyStroke;
 import tgpr.framework.*;
 import tgpr.tricount.controller.AddTricountController;
+import tgpr.tricount.controller.EditTricountController;
 import tgpr.tricount.controller.ListTricountsController;
 import tgpr.tricount.model.Tricount;
+import tgpr.tricount.model.User;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -76,6 +78,9 @@ public class ListTricountsView extends BasicWindow {
 
         MenuItem menuViewProfile = new MenuItem("View Profile", controller::viewProfile);
         menuFile.add(menuViewProfile);
+        
+        MenuItem menuViewTricount = new MenuItem("Edit Tricount", controller::editTricount);
+        menuFile.add(menuViewTricount);
 
         MenuItem menuLogout = new MenuItem("Logout", controller::logout);
         menuFile.add(menuLogout);
@@ -109,6 +114,9 @@ public class ListTricountsView extends BasicWindow {
     }
     private void createTricount(){
         Controller.navigateTo(new AddTricountController());
+    }
+    private void editTricount(){
+        Controller.navigateTo(new EditTricountController(Tricount.getByKey(4), User.getByKey(2)));
     }
     private void followsTxtBoxFilter(){
         //RUN QUERY

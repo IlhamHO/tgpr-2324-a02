@@ -66,7 +66,7 @@ public class SignupController extends Controller{
                 User newUser = new User(mail.toLowerCase(), hashedPassword, fullName, Role.User, iban);
                 newUser.save();
                 Security.login(newUser);
-                Controller.navigateTo(new TestController());
+                Controller.navigateTo(new ListTricountsController());
                 view.close();
             }
         }

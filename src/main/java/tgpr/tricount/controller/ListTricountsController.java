@@ -5,6 +5,7 @@ import tgpr.framework.Controller;
 import tgpr.framework.Model;
 import tgpr.tricount.model.Security;
 import tgpr.tricount.model.Tricount;
+import tgpr.tricount.model.User;
 import tgpr.tricount.view.ListTricountsView;
 
 import java.util.ArrayList;
@@ -22,6 +23,9 @@ public class ListTricountsController extends Controller {
     //METHODS
     public void viewProfile(){
         Controller.navigateTo(new ProfileController());
+    }
+    public void editTricount(){
+        Controller.navigateTo(new EditTricountController(Tricount.getByKey(4), User.getByKey(1)));
     }
     public void logout(){
         Security.logout();
