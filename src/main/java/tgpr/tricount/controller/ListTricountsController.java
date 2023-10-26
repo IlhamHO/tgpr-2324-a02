@@ -24,9 +24,6 @@ public class ListTricountsController extends Controller {
     public void viewProfile(){
         Controller.navigateTo(new ProfileController());
     }
-    public void editTricount(){
-        Controller.navigateTo(new EditTricountController(Tricount.getByKey(4), User.getByKey(1)));
-    }
     public void logout(){
         Security.logout();
         Controller.navigateTo(new LoginController());
@@ -35,6 +32,7 @@ public class ListTricountsController extends Controller {
         System.exit(0);
     }
     public void getTricountsByPattern(String pattern) {
+        System.out.println(pattern);
         tricountsList = Model.queryList(Tricount.class,
                 "SELECT * \n" +
                         "FROM tricounts t\n" +
@@ -49,7 +47,12 @@ public class ListTricountsController extends Controller {
 
     }
     @Override
+
     public Window getView() {
         return new ListTricountsView(this);
+    }
+
+    public void openTricount(Tricount tricount, User user) {
+        Controller.navigateTo(new ViewTricountController(tricount,user));
     }
 }
