@@ -12,9 +12,9 @@ public class TestController extends Controller {
 //    private final TestView view = new TestView(this);
 
     //HADRI___Menu principal de list_tricount
-    public void viewProfile(){
-        Controller.navigateTo(new ProfileController());
-    }
+//    public void viewProfile(){
+//        Controller.navigateTo(new ProfileController());
+//    }
     public void ViewChangePassword(){
         Controller.navigateTo(new ChangePasswordController());
     }
