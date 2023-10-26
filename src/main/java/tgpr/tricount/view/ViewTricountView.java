@@ -92,19 +92,23 @@ public class ViewTricountView extends DialogWindow {
 
         btnBalance = new Button("Balance",this::balance).addTo(buttons);
         btnNewExpense = new Button("New Expense",this::newExpense).addTo(buttons);
-        btnEditTricount = new Button("Edit Tricount", this::editTricount).addTo(buttons);
+        btnEditTricount = new Button("Edit Tricount", this::edit).addTo(buttons);
         btnClose = new Button("Close", this::close).addTo(buttons);
         refresh();
     }
-    private void editTricount() {
-        User user = Security.getLoggedUser();
-        if (user.isAdmin()) {
-            user = tricount.getCreator();
-        } else {
-            user = getLoggedUser();
-        }
-        controller.navigateTo(new EditTricountController(tricount, user));
+
+    private void edit() {controller.edit();
     }
+
+//    private void editTricount() {
+//        User user = Security.getLoggedUser();
+//        if (user.isAdmin()) {
+//            user = tricount.getCreator();
+//        } else {
+//            user = getLoggedUser();
+//        }
+//        controller.navigateTo(new EditTricountController(tricount, user));
+//    }
 
     private void newExpense() {
         controller.newExpense();
