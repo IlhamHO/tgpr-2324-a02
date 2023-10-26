@@ -5,6 +5,7 @@ import tgpr.framework.Controller;
 import tgpr.framework.Model;
 import tgpr.tricount.model.Security;
 import tgpr.tricount.model.Tricount;
+import tgpr.tricount.model.User;
 import tgpr.tricount.view.ListTricountsView;
 
 import java.util.ArrayList;
@@ -31,6 +32,7 @@ public class ListTricountsController extends Controller {
         System.exit(0);
     }
     public void getTricountsByPattern(String pattern) {
+        System.out.println(pattern);
         tricountsList = Model.queryList(Tricount.class,
                 "SELECT * \n" +
                         "FROM tricounts t\n" +
@@ -45,7 +47,12 @@ public class ListTricountsController extends Controller {
 
     }
     @Override
+
     public Window getView() {
         return new ListTricountsView(this);
+    }
+
+    public void openTricount(Tricount tricount, User user) {
+        Controller.navigateTo(new ViewTricountController(tricount,user));
     }
 }

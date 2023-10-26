@@ -12,7 +12,9 @@ import tgpr.framework.Margin;
 import tgpr.framework.Spacing;
 import tgpr.tricount.controller.AddTricountController;
 import tgpr.tricount.controller.ChangePasswordController;
+import tgpr.tricount.controller.EditTricountController;
 import tgpr.tricount.controller.TestController;
+import tgpr.tricount.model.Tricount;
 import tgpr.tricount.model.User;
 import tgpr.tricount.model.Security;
 
@@ -46,8 +48,12 @@ public class TestView extends BasicWindow {
 
     //HADRI___Test "Create tricount"
     private final Button createTricountTestButton = new Button("Create tricount (test)",this::testCreateTricount);
+    private final Button editTricountTestButton = new Button("Edit tricount (Test)", this::testEditTricount);
     private void testCreateTricount(){
         Controller.navigateTo(new AddTricountController());
+    }
+    private void testEditTricount(){
+        Controller.navigateTo(new EditTricountController(Tricount.getByKey(4),User.getByKey(2)));
     }
 
     // la première combo contient des objets de type User
@@ -70,7 +76,7 @@ public class TestView extends BasicWindow {
 
         //HADRI___Test "Create tricount"
         createTricountTestButton.addTo(root);
-
+        editTricountTestButton.addTo(root);
 
         cbo1 = new ComboBox<User>()
                 .sizeTo(25)
