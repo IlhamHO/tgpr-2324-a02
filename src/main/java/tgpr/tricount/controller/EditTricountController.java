@@ -65,7 +65,11 @@ public class EditTricountController extends Controller{
         return tricount.getTitle();
     }
     public String descriptionTricount(){
-        return tricount.getDescription();
+        String description = tricount.getDescription();
+        if (description == null)
+            return "";
+        else
+            return description;
     }
     public boolean userHasSpent(){
         if(Subscription.getByKey(tricount.getId(), user.getId())!=null)

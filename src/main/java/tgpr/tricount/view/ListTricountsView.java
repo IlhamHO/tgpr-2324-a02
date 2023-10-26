@@ -12,14 +12,18 @@ import tgpr.tricount.controller.AddTricountController;
 import tgpr.tricount.controller.EditTricountController;
 import tgpr.tricount.controller.ListTricountsController;
 import tgpr.tricount.controller.ViewTricountController;
+import tgpr.tricount.model.Tricount;
+import tgpr.tricount.model.User;
+
+import static tgpr.framework.Controller.navigateTo;
+import static tgpr.tricount.model.Security.*;
+
 import tgpr.tricount.model.Security;
 import tgpr.tricount.model.Tricount;
 import tgpr.tricount.model.User;
 
 import java.util.List;
 import java.util.function.Consumer;
-
-import static tgpr.tricount.model.Security.getLoggedUser;
 
 public class ListTricountsView extends BasicWindow {
     //ATTRIBUTES
@@ -80,9 +84,6 @@ public class ListTricountsView extends BasicWindow {
 
         MenuItem menuViewProfile = new MenuItem("View Profile", controller::viewProfile);
         menuFile.add(menuViewProfile);
-        
-        MenuItem menuViewTricount = new MenuItem("Edit Tricount", controller::editTricount);
-        menuFile.add(menuViewTricount);
 
         MenuItem menuLogout = new MenuItem("Logout", controller::logout);
         menuFile.add(menuLogout);
@@ -115,7 +116,7 @@ public class ListTricountsView extends BasicWindow {
         return "Tricount (" + getLoggedUser().getMail() + " - " + getLoggedUser().getRole() + ")";
     }
     private void createTricount(){
-        Controller.navigateTo(new AddTricountController());
+        navigateTo(new AddTricountController());
     }
     private void editTricount(){
         Controller.navigateTo(new EditTricountController(Tricount.getByKey(4), User.getByKey(2)));
@@ -168,7 +169,7 @@ public class ListTricountsView extends BasicWindow {
                         + (participants == 0 ? "no":participants) + " friend" + (participants > 1 ? "s":""))
                         .center().addTo(tricount);
                 Button open = new Button("Open", () -> {
-                    openTricount(objTricount);
+                    openTricount(objTricount,getLoggedUser());
                 }).center().addTo(tricount);
 
                 border.addTo(tricountsGrid);
@@ -177,7 +178,18 @@ public class ListTricountsView extends BasicWindow {
             }
         }
     }
-    private void openTricount(Tricount tricount) {
-        Controller.navigateTo(new ViewTricountController(tricount, Security.getLoggedUser()));
+
+    private void openTricount(Tricount tricount, User user) {
+        if (user.isAdmin()) {
+            user = tricount.getCreator();
+        } else {
+            user = getLoggedUser();
+        }
+        controller.openTricount(tricount, user);
+
+//        private void openTricount (Tricount tricount) {
+//            Controller.navigateTo(new ViewTricountController(tricount, Security.getLoggedUser()));
+//
+//        }
     }
 }
