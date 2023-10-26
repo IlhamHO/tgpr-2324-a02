@@ -11,15 +11,26 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+
+
+
 public class ViewBalanceController extends Controller {
+
     private final Tricount tricount;
+
     private final User user;
+
     private final ViewBalanceView view ;
+
     public ViewBalanceController(Tricount tricount, User user) {
         this.tricount = tricount;
         this.user = user;
         this.view = new ViewBalanceView(this);
     }
+
+
+
+
     public Map<String, Double> participantsBalance(){
         double balance;
         Map<String, Double> tableauAssociatif = new HashMap<>();
@@ -30,6 +41,7 @@ public class ViewBalanceController extends Controller {
         }
         return tableauAssociatif;
     }
+
     public Double participantBalance(User user){
         double myPayment = 0.0;
         // System.out.println("------- participantBalance -----------");
@@ -46,6 +58,7 @@ public class ViewBalanceController extends Controller {
         }
         return this.participantExpenses(user)-myPayment;
     }
+
     public Double participantExpenses(User user){
         Repartition repartition;
         int sumRepatitionWeight;
@@ -79,8 +92,12 @@ public class ViewBalanceController extends Controller {
         System.out.println("User : " + user.getFullName() + ", myExpenses : " + myExpenses);
         return myExpenses;
     }
+
     @Override
     public Window getView() {
         return this.view;
     }
+
 }
+
+
