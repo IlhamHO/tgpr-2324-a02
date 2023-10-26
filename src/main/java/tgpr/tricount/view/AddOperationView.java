@@ -1,6 +1,5 @@
 package tgpr.tricount.view;
 
-import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.gui2.*;
 import com.googlecode.lanterna.gui2.Button;
@@ -8,19 +7,14 @@ import com.googlecode.lanterna.gui2.Label;
 import com.googlecode.lanterna.gui2.Panel;
 import com.googlecode.lanterna.gui2.dialogs.DialogWindow;
 import tgpr.framework.ErrorList;
-import tgpr.framework.Margin;
-import tgpr.framework.Spacing;
 import tgpr.tricount.controller.AddOperationController;
 import tgpr.tricount.model.Repartition;
 import tgpr.tricount.model.Template;
-import tgpr.tricount.model.Tricount;
 import tgpr.tricount.model.User;
 
-import java.awt.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.util.Date;
 import java.util.List;
 
 import static java.lang.Double.parseDouble;
@@ -55,21 +49,20 @@ public class AddOperationView extends DialogWindow {
         private LocalDate operationDate = LocalDate.now();
 
         //Paid by
-        private final Label paid = new Label("Paid by:");
-        private final ComboBox<User> users = AddOperationController.getAllUsersInPayedByList();
+        private final Label paidLabel = new Label("Paid by:");
+        private final ComboBox<User> paidByUsers;
 
-        //Repartition template
-        private final Label repartition = new Label("");
+    //Repartition template
+        private final Label repartitionLabel = new Label("");
         private final Panel subRepartitionPanel = Panel.horizontalPanel();
             //Sub panel repartition
-            private final ComboBox<Template> customRepartition = AddOperationController.templatesLoading();
+            private final ComboBox<Template> templatesComboBox;
             private final Button apply = new Button("Apply");
 
         //Weight
         private final Label weight = new Label("");
-        private final CheckBoxList<Repartition> repartitionList = new CheckBoxList<Repartition>();
-    private final Label weightError = new Label("you must select at least one").setForegroundColor(TextColor.ANSI.RED);
-
+        private final Label weightError = new Label("you must select at least one").setForegroundColor(TextColor.ANSI.RED);
+        private final CheckBoxList<Repartition> repartitions;
         //Buttons
         private final Panel buttons = Panel.horizontalPanel().end();
             private final Button save = new Button("Save").addTo(buttons);
@@ -81,6 +74,13 @@ public class AddOperationView extends DialogWindow {
         setHints(List.of(Hint.CENTERED, Hint.MODAL));
         setComponent(root);
 
+        //Attributs de contexte
+            //Participants
+            paidByUsers = this.controller.currentUsers;
+            //Templates
+            templatesComboBox = this.controller.getTemplatesList();
+            repartitions = this.controller.generateRepartitions();
+            
         root.addEmpty();
 
         grid.addTo(root);
@@ -104,20 +104,20 @@ public class AddOperationView extends DialogWindow {
             dateError.addTo(grid);
 
             //Payed by
-            paid.addTo(grid);
-            users.addTo(grid);
+            paidLabel.addTo(grid);
+            paidByUsers.addTo(grid);
             grid.addEmpty().addEmpty();
 
             //Repartition template
-            repartition.addTo(grid).setText("Use a repartition\n template (optional):");
+            repartitionLabel.addTo(grid).setText("Use a repartition\n template (optional):");
             subRepartitionPanel.addTo(grid);
-                customRepartition.addTo(subRepartitionPanel);
+                templatesComboBox.addTo(subRepartitionPanel);
                 apply.addTo(subRepartitionPanel);
             grid.addEmpty().addEmpty();
 
             //Repartition list
             weight.addTo(grid).setText("For whom:\n(weight: ←/→ or -/+)");
-            repartitionList.addTo(grid);
+            repartitions.addTo(grid);
 
             grid.addEmpty();
             weightError.addTo(grid);
