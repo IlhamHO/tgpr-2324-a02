@@ -58,9 +58,9 @@ public class EditTricountController extends Controller{
 
     public String CreatorTricount(int userId, int tricountCreatorId){
         if(userId == tricountCreatorId)
-            return "(*)";
+            return "(creator)";
         else
-            return "";
+            return " ";
     }
     public String titleTricount(){
         return tricount.getTitle();
@@ -68,17 +68,19 @@ public class EditTricountController extends Controller{
     public String descriptionTricount(){
         String description = tricount.getDescription();
         if (description == null)
-            return "";
+            return " ";
         else
             return description;
     }
-    public String userHasSpent(){
+    public String userHasSpent(User user){
         System.out.println("EditTricountController : check userHasSpent");
         int currentTricountId = tricount.getId();
+        System.out.println(currentTricountId);
         int currentUserId = user.getId();
+        System.out.println(currentUserId);
         if(Repartition.getIfWeight(currentTricountId, currentUserId ))
             return "(*)";
         else
-            return "(*)";
+            return " ";
     }
 }

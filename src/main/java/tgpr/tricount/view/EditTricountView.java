@@ -53,7 +53,7 @@ public class EditTricountView extends DialogWindow {
         lstUserInTricount.addTo(panel);
         List<User> userInTricount = controller.participants();
         for(var user : userInTricount){
-            lstUserInTricount.addItem(user.getFullName() + controller.CreatorTricount(user.getId() , controller.getTricount().getCreatorId()  )  + controller.userHasSpent(), () -> supprimUserFromTricount());
+            lstUserInTricount.addItem(user.getFullName() + controller.CreatorTricount(user.getId() , controller.getTricount().getCreatorId()  )  + controller.userHasSpent(user), () -> supprimUserFromTricount());
         }
         return panel;
     }
@@ -90,7 +90,7 @@ public class EditTricountView extends DialogWindow {
         for(var user : userInTricount){
             lstUserInTricount.addItem(user.getFullName()
                     + controller.CreatorTricount(user.getId(), controller.getTricount().getCreatorId() )
-                    + controller.userHasSpent(), () -> supprimUserFromTricount());
+                    + controller.userHasSpent(user), () -> supprimUserFromTricount());
         };
     }
     private void template(){
