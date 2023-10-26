@@ -15,6 +15,9 @@ public class TestController extends Controller {
     public void viewProfile(){
         Controller.navigateTo(new ProfileController());
     }
+    public void ViewChangePassword(){
+        Controller.navigateTo(new ChangePasswordController());
+    }
     public void logout(){
         Security.logout();
         Controller.navigateTo(new LoginController());
