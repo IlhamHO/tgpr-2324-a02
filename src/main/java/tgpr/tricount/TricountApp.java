@@ -6,6 +6,9 @@ import tgpr.tricount.controller.AddTricountController;
 import tgpr.tricount.controller.LoginController;
 import tgpr.tricount.controller.TestController;
 import tgpr.tricount.controller.ViewTricountController;
+
+import tgpr.tricount.controller.*;
+
 import tgpr.tricount.model.Tricount;
 import tgpr.tricount.controller.ProfileController;
 import tgpr.tricount.controller.TestController;
