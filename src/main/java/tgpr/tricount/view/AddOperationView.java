@@ -7,15 +7,24 @@ import com.googlecode.lanterna.gui2.Button;
 import com.googlecode.lanterna.gui2.Label;
 import com.googlecode.lanterna.gui2.Panel;
 import com.googlecode.lanterna.gui2.dialogs.DialogWindow;
+import tgpr.framework.ErrorList;
 import tgpr.framework.Margin;
 import tgpr.framework.Spacing;
 import tgpr.tricount.controller.AddOperationController;
 import tgpr.tricount.model.Repartition;
 import tgpr.tricount.model.Template;
+import tgpr.tricount.model.Tricount;
 import tgpr.tricount.model.User;
 
 import java.awt.*;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.Date;
 import java.util.List;
+
+import static java.lang.Double.parseDouble;
+import static java.lang.Integer.parseInt;
 
 public class AddOperationView extends DialogWindow {
     //ATRIBUTES
@@ -31,7 +40,7 @@ public class AddOperationView extends DialogWindow {
 
         //Title
         private final Label title = new Label("Title:");
-        private final TextBox txtTitle = new TextBox().sizeTo(45);
+        private final TextBox txtTitle = new TextBox().sizeTo(30);
         private final Label titleError = new Label("minimum 3 chars").setForegroundColor(TextColor.ANSI.RED);
 
         //Amount
@@ -41,26 +50,25 @@ public class AddOperationView extends DialogWindow {
 
         //Date
         private final Label date = new Label("Date:");
-        private final TextBox txtDate = new TextBox().sizeTo(10);
+        private final TextBox txtDate = new TextBox().sizeTo(11);
         private final Label dateError = new Label("date may not be in the future").setForegroundColor(TextColor.ANSI.RED);
+        private LocalDate operationDate = LocalDate.now();
 
         //Paid by
         private final Label paid = new Label("Paid by:");
-        private final ComboBox<User> users = new ComboBox<User>();
+        private final ComboBox<User> users = AddOperationController.getAllUsersInPayedByList();
 
         //Repartition template
-        private final Label repartition = new Label("Use a repartition template (optional):")
-                .sizeTo(20);
+        private final Label repartition = new Label("");
         private final Panel subRepartitionPanel = Panel.horizontalPanel();
             //Sub panel repartition
-            private final ComboBox<Template> customRepartition = new ComboBox<Template>();
+            private final ComboBox<Template> customRepartition = AddOperationController.templatesLoading();
             private final Button apply = new Button("Apply");
 
         //Weight
-        private final Label weight = new Label("For whom:\n(weight: ←/→ or -/+)");
+        private final Label weight = new Label("");
         private final CheckBoxList<Repartition> repartitionList = new CheckBoxList<Repartition>();
     private final Label weightError = new Label("you must select at least one").setForegroundColor(TextColor.ANSI.RED);
-
 
         //Buttons
         private final Panel buttons = Panel.horizontalPanel().end();
@@ -78,42 +86,75 @@ public class AddOperationView extends DialogWindow {
         grid.addTo(root);
 
             title.addTo(grid);
-            txtTitle.addTo(grid);
+            txtTitle.addTo(grid).setTextChangeListener((a, b) -> validate());
 
             grid.addEmpty();
             titleError.addTo(grid);
 
             amount.addTo(grid);
-            txtAmount.addTo(grid);
+            txtAmount.addTo(grid).setTextChangeListener((a,b) -> validate());
 
             grid.addEmpty();
             amountError.addTo(grid);
 
             date.addTo(grid);
-            txtDate.addTo(grid);
+            txtDate.addTo(grid).setTextChangeListener((a,b) -> validate());
 
             grid.addEmpty();
             dateError.addTo(grid);
 
+            //Payed by
             paid.addTo(grid);
             users.addTo(grid);
+            grid.addEmpty().addEmpty();
 
-            repartition.addTo(grid);
+            //Repartition template
+            repartition.addTo(grid).setText("Use a repartition\n template (optional):");
             subRepartitionPanel.addTo(grid);
                 customRepartition.addTo(subRepartitionPanel);
                 apply.addTo(subRepartitionPanel);
+            grid.addEmpty().addEmpty();
 
-            weight.addTo(grid);
+            //Repartition list
+            weight.addTo(grid).setText("For whom:\n(weight: ←/→ or -/+)");
             repartitionList.addTo(grid);
 
             grid.addEmpty();
             weightError.addTo(grid);
 
+        //Buttons line
         buttons.addTo(root);
             save.addTo(buttons);
             saveRepartition.addTo(buttons);
             cancel.addTo(buttons);
 
         txtTitle.takeFocus();
+    }
+    private void validate(){
+        var errors = new ErrorList();
+
+        if (!txtTitle.getText().isEmpty()) {
+            titleError.setVisible(txtTitle.getText().length() < 3);
+            errors.add("wrong title");
+        }
+        if (!txtAmount.getText().isEmpty() && txtAmount.getText().isValidDouble()) {
+            amountError.setVisible(parseDouble(txtAmount.getText()) <= 0);
+            errors.add("wrong amount");
+        }
+
+        boolean dateErrorBool = false;
+
+        try {
+            DateTimeFormatter format = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+            operationDate = LocalDate.parse(txtDate.getText(),format);
+        } catch (DateTimeParseException e) {
+            dateErrorBool=true;
+        }
+
+        if (!dateErrorBool){
+            System.out.println("now : "+LocalDate.now());
+            dateError.setVisible(operationDate.isAfter(LocalDate.now()));
+            errors.add("wrong date");
+        }
     }
 }
