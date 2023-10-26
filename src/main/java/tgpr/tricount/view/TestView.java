@@ -11,6 +11,7 @@ import tgpr.framework.Controller;
 import tgpr.framework.Margin;
 import tgpr.framework.Spacing;
 import tgpr.tricount.controller.AddTricountController;
+import tgpr.tricount.controller.ChangePasswordController;
 import tgpr.tricount.controller.TestController;
 import tgpr.tricount.model.User;
 import tgpr.tricount.model.Security;
@@ -36,6 +37,9 @@ public class TestView extends BasicWindow {
 
         MenuItem menuExit = new MenuItem("Exit", controller::exit);
         menuFile.add(menuExit);
+
+        MenuItem menuChangePassword = new MenuItem("Change Password", controller::ViewChangePassword);
+        menuFile.add(menuChangePassword);
 
         return menuBar;
     }

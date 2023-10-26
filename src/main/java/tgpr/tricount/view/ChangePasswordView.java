@@ -18,29 +18,30 @@ public class ChangePasswordView extends DialogWindow {
     private final TextBox txtOldPassword;
     private final TextBox txtPassword;
     private final TextBox txtConfPassword;
+    private final Button btnSave;
+    private final Button btnCancel;
     private final Label errPassword;
     private final Label errOldPassword;
     private final Label errPasswordConfirm;
-    private final User user;
 
-    public ChangePasswordView(ChangePasswordController controller, User user) {
+    public ChangePasswordView(ChangePasswordController controller) {
         super("Change Password");
-        this.user = user;
         this.controller = controller;
 
         setHints(List.of(Hint.CENTERED, Hint.FIXED_SIZE));
         setCloseWindowWithEscape(true);
-        setFixedSize(new TerminalSize(55, 15));
+        setFixedSize(new TerminalSize(40, 10));
 
         Panel root = new Panel();
+        setComponent(root);
         root.setLayoutManager(new GridLayout(2).setTopMarginSize(1));
 
         new Label("Old Password:").addTo(root);
         txtOldPassword = new TextBox(new TerminalSize(20, 1)).addTo(root)
                 .setValidationPattern(Pattern.compile("^(?=.*[A-Z])(?=.*[a-z])(?=.*[^a-zA-Z0-9])(?=.*\\d).{8,}$"))
                 .setMask('*')
-                .setTextChangeListener((txt, byUser)-> validate());;
-        new EmptySpace().addTo(root);
+                .setTextChangeListener((txt, byUser)-> validate());
+        root.addEmpty();
         errOldPassword = new Label("").addTo(root)
                 .setForegroundColor(TextColor.ANSI.RED);
 
@@ -49,7 +50,7 @@ public class ChangePasswordView extends DialogWindow {
                 .setValidationPattern(Pattern.compile("^(?=.*[A-Z])(?=.*[a-z])(?=.*[^a-zA-Z0-9])(?=.*\\d).{8,}$"))
                 .setMask('*')
                 .setTextChangeListener((txt, byUser)-> validate());
-        new EmptySpace().addTo(root);
+        root.addEmpty();
         errPassword = new Label("").addTo(root)
                 .setForegroundColor(TextColor.ANSI.RED);
 
@@ -58,17 +59,17 @@ public class ChangePasswordView extends DialogWindow {
                 .setValidationPattern(Pattern.compile("^(?=.*[A-Z])(?=.*[a-z])(?=.*[^a-zA-Z0-9])(?=.*\\d).{8,}$"))
                 .setMask('*')
                 .setTextChangeListener((txt, byUser)-> validate());;
-        new EmptySpace().addTo(root);
+        root.addEmpty();
         errPasswordConfirm = new Label("").addTo(root)
                 .setForegroundColor(TextColor.ANSI.RED);
 
-        new EmptySpace().addTo(root);
-        new EmptySpace().addTo(root);
+        root.addEmpty();
+        root.addEmpty();
 
-        var buttons = new Panel().addTo(root).
-                setLayoutManager(new LinearLayout(Direction.HORIZONTAL));
-        new Button("Save", this::add).addTo(buttons).setEnabled(false);
-        new Button("Cancel", this::close).addTo(buttons);
+        var buttons = new Panel().addTo(root)
+                .setLayoutManager(new LinearLayout(Direction.HORIZONTAL));
+        btnSave = new Button("Save", this::add).addTo(buttons).setEnabled(false);
+        btnCancel = new Button("Cancel", this::close).addTo(buttons);
     }
     private void add(){
         controller.save(Tools.hash(txtPassword.getText()));
