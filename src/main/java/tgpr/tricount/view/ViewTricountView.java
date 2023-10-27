@@ -105,12 +105,12 @@ public class ViewTricountView extends DialogWindow {
 //    }
 
     private void newExpense() {
-        controller.newExpense();
+        controller.newExpense(this);
     }
     private void balance() {
         controller.balance();
     }
-    private void refresh(){
+    public void refresh(){
         DecimalFormat df = new DecimalFormat("#.00 €") ;
         df.setRoundingMode(RoundingMode.HALF_DOWN);
         Double d;

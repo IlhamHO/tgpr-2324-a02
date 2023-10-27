@@ -6,8 +6,11 @@ import com.googlecode.lanterna.gui2.Window;
 import tgpr.framework.Controller;
 import tgpr.tricount.model.*;
 import tgpr.tricount.view.AddOperationView;
+import tgpr.tricount.view.ViewTricountView;
 
 public class AddOperationController extends Controller {
+    public final ViewTricountView viewTricountView;
+    enum errorsFields{title,amount,date,weight};
     public final Tricount currentTricount;
     public final ComboBox<Template> currentTemplates;
     public final CheckBoxList<Repartition> currentRepartitions;
@@ -30,10 +33,18 @@ public class AddOperationController extends Controller {
         }
         return combo;
     }
-    public AddOperationController(Tricount tricount){
+    public AddOperationController(Tricount tricount, ViewTricountView viewTricountView){
+        //Tricount Initialization
         currentTricount = tricount;
+        this.viewTricountView = viewTricountView;
 
+        //Operation Initialization based on tricount
         currentOperation = new Operation();
+        currentOperation.setId(0);
+        currentOperation.setInitiatorId(Security.getLoggedUserId());
+        currentOperation.setTricountId(currentTricount.getId());
+
+        //Context Variables Initialization
         currentUsers = getParticipantsList();
         currentTemplates = getTemplatesList();
         currentRepartitions = generateRepartitions();
@@ -43,10 +54,20 @@ public class AddOperationController extends Controller {
         for (int i = 0 ; i < currentUsers.getItemCount() ; ++i){
             Repartition rep = new Repartition();
             rep.setUserId(currentUsers.getItem(i).getId());
-            rep.setWeight(0);
-            res.addItem(rep);
+            rep.setWeight(1);
+            res.addItem(rep,true);
         }
         return res;
+    }
+    public int whereIsCurrentUserInParticipantsListIdx(ComboBox<User> combo){
+        var user = Security.getLoggedUser().getId();
+
+        for (int i = 0 ; i < combo.getItemCount() ; ++i) {
+            if (combo.getItem(i).getId() == user){
+                return i;
+            }
+        }
+        return 0;
     }
     @Override
     public Window getView() {

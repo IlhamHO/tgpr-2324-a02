@@ -11,15 +11,13 @@ import static tgpr.tricount.model.Security.getLoggedUser;
 public class ViewTricountController extends Controller {
     private final Tricount tricount;
     private final User user;
-    private final ViewTricountView view ;
     public ViewTricountController(Tricount tricount, User user){
         this.tricount = tricount;
         this.user=getLoggedUser() ;
-        view = new ViewTricountView(this, tricount);
     }
     @Override
     public Window getView() {
-        return view;
+        return new ViewTricountView(this, tricount);
     }
     public Double totalExpenses(){
         List<Operation> operationList=this.tricount.getOperations();
@@ -82,7 +80,7 @@ public class ViewTricountController extends Controller {
          Controller.navigateTo(new EditTricountController(tricount,user));
        // System.out.println("test");
     }
-    public void newExpense(){
-        navigateTo(new AddOperationController(tricount));
+    public void newExpense(ViewTricountView viewTricountView){
+        navigateTo(new AddOperationController(tricount, viewTricountView));
     }
 }
