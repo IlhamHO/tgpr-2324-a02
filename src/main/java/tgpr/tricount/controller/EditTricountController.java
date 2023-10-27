@@ -3,6 +3,7 @@ package tgpr.tricount.controller;
 import com.googlecode.lanterna.gui2.Window;
 import tgpr.framework.Controller;
 import tgpr.framework.Model;
+import tgpr.tricount.model.Repartition;
 import tgpr.tricount.model.Subscription;
 import tgpr.tricount.model.Tricount;
 import tgpr.tricount.model.User;
@@ -57,9 +58,9 @@ public class EditTricountController extends Controller{
 
     public String CreatorTricount(int userId, int tricountCreatorId){
         if(userId == tricountCreatorId)
-            return "(*)";
+            return "(creator)";
         else
-            return "";
+            return " ";
     }
     public String titleTricount(){
         return tricount.getTitle();
@@ -67,14 +68,19 @@ public class EditTricountController extends Controller{
     public String descriptionTricount(){
         String description = tricount.getDescription();
         if (description == null)
-            return "";
+            return " ";
         else
             return description;
     }
-    public boolean userHasSpent(){
-        if(Subscription.getByKey(tricount.getId(), user.getId())!=null)
-            return true;
+    public String userHasSpent(User user){
+        System.out.println("EditTricountController : check userHasSpent");
+        int currentTricountId = tricount.getId();
+        System.out.println(currentTricountId);
+        int currentUserId = user.getId();
+        System.out.println(currentUserId);
+        if(Repartition.getIfWeight(currentTricountId, currentUserId ))
+            return "(*)";
         else
-            return false;
+            return " ";
     }
 }

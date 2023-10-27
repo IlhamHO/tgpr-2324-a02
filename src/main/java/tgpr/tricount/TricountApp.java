@@ -2,12 +2,16 @@ package tgpr.tricount;
 
 import tgpr.framework.Controller;
 import tgpr.framework.Model;
-
 import tgpr.tricount.controller.AddTricountController;
 import tgpr.tricount.controller.LoginController;
 import tgpr.tricount.controller.TestController;
 import tgpr.tricount.controller.ViewTricountController;
+
+import tgpr.tricount.controller.*;
+
 import tgpr.tricount.model.Tricount;
+import tgpr.tricount.controller.ProfileController;
+import tgpr.tricount.controller.TestController;
 import tgpr.tricount.model.User;
 import tgpr.tricount.controller.ViewBalanceController;
 import tgpr.tricount.model.Security;
@@ -29,8 +33,16 @@ public class TricountApp {
             Controller.abort("Database is not available!");
         else {
             Controller.navigateTo(new LoginController());
+<<<<<<< HEAD
             Security.login(user);
             Controller.navigateTo(new ViewBalanceController(tricount,user));
+=======
+
+            //Controller.navigateTo(new TestController());
+            //User user = User.getByKey(1);
+            //Controller.navigateTo(new ProfileController(user));
+
+>>>>>>> 3e9d58f92c284d6ffd63703b3d1cf34c11c933c4
         }
     }
 }
