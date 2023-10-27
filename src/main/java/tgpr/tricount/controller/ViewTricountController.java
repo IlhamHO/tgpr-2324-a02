@@ -83,6 +83,7 @@ public class ViewTricountController extends Controller {
        // System.out.println("test");
     }
     public void newExpense(){
-        System.out.println("new expense");
+
+        Controller.navigateTo(new AddTricountController());
     }
 }
