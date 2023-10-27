@@ -160,8 +160,6 @@ public class AddOperationView extends DialogWindow {
         txtTitle.takeFocus();
     }
     private void validate(){
-        //PRINT TEST
-        System.out.println("validation start");
 
         var errors = new ErrorList();
 
