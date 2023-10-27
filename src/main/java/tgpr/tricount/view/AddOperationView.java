@@ -70,7 +70,7 @@ public class AddOperationView extends DialogWindow {
         private final Label weight = new Label("");
         private final Label weightError = new Label("you must select at least one")
                 .setForegroundColor(TextColor.ANSI.RED).setVisible(false);
-        private final CheckBoxList<Repartition> repartitions;
+        private CheckBoxList<Repartition> repartitions;
 
         //Buttons
         private final Panel buttons = Panel.horizontalPanel().end();
@@ -91,7 +91,7 @@ public class AddOperationView extends DialogWindow {
             paidByUsers = this.controller.currentUsers;
             //Templates
             templatesComboBox = this.controller.getTemplatesList();
-            repartitions = this.controller.generateRepartitions();
+            repartitions = controller.currentRepartitions;
 
         //Put all elements inside root
         makeMainWindow();
@@ -225,7 +225,7 @@ public class AddOperationView extends DialogWindow {
         KeyType type = keyStroke.getKeyType();
 
         if (key == null){
-            var selected = repartitions.getSelectedItem();
+            var selected = controller.currentRepartitions.getSelectedItem();
             var idxSelected = repartitions.getSelectedIndex();
 
             if (type == KeyType.ArrowLeft && selected.getWeight() > 0){
@@ -238,10 +238,6 @@ public class AddOperationView extends DialogWindow {
                 selected.setWeight(selected.getWeight()+1);
             }
         }
-        /*// Si on fait un changement dans une répartition, il faut forcer le réaffichage
-        if (changement)
-            repartitions.invalidate();*/
-
 
         validate();
         return true;
