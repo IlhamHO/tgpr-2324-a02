@@ -34,7 +34,7 @@ public class AddOperationView extends DialogWindow {
 
         //Grid panel
         private final Panel grid = Panel.gridPanel(2)
-                .sizeTo(60,15);
+                .sizeTo(70,17);
 
         //Title
         private final Label title = new Label("Title:");
@@ -51,7 +51,9 @@ public class AddOperationView extends DialogWindow {
         //Date
         private final Label date = new Label("Date:");
         private final TextBox txtDate = new TextBox().sizeTo(11);
-        private final Label dateError = new Label("date may not be in the future")
+        private final Label dateError = new Label("")
+                .setForegroundColor(TextColor.ANSI.RED).setVisible(false);
+        private final Label invalidDateError = new Label("date may not be in the future")
                 .setForegroundColor(TextColor.ANSI.RED).setVisible(false);
         private LocalDate operationDate = LocalDate.now();
 
@@ -191,19 +193,20 @@ public class AddOperationView extends DialogWindow {
             operationDate = LocalDate.parse(txtDate.getText(),format);
         } catch (DateTimeParseException e) {
             dateErrorBool=true;
+            dateError.setText("invalid date");
+            dateError.setVisible(true);
+            errors.add("invalid date",errorsFields.date);
         }
 
         if (!dateErrorBool){
             if (operationDate.isAfter(LocalDate.now())){
+                dateError.setText("date may not be in the future");
                 dateError.setVisible(true);
                 errors.add("date in future",errorsFields.date);
             } else {
                 dateError.setVisible(false);
                 errors.clear(errorsFields.date);
             }
-        } else {
-            dateError.setVisible(true);
-            errors.add("unvalid date",errorsFields.date);
         }
 
         //Weight
