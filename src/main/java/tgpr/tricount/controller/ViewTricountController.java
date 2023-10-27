@@ -74,8 +74,8 @@ public class ViewTricountController extends Controller {
     // return controller.getBalance;
     //}
     public void balance() {
-        //  Controller.navigateTo(new ViewbalanceController());
-        // return controller.getBalance;
+         Controller.navigateTo(new ViewBalanceController(tricount,user));
+
         System.out.println("test");
     }
     public void edit(){
