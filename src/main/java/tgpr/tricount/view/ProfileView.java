@@ -15,6 +15,8 @@ import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.gui2.EmptySpace;
 import tgpr.framework.ColumnSpec;
 import java.util.List;
+
+import tgpr.tricount.model.Security;
 import tgpr.tricount.model.User;
 
 public class ProfileView extends DialogWindow {
@@ -28,7 +30,10 @@ public class ProfileView extends DialogWindow {
     public ProfileView(ProfileController controller, User user) {
         super("View Profile");
         this.controller = controller;
-        this.user = user;
+        this.user = Security.getLoggedUser();
+
+        setFixedSize(new TerminalSize(60, 15));
+
 
         setHints(List.of(Hint.CENTERED));
         setCloseWindowWithEscape(true);

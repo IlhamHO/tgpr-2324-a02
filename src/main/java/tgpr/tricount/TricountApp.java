@@ -33,16 +33,13 @@ public class TricountApp {
             Controller.abort("Database is not available!");
         else {
             Controller.navigateTo(new LoginController());
-<<<<<<< HEAD
             Security.login(user);
             Controller.navigateTo(new ViewBalanceController(tricount,user));
-=======
 
             //Controller.navigateTo(new TestController());
             //User user = User.getByKey(1);
             //Controller.navigateTo(new ProfileController(user));
 
->>>>>>> 3e9d58f92c284d6ffd63703b3d1cf34c11c933c4
         }
     }
 }
