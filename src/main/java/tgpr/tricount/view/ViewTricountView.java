@@ -1,28 +1,22 @@
 package tgpr.tricount.view;
+
 import com.googlecode.lanterna.SGR;
+import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.gui2.Button;
-import com.googlecode.lanterna.gui2.GridLayout;
-import com.googlecode.lanterna.gui2.Panel;
 import com.googlecode.lanterna.gui2.*;
 import com.googlecode.lanterna.gui2.dialogs.DialogWindow;
-import tgpr.tricount.controller.EditTricountController;
-import tgpr.tricount.controller.ViewTricountController;
-import tgpr.tricount.model.Security;
-import tgpr.tricount.model.User;
-import tgpr.framework.Layouts;
-import tgpr.framework.ViewManager;
-import com.googlecode.lanterna.gui2.Label;
-import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.gui2.EmptySpace;
+
 import tgpr.framework.ColumnSpec;
+import tgpr.framework.Layouts;
 import tgpr.framework.ObjectTable;
+import tgpr.framework.ViewManager;
+import tgpr.tricount.controller.ViewTricountController;
 import tgpr.tricount.model.Operation;
 import tgpr.tricount.model.Tricount;
+
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.util.List;
-import static tgpr.tricount.model.Security.getLoggedUser;
 
 public class ViewTricountView extends DialogWindow {
     private final ViewTricountController controller;
@@ -111,12 +105,12 @@ public class ViewTricountView extends DialogWindow {
 //    }
 
     private void newExpense() {
-        controller.newExpense();
+        controller.newExpense(this);
     }
     private void balance() {
         controller.balance();
     }
-    private void refresh(){
+    public void refresh(){
         DecimalFormat df = new DecimalFormat("#.00 €") ;
         df.setRoundingMode(RoundingMode.HALF_DOWN);
         Double d;
