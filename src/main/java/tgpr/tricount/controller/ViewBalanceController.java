@@ -28,9 +28,6 @@ public class ViewBalanceController extends Controller {
         this.view = new ViewBalanceView(this);
     }
 
-
-
-
     public Map<String, Double> participantsBalance(){
         double balance;
         Map<String, Double> tableauAssociatif = new HashMap<>();
@@ -48,13 +45,13 @@ public class ViewBalanceController extends Controller {
         List<Operation> operationList = this.tricount.getOperations();
         String initiator, participan;
         for (Operation operation : operationList) {
-            System.out.println("User : " + user.getFullName() + ", Initiator : " + operation.getInitiator().getFullName());
+            //System.out.println("User : " + user.getFullName() + ", Initiator : " + operation.getInitiator().getFullName());
             initiator= operation.getInitiator().getFullName();
             participan = user.getFullName();
             if (Objects.equals(initiator, participan)) {
                 myPayment += operation.getAmount() ;
             }
-            System.out.println("User : " + user.getFullName() + ", Valeur : " + myPayment);
+            //System.out.println("User : " + user.getFullName() + ", Valeur : " + myPayment);
         }
         return this.participantExpenses(user)-myPayment;
     }
@@ -89,7 +86,7 @@ public class ViewBalanceController extends Controller {
                     ", myExpenses : " + myExpenses
             );*/
         }
-        System.out.println("User : " + user.getFullName() + ", myExpenses : " + myExpenses);
+        //System.out.println("User : " + user.getFullName() + ", myExpenses : " + myExpenses);
         return myExpenses;
     }
 
@@ -99,5 +96,3 @@ public class ViewBalanceController extends Controller {
     }
 
 }
-
-
