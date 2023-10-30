@@ -78,7 +78,6 @@ public class ViewBalanceController extends Controller {
                 continue;
             myExpenses += operation.getAmount() * ((double) repartition.getWeight() / sumRepatitionWeight);
         }
-
         return myExpenses;
     }
 
@@ -87,5 +86,3 @@ public class ViewBalanceController extends Controller {
         return this.view;
     }
 }
-
- 

@@ -104,13 +104,11 @@ public class Repartition extends Model {
     }
 
     public static List<Repartition> getTriUserByKey(int tricountId, int userId) {
-        System.out.println("Repartition : check getTriUserByKey");
         return queryList(Repartition.class, "select * from users u, operations o, repartitions r \n" +
                 " where u.id = r.user and r.operation = o.id and r.weight > 0 and u.id =:userId and o.tricount =:tricountId",
                 new Params("tricountId", tricountId).add("userId", userId));
     }
     public static boolean getIfWeight(int tricountId, int userId) {
-        System.out.println("Repartition : check getIfWeight");
         List<Repartition> lst = getTriUserByKey(tricountId, userId);
         if (lst.isEmpty()) {
             return false;
