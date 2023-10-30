@@ -1,23 +1,15 @@
 package tgpr.tricount.view;
 
 import com.googlecode.lanterna.SGR;
+import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.gui2.Button;
-import com.googlecode.lanterna.gui2.GridLayout;
-import com.googlecode.lanterna.gui2.Panel;
 import com.googlecode.lanterna.gui2.*;
 import com.googlecode.lanterna.gui2.dialogs.DialogWindow;
 import tgpr.tricount.controller.ProfileController;
-import tgpr.framework.Layouts;
-import tgpr.framework.ViewManager;
-import com.googlecode.lanterna.gui2.Label;
-import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.gui2.EmptySpace;
-import tgpr.framework.ColumnSpec;
-import java.util.List;
-
 import tgpr.tricount.model.Security;
 import tgpr.tricount.model.User;
+
+import java.util.List;
 
 public class ProfileView extends DialogWindow {
 
@@ -61,11 +53,11 @@ public class ProfileView extends DialogWindow {
         //BUTTONS
 
         var buttons = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL));
-        //bouton pour editer le profil à compléter
-        new Button("Edit profile").addTo(buttons);
+        //bouton pour editer le profil, attente du merge de editProfil
+        new Button("Edit profile"/*, this ::editProfil*/).addTo(buttons);
 
         //bouton pour changer le mdp à compléter
-        new Button("Change password").addTo(buttons);
+        new Button("Change password", this::changePassword).addTo(buttons);
 
         //bouton close (fonctionne)
         new Button("Close", this::close).addTo(buttons);
@@ -75,6 +67,14 @@ public class ProfileView extends DialogWindow {
         refresh();
 
     }
+
+    private void changePassword() {
+        controller.changePassword();
+    }
+//lien vers le controller
+//    private void editProfil() {
+//        controller.editProfil();
+//    }
 
     private void refresh() {
         if (user != null) {

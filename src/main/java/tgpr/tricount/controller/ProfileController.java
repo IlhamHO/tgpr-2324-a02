@@ -1,8 +1,9 @@
 package tgpr.tricount.controller;
-import tgpr.tricount.view.ProfileView;
+
 import com.googlecode.lanterna.gui2.Window;
 import tgpr.framework.Controller;
-import tgpr.tricount.model.*;
+import tgpr.tricount.model.User;
+import tgpr.tricount.view.ProfileView;
 
 public class ProfileController extends Controller {
         private final User user;
@@ -16,4 +17,11 @@ public class ProfileController extends Controller {
         return view;
     }
 
+    public void changePassword() {
+            Controller.navigateTo(new ChangePasswordController());
+    }
+//lien vers edit profil
+//    public void editProfil() {
+//            Controller.navigateTo(new editProfilController());
+//    }
 }
