@@ -1,11 +1,16 @@
 package tgpr.tricount.controller;
+
+import com.googlecode.lanterna.gui2.Window;
+import tgpr.framework.Controller;
+import tgpr.tricount.model.Operation;
+import tgpr.tricount.model.Repartition;
+import tgpr.tricount.model.Tricount;
+import tgpr.tricount.model.User;
+import tgpr.tricount.view.ViewTricountView;
+
 import java.util.Collections;
 import java.util.List;
-import com.googlecode.lanterna.gui2.Window;
-import tgpr.tricount.model.*;
-import tgpr.tricount.view.ViewTricountView;
-import tgpr.framework.Controller;
-import tgpr.tricount.model.Security;
+
 import static tgpr.tricount.model.Security.getLoggedUser;
 
 public class ViewTricountController extends Controller {
@@ -72,7 +77,7 @@ public class ViewTricountController extends Controller {
     // return controller.getBalance;
     //}
     public void balance() {
-         Controller.navigateTo(new ViewBalanceController(tricount,user));
+         Controller.navigateTo(new ViewBalanceController(tricount));
 
         System.out.println("test");
     }
