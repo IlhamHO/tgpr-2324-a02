@@ -23,7 +23,8 @@ public class TricountApp {
             Controller.abort("Database is not available!");
         else {
             Security.login(user);
-            Controller.navigateTo(new ViewBalanceController(tricount,user));
+            //TEST
+            Controller.navigateTo(new ViewBalanceController(tricount));
         }
     }
 }
