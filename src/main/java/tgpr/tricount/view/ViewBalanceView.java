@@ -67,12 +67,12 @@ public class ViewBalanceView extends DialogWindow {
                 if (textLengthBalance>0) {
                     balanceLabel.setText(String.format("%-" + textLengthBalance + "s", balanceText));
                 }
-                balanceLabel.setBackgroundColor(TextColor.ANSI.GREEN);
+                balanceLabel.setBackgroundColor(TextColor.ANSI.GREEN_BRIGHT);
                 leftLabel = participantLabel;
                 rightLabel = balanceLabel;
             } else {
                 balanceLabel.setText(String.format("%"+textLengthBalance+"s", balanceText ));
-                balanceLabel.setBackgroundColor(TextColor.ANSI.RED);
+                balanceLabel.setBackgroundColor(TextColor.ANSI.RED_BRIGHT);
                 leftLabel = balanceLabel;
                 rightLabel= participantLabel;
             }
