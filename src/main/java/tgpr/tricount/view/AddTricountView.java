@@ -83,6 +83,7 @@ public class AddTricountView extends DialogWindow {
                 (description == null ? null : controller.sanitizeSql(description)));
 
         close();
+        controller.listTricountsView.followsTxtBoxFilter();
     }
     private void cancel(){
         close();
