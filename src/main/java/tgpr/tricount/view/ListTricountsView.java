@@ -116,12 +116,12 @@ public class ListTricountsView extends BasicWindow {
         return "Tricount (" + getLoggedUser().getMail() + " - " + getLoggedUser().getRole() + ")";
     }
     private void createTricount(){
-        navigateTo(new AddTricountController());
+        navigateTo(new AddTricountController(this));
     }
     private void editTricount(){
         Controller.navigateTo(new EditTricountController(Tricount.getByKey(4), User.getByKey(2)));
     }
-    private void followsTxtBoxFilter(){
+    public void followsTxtBoxFilter(){
         //RUN QUERY
         controller.getTricountsByPattern(filterBox.getText());
         var tricountList = controller.getTricountsList();
