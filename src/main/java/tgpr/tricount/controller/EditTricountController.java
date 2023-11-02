@@ -17,17 +17,19 @@ import tgpr.tricount.view.ViewTricountView;
 import java.util.ArrayList;
 import java.util.List;
 
-public class EditTricountController extends Controller{
+public class EditTricountController extends Controller {
     private final Tricount tricount;
     private Subscription subscription = null;
     private final User user;
+
     public EditTricountController(Tricount tricount, User user) {
         this.tricount = tricount;
         this.subscription = new Subscription();
         this.user = user;
     }
-    public void btnAddUserOnTricount(String userAdd){
-        if(userAdd.compareTo("-- Select a User --")!=0){
+
+    public void btnAddUserOnTricount(String userAdd) {
+        if (userAdd.compareTo("-- Select a User --") != 0) {
             User user1 = User.getByFullName(userAdd);
             subscription.setTricountId(tricount.getId());
             subscription.setUserId(user1.getId());
@@ -35,46 +37,52 @@ public class EditTricountController extends Controller{
             subscription.reload();
         }
     }
+
     @Override
-    public Window getView(){
+    public Window getView() {
         return new EditTricountView(this);
     }
-    public List<User> getUsers(){
+
+    public List<User> getUsers() {
         return User.getAll();
     }
-    public List<User> participants(){
+
+    public List<User> participants() {
         return this.tricount.getParticipants();
     }
-    public Tricount getTricount(){
+
+    public Tricount getTricount() {
         return tricount;
     }
-    public String titleTricount(){
+
+    public String titleTricount() {
         return tricount.getTitle();
     }
-    public String descriptionTricount(){
+
+    public String descriptionTricount() {
         String description = tricount.getDescription();
         if (description == null)
             return " ";
         else
             return description;
     }
-    public boolean userHasSpent(User user){
+
+    public boolean userHasSpent(User user) {
         return Repartition.getIfWeight(tricount.getId(), user.getId());
     }
-    public boolean isCreator(int userId){
+
+    public boolean isCreator(int userId) {
         return (userId == this.tricount.getCreatorId());
     }
 
-    public void deleteTricount(){
+    public void deleteTricount() {
 
         if (Security.isLoggedUser(user)) {
-            if (Security.isAdmin() || isCreator(user.getId())){
+            if (Security.isAdmin() || isCreator(user.getId())) {
                 if (askConfirmation("You're about to delete this tricount. Do you confirm?", "Delete Tricount")) {
                     tricount.delete();
                     Controller.navigateTo(new ListTricountsController());
                 }
-                else
-                    getView();
             }
         }
     }

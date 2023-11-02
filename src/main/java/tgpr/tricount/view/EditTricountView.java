@@ -96,7 +96,6 @@ public class EditTricountView extends DialogWindow {
     }
     private void delete(){
         controller.deleteTricount();
-        close();
     }
     private void save(){
 
