@@ -1,5 +1,5 @@
 package tgpr.tricount.view;
-
+import java.text.DecimalFormat;
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.gui2.Button;
@@ -52,20 +52,14 @@ public class ViewOperationView extends BasicWindow {
         //PANEL 1
         Panel root = new Panel();
         setComponent(root);
-        Panel fields = new Panel().setLayoutManager(new GridLayout(2).setTopMarginSize(1)).addTo(root);
 
+        Panel fields = new Panel().setLayoutManager(new GridLayout(2).setTopMarginSize(1)).addTo(root);
 
         fields.addComponent(new Label("Title: ").addTo(root));
         labelTitle = new Label("").addTo(fields);
 
-
-        new EmptySpace().addTo(root);
-
         fields.addComponent(new Label("Amount:").addTo(root));
         labelAmount = new Label("").addTo(fields);
-
-
-        new EmptySpace().addTo(root);
 
         fields.addComponent(new Label("Date:").addTo(root));
         labelDate = new Label("").addTo(fields);
@@ -73,11 +67,17 @@ public class ViewOperationView extends BasicWindow {
         fields.addComponent(new Label("Paid by:").addTo(root));
         labelPaidBy = new Label("").addTo(fields);
 
+
+        new EmptySpace().addTo(root);
         fields.addComponent(new Label("For whom:").addTo(root));
         labelForWhom = new Label("").addTo(fields);
 
+        DecimalFormat df = new DecimalFormat("#.00 €");
+
         tabForWhom = new ObjectTable<>(
-                new ColumnSpec<>("Weight", Repartition::getWeight)
+                new ColumnSpec<>("Participant", Repartition::getUserId),
+                new ColumnSpec<>("Weight", Repartition::getWeight),
+                new ColumnSpec<>(String.format("%10s","Amount"), m -> String.format("%10s", df.format(operation.getAmount())))
         );
 
         fields.addComponent(tabForWhom);
@@ -94,15 +94,21 @@ public class ViewOperationView extends BasicWindow {
     private void refresh() {
         if (user != null) {
 
-            double d;
-            labelTitle.setText(operation.getTitle());
-            labelTitle.setForegroundColor(TextColor.ANSI.BLUE).addStyle(SGR.BOLD);
+            DecimalFormat df = new DecimalFormat("#.00 €") ;
 
-            //labelAmount.setText(operation.getAmount());
-            //labelEmail.setForegroundColor(TextColor.ANSI.BLUE).addStyle(SGR.BOLD);
+            labelTitle.setText(operation.getTitle());
+            labelTitle.addStyle(SGR.BOLD);
+
+            labelDate.setText(operation.getOperationDate().asString());
+            labelDate.addStyle(SGR.BOLD);
+
+            double operationAmount = operation.getAmount();
+            labelAmount.setText(df.format(operationAmount));
+            labelAmount.addStyle(SGR.BOLD);
+
 
             labelPaidBy.setText(user.getFullName());
-            labelPaidBy.setForegroundColor(TextColor.ANSI.BLUE).addStyle(SGR.BOLD);
+            labelPaidBy.addStyle(SGR.BOLD);
 
         }
     }
