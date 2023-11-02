@@ -2,10 +2,17 @@ package tgpr.tricount.controller;
 
 import com.googlecode.lanterna.gui2.Window;
 import tgpr.framework.Controller;
+import tgpr.framework.Model;
+import tgpr.tricount.model.Subscription;
+import tgpr.tricount.model.Tricount;
+import tgpr.tricount.model.User;
 import tgpr.tricount.model.*;
+import tgpr.tricount.model.*;
+
 import tgpr.tricount.view.EditTricountView;
 import tgpr.tricount.controller.ListTricountsController;
 import tgpr.tricount.view.ListTricountsView;
+import tgpr.tricount.view.ViewTricountView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -57,6 +64,7 @@ public class EditTricountController extends Controller{
     public boolean isCreator(int userId){
         return (userId == this.tricount.getCreatorId());
     }
+
     public void deleteTricount(){
 
         if (Security.isLoggedUser(user)) {
@@ -65,6 +73,8 @@ public class EditTricountController extends Controller{
                     tricount.delete();
                     Controller.navigateTo(new ListTricountsController());
                 }
+                else
+                    getView();
             }
         }
     }
