@@ -31,7 +31,7 @@ public class TestView extends BasicWindow {
         menuBar.add(menuFile);
         addShortcut(menuFile, KeyStroke.fromString("<A-f>"));
 
-        MenuItem menuViewProfile = new MenuItem("View Profile", controller::viewProfile);
+        MenuItem menuViewProfile = new MenuItem("View Profile");
         menuFile.add(menuViewProfile);
 
         MenuItem menuLogout = new MenuItem("Logout", controller::logout);

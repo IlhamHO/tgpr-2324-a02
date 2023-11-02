@@ -22,7 +22,7 @@ public class ListTricountsController extends Controller {
 
     //METHODS
     public void viewProfile(){
-        Controller.navigateTo(new ProfileController());
+        Controller.navigateTo(new ProfileController(new User()));
     }
     public void logout(){
         Security.logout();
