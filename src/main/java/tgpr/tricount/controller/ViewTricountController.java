@@ -19,6 +19,7 @@ public class ViewTricountController extends Controller {
     public ViewTricountController(Tricount tricount, User user){
         this.tricount = tricount;
         this.user=getLoggedUser() ;
+
     }
     @Override
     public Window getView() {
@@ -70,12 +71,9 @@ public class ViewTricountController extends Controller {
         return operations;
     }
     public void viewOperation(Operation operation) {
-        System.out.println("en construction");
+        Controller.navigateTo(new ViewOperationController(user, operation));
     }
-    //public void balance() {
-    //  Controller.navigateTo(new ViewbalanceController());
-    // return controller.getBalance;
-    //}
+
     public void balance() {
          Controller.navigateTo(new ViewBalanceController(tricount));
 
@@ -88,4 +86,5 @@ public class ViewTricountController extends Controller {
     public void newExpense(ViewTricountView viewTricountView){
         navigateTo(new AddOperationController(tricount, viewTricountView));
     }
+
 }

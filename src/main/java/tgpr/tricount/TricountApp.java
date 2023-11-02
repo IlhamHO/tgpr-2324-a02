@@ -3,12 +3,6 @@ package tgpr.tricount;
 import tgpr.framework.Controller;
 import tgpr.framework.Model;
 import tgpr.tricount.controller.LoginController;
-import tgpr.tricount.controller.ProfileController;
-import tgpr.tricount.controller.TestController;
-import tgpr.tricount.controller.ViewOperationController;
-import tgpr.tricount.model.Operation;
-import tgpr.tricount.model.Tricount;
-import tgpr.tricount.model.User;
 
 
 public class TricountApp {
@@ -27,7 +21,7 @@ public class TricountApp {
         if (!Model.checkDb(DATABASE_SCRIPT_FILE))
             Controller.abort("Database is not available!");
         else {
-            //Controller.navigateTo(new LoginController());
+            Controller.navigateTo(new LoginController());
             //Security.login(user);
 
             //Controller.navigateTo(new TestController());
@@ -42,9 +36,9 @@ public class TricountApp {
            //Controller.navigateTo( new EditOperationController(operation, new ViewTricountView(new ViewTricountController(tricount,user),tricount)));
 
             // TEST VIEW OP
-            User user = User.getByKey(1);
-            Operation operation  = Operation.getByKey(1);
-            Controller.navigateTo(new ViewOperationController(user, operation));
+//            User user = User.getByKey(1);
+//            Operation operation  = Operation.getByKey(1);
+//            Controller.navigateTo(new ViewOperationController(user, operation));
 
             
 
