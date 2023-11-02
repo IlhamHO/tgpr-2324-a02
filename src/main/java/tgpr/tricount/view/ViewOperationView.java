@@ -69,18 +69,21 @@ public class ViewOperationView extends BasicWindow {
 
 
         new EmptySpace().addTo(root);
+
+        //TABLEAU DE REPARTITION
         fields.addComponent(new Label("For whom:").addTo(root));
         labelForWhom = new Label("").addTo(fields);
 
         DecimalFormat df = new DecimalFormat("#.00 €");
 
         tabForWhom = new ObjectTable<>(
-                new ColumnSpec<>("Participant", Repartition::getUserId),
-                new ColumnSpec<>("Weight", Repartition::getWeight),
-                new ColumnSpec<>(String.format("%10s","Amount"), m -> String.format("%10s", df.format(operation.getAmount())))
+                new ColumnSpec<>("Participant", Repartition::getUserId), //à compléter avec methode
+                new ColumnSpec<>("Weight", Repartition::getWeight), //à compléter avec methode
+                new ColumnSpec<>(String.format("%10s","Amount"), m -> String.format("%10s", df.format(controller.rightAmount(operation))))
         );
 
         fields.addComponent(tabForWhom);
+        reloadData();
         //tabForWhom.setPreferredSize(new TerminalSize(ViewManager.getTerminalColumns(), 20));
 
 
@@ -89,6 +92,12 @@ public class ViewOperationView extends BasicWindow {
 
         refresh();
 
+    }
+
+    private void reloadData() {
+        tabForWhom.clear();
+        var repartions = controller.getRepartionx();
+        tabForWhom.add(repartions);
     }
 
     private void refresh() {

@@ -20,6 +20,37 @@ public class ViewOperationController extends Controller {
     }
 
 
+    public int nbParticipants(Operation operation){
+        List<Repartition> currentRepartitions = operation.getRepartitions();
+
+        int nbParticipants =  0;
+
+        /*for(Operation : operation){
+            ++nbParticipants;
+
+        }*/
+
+        return nbParticipants;
+    }
+
+
+    public Double rightAmount(Operation operation){
+
+        double rightAmount= 0.0;
+        rightAmount += operation.getAmount()/ 2 ; // 2 est à titre d'exemple, ce sera nbParticipants(operation);
+        return rightAmount;
+    }
+
+
+
+    public List<Repartition> getRepartionx(){
+        return  Repartition.getAll();}
+
+    public List<User> getUsers() {
+        return User.getAll();
+    }
+
+
     public Window getView() {
         return view;
     }
