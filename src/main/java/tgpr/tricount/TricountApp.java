@@ -46,6 +46,8 @@ public class TricountApp {
             Operation operation  = Operation.getByKey(1);
             Controller.navigateTo(new ViewOperationController(user, operation));
 
+            
+
 
         }
     }
