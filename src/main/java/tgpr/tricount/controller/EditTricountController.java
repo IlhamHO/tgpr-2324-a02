@@ -12,6 +12,7 @@ import tgpr.tricount.model.*;
 import tgpr.tricount.view.EditTricountView;
 import tgpr.tricount.controller.ListTricountsController;
 import tgpr.tricount.view.ListTricountsView;
+import tgpr.tricount.view.ViewTricountView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -72,6 +73,8 @@ public class EditTricountController extends Controller{
                     tricount.delete();
                     Controller.navigateTo(new ListTricountsController());
                 }
+                else
+                    getView();
             }
         }
     }
