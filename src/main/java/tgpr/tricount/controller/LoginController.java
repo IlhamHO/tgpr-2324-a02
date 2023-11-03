@@ -68,6 +68,6 @@ public class LoginController extends Controller{
     }
     public void signup(){
         //System.out.println("Sign up !");
-        Controller.navigateTo(new SignupController());
+        Controller.navigateTo(new SignupController(SignupController.Enum.SIGNUP));
     }
 }
