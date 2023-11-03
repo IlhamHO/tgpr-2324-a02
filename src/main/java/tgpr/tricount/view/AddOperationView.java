@@ -254,6 +254,7 @@ public class AddOperationView extends DialogWindow {
             curOp.setAmount(parseDouble(txtAmount.getText()));
             curOp.setOperationDate((LocalDate.parse(txtDate.getText(),DateTimeFormatter.ofPattern("dd-MM-yyyy"))));
             curOp.setCreatedAt(LocalDateTime.now());
+            curOp.setInitiatorId(paidByUsers.getSelectedItem().getId());
 
             //Save & get index automatically !
             curOp = curOp.save();
