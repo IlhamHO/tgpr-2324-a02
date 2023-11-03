@@ -100,6 +100,7 @@ public class SignupController extends Controller{
                 user.setFullName(fullName);
                 user.setMail(mail);
                 user.setIban(iban);
+                user.save();
                 view.close();
                 profileView.refresh();
             }
