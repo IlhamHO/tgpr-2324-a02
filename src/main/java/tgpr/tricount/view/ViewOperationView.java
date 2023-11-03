@@ -36,6 +36,7 @@ public class ViewOperationView extends BasicWindow {
     private final Label labelPaidBy;
 
     private final Label labelForWhom;
+    private final Button btnEditOperation;
 
     private final ObjectTable<Repartition> tabForWhom;
 
@@ -79,7 +80,7 @@ public class ViewOperationView extends BasicWindow {
         tabForWhom = new ObjectTable<>(
                 new ColumnSpec<>("Participant", Repartition::getUserId), //à compléter avec methode
                 new ColumnSpec<>("Weight", Repartition::getWeight), //à compléter avec methode
-                new ColumnSpec<>(String.format("%10s","Amount"), m -> String.format("%10s", df.format(controller.rightAmount(operation))))
+                new ColumnSpec<>(String.format("%10s", "Amount"), m -> String.format("%10s", df.format(controller.rightAmount(operation))))
         );
 
         fields.addComponent(tabForWhom);
@@ -92,7 +93,16 @@ public class ViewOperationView extends BasicWindow {
 
         refresh();
 
+
+        Panel buttons = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL)).setLayoutData(Layouts.LINEAR_CENTER).addTo(root);
+        btnEditOperation = new Button("Edit", this::edit).addTo(buttons);
     }
+
+    private void edit() {
+        controller.edit();
+    }
+
+
 
     private void reloadData() {
         tabForWhom.clear();

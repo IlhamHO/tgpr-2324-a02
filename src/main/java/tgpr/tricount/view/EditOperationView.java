@@ -4,17 +4,14 @@ import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.gui2.*;
-import com.googlecode.lanterna.gui2.Button;
-import com.googlecode.lanterna.gui2.Label;
-import com.googlecode.lanterna.gui2.Panel;
 import com.googlecode.lanterna.gui2.dialogs.DialogWindow;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import tgpr.framework.ErrorList;
+import tgpr.framework.Layouts;
 import tgpr.tricount.controller.EditOperationController;
 import tgpr.tricount.model.*;
 
-+
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.time.LocalDate;
@@ -25,7 +22,6 @@ import java.util.List;
 import java.util.Objects;
 
 import static java.lang.Double.parseDouble;
-import static java.lang.Integer.parseInt;
 
 public class EditOperationView extends DialogWindow {
 
@@ -360,7 +356,7 @@ public class EditOperationView extends DialogWindow {
         } else
             close();
         }
-    }
+
 
     private void delete(){
         Operation operation = controller.operation;
