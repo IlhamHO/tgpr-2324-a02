@@ -34,7 +34,7 @@ public class AddOperationView extends DialogWindow {
 
         //Grid panel
         private final Panel grid = Panel.gridPanel(2)
-                .sizeTo(60,15);
+                .sizeTo(70,17);
 
         //Title
         private final Label title = new Label("Title:");
@@ -51,7 +51,9 @@ public class AddOperationView extends DialogWindow {
         //Date
         private final Label date = new Label("Date:");
         private final TextBox txtDate = new TextBox().sizeTo(11);
-        private final Label dateError = new Label("date may not be in the future")
+        private final Label dateError = new Label("")
+                .setForegroundColor(TextColor.ANSI.RED).setVisible(false);
+        private final Label invalidDateError = new Label("date may not be in the future")
                 .setForegroundColor(TextColor.ANSI.RED).setVisible(false);
         private LocalDate operationDate = LocalDate.now();
 
@@ -70,7 +72,7 @@ public class AddOperationView extends DialogWindow {
         private final Label weight = new Label("");
         private final Label weightError = new Label("you must select at least one")
                 .setForegroundColor(TextColor.ANSI.RED).setVisible(false);
-        private final CheckBoxList<Repartition> repartitions;
+        private CheckBoxList<Repartition> repartitions;
 
         //Buttons
         private final Panel buttons = Panel.horizontalPanel().end();
@@ -91,7 +93,7 @@ public class AddOperationView extends DialogWindow {
             paidByUsers = this.controller.currentUsers;
             //Templates
             templatesComboBox = this.controller.getTemplatesList();
-            repartitions = this.controller.generateRepartitions();
+            repartitions = controller.currentRepartitions;
 
         //Put all elements inside root
         makeMainWindow();
@@ -160,8 +162,6 @@ public class AddOperationView extends DialogWindow {
         txtTitle.takeFocus();
     }
     private void validate(){
-        //PRINT TEST
-        System.out.println("validation start");
 
         var errors = new ErrorList();
 
@@ -193,19 +193,20 @@ public class AddOperationView extends DialogWindow {
             operationDate = LocalDate.parse(txtDate.getText(),format);
         } catch (DateTimeParseException e) {
             dateErrorBool=true;
+            dateError.setText("invalid date");
+            dateError.setVisible(true);
+            errors.add("invalid date",errorsFields.date);
         }
 
         if (!dateErrorBool){
             if (operationDate.isAfter(LocalDate.now())){
+                dateError.setText("date may not be in the future");
                 dateError.setVisible(true);
                 errors.add("date in future",errorsFields.date);
             } else {
                 dateError.setVisible(false);
                 errors.clear(errorsFields.date);
             }
-        } else {
-            dateError.setVisible(true);
-            errors.add("unvalid date",errorsFields.date);
         }
 
         //Weight
@@ -227,7 +228,7 @@ public class AddOperationView extends DialogWindow {
         KeyType type = keyStroke.getKeyType();
 
         if (key == null){
-            var selected = repartitions.getSelectedItem();
+            var selected = controller.currentRepartitions.getSelectedItem();
             var idxSelected = repartitions.getSelectedIndex();
 
             if (type == KeyType.ArrowLeft && selected.getWeight() > 0){
@@ -240,10 +241,6 @@ public class AddOperationView extends DialogWindow {
                 selected.setWeight(selected.getWeight()+1);
             }
         }
-        /*// Si on fait un changement dans une répartition, il faut forcer le réaffichage
-        if (changement)
-            repartitions.invalidate();*/
-
 
         validate();
         return true;

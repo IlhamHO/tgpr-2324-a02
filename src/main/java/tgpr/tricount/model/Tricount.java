@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Objects;
 
 public class Tricount extends Model {
+
     public enum Fields {
         Id, Title, Description, CreatedAt, Templates, Creator
     }
