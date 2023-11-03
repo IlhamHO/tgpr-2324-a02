@@ -14,6 +14,7 @@ import tgpr.framework.ErrorList;
 import tgpr.tricount.controller.EditOperationController;
 import tgpr.tricount.model.*;
 
++
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.time.LocalDate;
@@ -82,18 +83,18 @@ public class EditOperationView extends DialogWindow {
 
     private final Button save = new Button("Save",this::save).addTo(buttons);
 
+
+
     private final Button saveRepartition = new Button("Save Repartition as Template",
             this::saveRepartitionAsTemplate).addTo(buttons);
 
     private final Button cancel = new Button("Cancel",() -> {this.close();}).addTo(buttons);
-
+    private final Label msg1AfterSave =  new Label("An error has occurred while saving.");
+    private final Label msg2AfterSave =  new Label("please check the context of the 'Expense'");
     public EditOperationView(EditOperationController controller) {
         //Basic Window Properties
         super("Edit Expense");
         this.controller = controller;
-        setHints(List.of(Hint.CENTERED, Hint.MODAL));
-        setCloseWindowWithEscape(true);
-        setComponent(root);
         createForm();
     }
 
@@ -165,8 +166,12 @@ public class EditOperationView extends DialogWindow {
         validateForm();
         return true;
     }
-
+    //construction de l'interface d'affichage du formulaire
     private void createForm(){
+        setHints(List.of(Hint.CENTERED, Hint.MODAL));
+        setCloseWindowWithEscape(true);
+        setComponent(root);
+
         root.addEmpty();
 
         grid.addTo(root);
@@ -230,30 +235,49 @@ public class EditOperationView extends DialogWindow {
         save.addTo(buttons);
         saveRepartition.addTo(buttons);
         cancel.addTo(buttons);
+        new EmptySpace().addTo(root);
+        Panel msgPanel = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL)).setLayoutData(Layouts.LINEAR_CENTER);
+        root.addComponent(msgPanel);
+        msgPanel.setLayoutManager(new GridLayout(1));
+        msg1AfterSave.setLayoutData(GridLayout.createLayoutData(
+                GridLayout.Alignment.CENTER,
+                GridLayout.Alignment.CENTER,
+                true, true));
+
+        msg1AfterSave.setVisible(false).setBackgroundColor(TextColor.ANSI.RED).setForegroundColor(TextColor.ANSI.WHITE);
+        msg1AfterSave.addTo(msgPanel);
+
+        msg2AfterSave.setLayoutData(GridLayout.createLayoutData(
+                GridLayout.Alignment.CENTER, // Alignement horizontal
+                GridLayout.Alignment.CENTER,
+                true, true));
+
+        msg2AfterSave.setVisible(false).setBackgroundColor(TextColor.ANSI.RED).setForegroundColor(TextColor.ANSI.WHITE);
+        msg2AfterSave.addTo(msgPanel);
 
         //Focus on title field
         txtTitle.takeFocus();
     }
 
-    private void validateForm(){
+    private void validateForm() {
 
         var errors = new ErrorList();
 
         //Title
         if (txtTitle.getText().isEmpty() || txtTitle.getText().length() < 3) {
             titleError.setVisible(true);
-            errors.add("wrong title",errorsFields.title);
+            errors.add("wrong title", errorsFields.title);
         } else {
             titleError.setVisible(false);
             errors.clear(errorsFields.title);
         }
 
         //Amount
-        if (!txtAmount.getText().isEmpty()
-                && txtAmount.getText().isValidDouble()
-                && parseDouble(txtAmount.getText()) <= 0) {
+        if (txtAmount.getText().isEmpty()
+                || !txtAmount.getText().isValidDouble()
+                || parseDouble(txtAmount.getText()) <= 0) {
             amountError.setVisible(true);
-            errors.add("wrong amount",errorsFields.amount);
+            errors.add("wrong amount", errorsFields.amount);
         } else {
             amountError.setVisible(false);
             errors.clear(errorsFields.amount);
@@ -264,19 +288,19 @@ public class EditOperationView extends DialogWindow {
 
         try {
             DateTimeFormatter format = DateTimeFormatter.ofPattern("dd-MM-yyyy");
-            operationDate = LocalDate.parse(txtDate.getText(),format);
+            operationDate = LocalDate.parse(txtDate.getText(), format);
         } catch (DateTimeParseException e) {
-            dateErrorBool=true;
+            dateErrorBool = true;
             dateError.setText("invalid date");
             dateError.setVisible(true);
-            errors.add("invalid date",errorsFields.date);
+            errors.add("invalid date", errorsFields.date);
         }
 
-        if (!dateErrorBool){
-            if (operationDate.isAfter(LocalDate.now())){
+        if (!dateErrorBool) {
+            if (operationDate.isAfter(LocalDate.now())) {
                 dateError.setText("date may not be in the future");
                 dateError.setVisible(true);
-                errors.add("date in future",errorsFields.date);
+                errors.add("date in future", errorsFields.date);
             } else {
                 dateError.setVisible(false);
                 errors.clear(errorsFields.date);
@@ -284,21 +308,42 @@ public class EditOperationView extends DialogWindow {
         }
 
         //Weight
-        if (repartitionsCheckBoxList.getCheckedItems().isEmpty()){
+        if (repartitionsCheckBoxList.getCheckedItems().isEmpty()) {
             weightError.setVisible(true);
-            errors.add("no repartition selected",errorsFields.weight);
+            errors.add("no repartition selected", errorsFields.weight);
         } else {
             weightError.setVisible(false);
         }
+        // Permets de savoir si une des valeurs du formulaire a changer
+        Boolean changed = false;
+        boolean repartitionChanged = false;
+        if (!Objects.equals(txtTitle.getText(), controller.operation.getTitle()) ||
+                !Objects.equals(parseDouble(txtAmount.getText()), controller.operation.getAmount()) ||
+                !Objects.equals(LocalDate.parse(txtDate.getText(), DateTimeFormatter.ofPattern("dd-MM-yyyy")), controller.operation.getOperationDate()) ||
+                !Objects.equals(paricipantsComboBox.getItem(paricipantsComboBox.getSelectedIndex()).getId(), controller.operation.getInitiatorId())
+        ) {
+            changed = true;
+        } else {
+            List<Repartition> repartitions = controller.operation.getRepartitions();
+            if (repartitions.size() != repartitionsCheckBoxList.getCheckedItems().size()) {
+                changed = true;
+            } else {
+                for (Repartition repartition : repartitionsCheckBoxList.getCheckedItems()) {
+                    if (!repartitions.contains(repartition)) {
+                        changed = true;
+                        repartitionChanged = true;
+                        break;
+                    }
+                }
+            }
+        }
 
         //Save button
-        save.setEnabled(errors.isEmpty());
-
-        //Save template button
         saveRepartition.setEnabled(!errors.hasErrors(errorsFields.weight));
     }
 
     private void save(){
+        List<String> errors;
         List<Repartition> repartitions;
         Operation operation = controller.operation;
         operation.setTitle(txtTitle.getText());
@@ -307,8 +352,14 @@ public class EditOperationView extends DialogWindow {
         operation.setInitiatorId(paricipantsComboBox.getItem(paricipantsComboBox.getSelectedIndex()).getId());
         //operation.setCreatedAt(LocalDateTime.now());
         repartitions = repartitionsCheckBoxList.getCheckedItems();
-        controller.save(operation, repartitions);
-        // il faut ajouter le message soit d'erreur soit de succès
+        errors = controller.save(operation, repartitions);
+        Label msg = new Label("");
+        if (!errors.isEmpty()) {
+            msg1AfterSave.setVisible(true);
+            msg2AfterSave.setVisible(true);
+        } else
+            close();
+        }
     }
 
     private void delete(){

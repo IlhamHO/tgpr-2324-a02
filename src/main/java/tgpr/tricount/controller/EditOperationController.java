@@ -5,6 +5,8 @@ import tgpr.framework.Controller;
 import tgpr.tricount.model.*;
 import tgpr.tricount.view.EditOperationView;
 import tgpr.tricount.view.ViewTricountView;
+
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -23,30 +25,37 @@ public class EditOperationController extends Controller {
         this.repartitions = operation.getRepartitions();
         this.viewTricountView = viewTricountView;
     }
-
-    public Boolean save(Operation operation, List<Repartition>repartitions){
+    public List<String> save(Operation operation, List<Repartition>repartitions) {
+        List<String> errors = new ArrayList<>();
         try {
             operation.save();
-        } catch (Exception exception){
-            return false;
+        } catch (Exception exception) {
+            errors.add("Can't save 'Operation'");
+            return errors;
         }
 
         List<Repartition> currentRepartitions = operation.getRepartitions();
         // supprimer les repartitions des participants du tricount qui ne participent plus à l'opération
-        for(Repartition repartition : currentRepartitions){
+        for (Repartition repartition : currentRepartitions) {
             if (!repartitions.contains(repartition))
                 repartition.delete();
         }
 
         // ajouter ou màj les repartitions des participants à l'opération
-        for(Repartition repartition : repartitions){
-            repartition.save();
-        }
-        return true;
+        for (Repartition repartition : repartitions) {
+            try {
+                repartition.save();
+            } catch (Exception exception) {
+                errors.add("Can't save 'Repartitions'");
+                break;
+            }
+
+        } return errors;
+    }
         //controller.viewTricountView.reloadData();
         //controller.viewTricountView.refresh();
         //close();
-    }
+
 
     public Boolean delete(Operation operation){
         try {
