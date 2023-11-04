@@ -36,14 +36,18 @@ public class ViewTricountView extends DialogWindow {
     private final Label lblMyBalance;
     private final ObjectTable<Operation> tabOperation;
     public ViewTricountView(ViewTricountController controller, Tricount tricount) {
+        //Main Window
         super("View Tricount Detail");
         this.controller = controller;
         this.tricount = tricount;
-        setHints(List.of(Hint.CENTERED,Hint.FIXED_SIZE));
+        setHints(List.of(Hint.CENTERED,Hint.MODAL));
         setCloseWindowWithEscape(true);
         setFixedSize(new TerminalSize(60, 20));
+
         root = new Panel();
         setComponent(root);
+
+        //Graphical content
         Panel fields = new Panel().setLayoutManager(new GridLayout(2).setTopMarginSize(1)).addTo(root);
         fields.addComponent(new Label("Title:").addTo(root));
         lblTitle = new Label("").addTo(fields).addStyle(SGR.BOLD);
@@ -90,12 +94,7 @@ public class ViewTricountView extends DialogWindow {
         btnNewExpense = new Button("New Expense",this::newExpense).addTo(buttons);
         btnEditTricount = new Button("Edit Tricount", this::editTricount).addTo(buttons);
         btnClose = new Button("Close", this::closeWindow).addTo(buttons);
-        btnClose.addListener(new Button.Listener() {
-            @Override
-            public void onTriggered(Button button) {
-                controller.listTricountsView.followsTxtBoxFilter();
-            }
-        });
+
         refresh();
     }
     private void editTricount() {controller.edit();
@@ -146,22 +145,7 @@ public class ViewTricountView extends DialogWindow {
         tabOperation.add(operations);
     }
     private void closeWindow() {
-
-        //Refresh fenêtre parente
-        var activeWindow = getTextGUI().getActiveWindow();
-        System.out.println("Active window = "+activeWindow);
-
-        System.out.println("Refresh de ListTricountsView");
-        controller.listTricountsView.followsTxtBoxFilter(); //Commande de refresh
-
-        activeWindow = getTextGUI().getActiveWindow();
-        System.out.println("Active window = "+activeWindow);
-        System.out.println("This = "+this);
-
-        //Fermeture
-        System.out.println("Tentative de fermeture de la fenêtre active...");
-        System.out.println("Position : "+activeWindow.getPosition());
-
-        close(); //commande de fermeture
+        controller.listTricountsView.followsTxtBoxFilter();
+        close();
     }
 }
