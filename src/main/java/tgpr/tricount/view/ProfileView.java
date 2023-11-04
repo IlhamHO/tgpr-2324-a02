@@ -1,25 +1,19 @@
 package tgpr.tricount.view;
 
 import com.googlecode.lanterna.SGR;
+import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.gui2.Button;
-import com.googlecode.lanterna.gui2.GridLayout;
-import com.googlecode.lanterna.gui2.Panel;
 import com.googlecode.lanterna.gui2.*;
 import com.googlecode.lanterna.gui2.dialogs.DialogWindow;
+import tgpr.framework.Controller;
 import tgpr.tricount.controller.ProfileController;
-import tgpr.framework.Layouts;
-import tgpr.framework.ViewManager;
-import com.googlecode.lanterna.gui2.Label;
-import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.gui2.EmptySpace;
-import tgpr.framework.ColumnSpec;
-import java.util.List;
+import tgpr.tricount.controller.SignupController;
+import tgpr.tricount.model.Security;
 import tgpr.tricount.model.User;
 
+import java.util.List;
+
 public class ProfileView extends DialogWindow {
-
-
     private final ProfileController controller;
     private final User user;
     private final Label labelFullName;
@@ -28,7 +22,10 @@ public class ProfileView extends DialogWindow {
     public ProfileView(ProfileController controller, User user) {
         super("View Profile");
         this.controller = controller;
-        this.user = user;
+        this.user = Security.getLoggedUser();
+
+        setFixedSize(new TerminalSize(60, 15));
+
 
         setHints(List.of(Hint.CENTERED));
         setCloseWindowWithEscape(true);
@@ -56,11 +53,11 @@ public class ProfileView extends DialogWindow {
         //BUTTONS
 
         var buttons = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL));
-        //bouton pour editer le profil à compléter
-        new Button("Edit profile").addTo(buttons);
+        //bouton pour editer le profil, attente du merge de editProfil
+        new Button("Edit profile", this::editProfile).addTo(buttons);
 
         //bouton pour changer le mdp à compléter
-        new Button("Change password").addTo(buttons);
+        new Button("Change password", this::changePassword).addTo(buttons);
 
         //bouton close (fonctionne)
         new Button("Close", this::close).addTo(buttons);
@@ -70,8 +67,13 @@ public class ProfileView extends DialogWindow {
         refresh();
 
     }
-
-    private void refresh() {
+    private void editProfile(){
+        Controller.navigateTo(new SignupController(SignupController.Enum.EDIT_PROFILE,this));
+    }
+    private void changePassword() {
+        controller.changePassword();
+    }
+    public void refresh() {
         if (user != null) {
             labelFullName.setText(user.getFullName());
             labelFullName.setForegroundColor(TextColor.ANSI.BLUE).addStyle(SGR.BOLD);
@@ -81,8 +83,4 @@ public class ProfileView extends DialogWindow {
 
         }
     }
-
-
-
-
 }
