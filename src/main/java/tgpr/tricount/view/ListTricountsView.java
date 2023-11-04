@@ -84,7 +84,7 @@ public class ListTricountsView extends BasicWindow {
         menuBar.add(menuFile);
         addShortcut(menuFile, KeyStroke.fromString("<A-f>"));
 
-        MenuItem menuViewProfile = new MenuItem("View Profile", controller::viewProfile);
+        MenuItem menuViewProfile = new MenuItem("View Profile", () -> controller.viewProfile(this));
         menuFile.add(menuViewProfile);
 
         MenuItem menuLogout = new MenuItem("Logout", controller::logout);
@@ -114,7 +114,7 @@ public class ListTricountsView extends BasicWindow {
 
         return paginationLine;
     }
-    private String getTitleMailAndRole(){
+    protected String getTitleMailAndRole(){
         return "Tricount (" + getLoggedUser().getMail() + " - " + getLoggedUser().getRole() + ")";
     }
     private void createTricount(){

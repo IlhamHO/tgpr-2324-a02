@@ -60,12 +60,16 @@ public class ProfileView extends DialogWindow {
         new Button("Change password", this::changePassword).addTo(buttons);
 
         //bouton close (fonctionne)
-        new Button("Close", this::close).addTo(buttons);
+        new Button("Close", this::closeWindow).addTo(buttons);
 
         root.addComponent(buttons, LinearLayout.createLayoutData(LinearLayout.Alignment.Center));
 
         refresh();
-
+    }
+    private void closeWindow(){
+        controller.listTricountsView.followsTxtBoxFilter();
+        controller.listTricountsView.setTitle(controller.listTricountsView.getTitleMailAndRole());
+        close();
     }
     private void editProfile(){
         Controller.navigateTo(new SignupController(SignupController.Enum.EDIT_PROFILE,this));
