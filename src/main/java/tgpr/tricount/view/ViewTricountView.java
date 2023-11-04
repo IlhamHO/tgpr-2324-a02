@@ -1,6 +1,7 @@
 package tgpr.tricount.view;
 
 import com.googlecode.lanterna.SGR;
+import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.gui2.*;
@@ -19,6 +20,7 @@ import java.text.DecimalFormat;
 import java.util.List;
 
 public class ViewTricountView extends DialogWindow {
+    private Panel root;
     private final ViewTricountController controller;
     private final Tricount tricount;
     private final Button btnBalance;
@@ -40,7 +42,7 @@ public class ViewTricountView extends DialogWindow {
         setHints(List.of(Hint.CENTERED,Hint.FIXED_SIZE));
         setCloseWindowWithEscape(true);
         setFixedSize(new TerminalSize(60, 20));
-        Panel root = new Panel();
+        root = new Panel();
         setComponent(root);
         Panel fields = new Panel().setLayoutManager(new GridLayout(2).setTopMarginSize(1)).addTo(root);
         fields.addComponent(new Label("Title:").addTo(root));
@@ -87,23 +89,17 @@ public class ViewTricountView extends DialogWindow {
         btnBalance = new Button("Balance",this::balance).addTo(buttons);
         btnNewExpense = new Button("New Expense",this::newExpense).addTo(buttons);
         btnEditTricount = new Button("Edit Tricount", this::editTricount).addTo(buttons);
-        btnClose = new Button("Close", this::close).addTo(buttons);
+        btnClose = new Button("Close", this::closeWindow).addTo(buttons);
+        btnClose.addListener(new Button.Listener() {
+            @Override
+            public void onTriggered(Button button) {
+                controller.listTricountsView.followsTxtBoxFilter();
+            }
+        });
         refresh();
     }
-
     private void editTricount() {controller.edit();
     }
-
-//    private void editTricount() {
-//        User user = Security.getLoggedUser();
-//        if (user.isAdmin()) {
-//            user = tricount.getCreator();
-//        } else {
-//            user = getLoggedUser();
-//        }
-//        controller.navigateTo(new EditTricountController(tricount, user));
-//    }
-
     private void newExpense() {
         controller.newExpense(this);
     }
@@ -149,5 +145,23 @@ public class ViewTricountView extends DialogWindow {
         var operations = controller.tricountOprations();
         tabOperation.add(operations);
     }
-}
+    private void closeWindow() {
 
+        //Refresh fenêtre parente
+        var activeWindow = getTextGUI().getActiveWindow();
+        System.out.println("Active window = "+activeWindow);
+
+        System.out.println("Refresh de ListTricountsView");
+        controller.listTricountsView.followsTxtBoxFilter(); //Commande de refresh
+
+        activeWindow = getTextGUI().getActiveWindow();
+        System.out.println("Active window = "+activeWindow);
+        System.out.println("This = "+this);
+
+        //Fermeture
+        System.out.println("Tentative de fermeture de la fenêtre active...");
+        System.out.println("Position : "+activeWindow.getPosition());
+
+        close(); //commande de fermeture
+    }
+}

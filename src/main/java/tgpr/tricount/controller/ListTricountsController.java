@@ -52,13 +52,11 @@ public class ListTricountsController extends Controller {
             }
         });
     }
+    public void openTricount(Tricount tricount, User user, ListTricountsView listTricountsView) {
+        Controller.navigateTo(new ViewTricountController(tricount,user,listTricountsView));
+    }
     @Override
-
     public Window getView() {
         return new ListTricountsView(this);
-    }
-
-    public void openTricount(Tricount tricount, User user) {
-        Controller.navigateTo(new ViewTricountController(tricount,user));
     }
 }

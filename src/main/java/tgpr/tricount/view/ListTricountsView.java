@@ -169,7 +169,7 @@ public class ListTricountsView extends BasicWindow {
                         + (participants == 0 ? "no":participants) + " friend" + (participants > 1 ? "s":""))
                         .center().addTo(tricount);
                 Button open = new Button("Open", () -> {
-                    openTricount(objTricount,getLoggedUser());
+                    openTricount(objTricount,getLoggedUser(),this);
                 }).center().addTo(tricount);
 
                 border.addTo(tricountsGrid);
@@ -179,13 +179,13 @@ public class ListTricountsView extends BasicWindow {
         }
     }
 
-    private void openTricount(Tricount tricount, User user) {
+    private void openTricount(Tricount tricount, User user, ListTricountsView listTricountsView) {
         if (user.isAdmin()) {
             user = tricount.getCreator();
         } else {
             user = getLoggedUser();
         }
-        controller.openTricount(tricount, user);
+        controller.openTricount(tricount, user, listTricountsView);
 
 //        private void openTricount (Tricount tricount) {
 //            Controller.navigateTo(new ViewTricountController(tricount, Security.getLoggedUser()));
