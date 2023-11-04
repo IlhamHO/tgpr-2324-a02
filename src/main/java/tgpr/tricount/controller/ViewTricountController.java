@@ -6,6 +6,7 @@ import tgpr.tricount.model.Operation;
 import tgpr.tricount.model.Repartition;
 import tgpr.tricount.model.Tricount;
 import tgpr.tricount.model.User;
+import tgpr.tricount.view.ListTricountsView;
 import tgpr.tricount.view.ViewTricountView;
 
 import java.util.Collections;
@@ -15,11 +16,12 @@ import static tgpr.tricount.model.Security.getLoggedUser;
 
 public class ViewTricountController extends Controller {
     private final Tricount tricount;
+    public ListTricountsView listTricountsView;
     private final User user;
-    public ViewTricountController(Tricount tricount, User user){
+    public ViewTricountController(Tricount tricount, User user, ListTricountsView listTricountsView){
         this.tricount = tricount;
-        this.user=getLoggedUser() ;
-
+        this.user=getLoggedUser();
+        this.listTricountsView = listTricountsView;
     }
     @Override
     public Window getView() {
@@ -73,7 +75,6 @@ public class ViewTricountController extends Controller {
     public void viewOperation(Operation operation) {
         Controller.navigateTo(new ViewOperationController(user, operation));
     }
-
     public void balance() {
          Controller.navigateTo(new ViewBalanceController(tricount));
 
@@ -86,5 +87,4 @@ public class ViewTricountController extends Controller {
     public void newExpense(ViewTricountView viewTricountView){
         navigateTo(new AddOperationController(tricount, viewTricountView));
     }
-
 }

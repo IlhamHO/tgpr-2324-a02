@@ -43,6 +43,8 @@ public class ListTricountsView extends BasicWindow {
         //TRICOUNTS GRID
         private Panel tricountsGrid = Panel.gridPanel(3,
                 Margin.of(0),Spacing.of(0)).center();
+        private Label noTricountToDisplay = new Label("No tricount found")
+                .addStyle(SGR.BOLD).setForegroundColor(TextColor.ANSI.RED);
 
         //PAGINATION LINE
         private final Button btnCreateTricount = new Button("Create a new Tricount",this::createTricount);
@@ -132,21 +134,28 @@ public class ListTricountsView extends BasicWindow {
 
         //LOAD THE FIRST LIST INTO GRID
         updateList();
+        filterBox.takeFocus();
     }
     private void updateList(){
         //MAIN CONTAINER RESET
         tricountsGrid.removeAllComponents();
+        var tricountList = controller.getTricountsList();
 
         //INDIVIDUAL TRICOUNT DISPLAY
         for (int i = paginator.getStart(); i < paginator.getStart() + paginator.getPageSize(); ++i) {
-            var tricountList = controller.getTricountsList();
 
             //TRICOUNT CONTAINER
             Panel tricount = Panel.verticalPanel().sizeTo(33, 5);
             Border border = tricount.withBorder(Borders.singleLine());
 
-            //For idx inside list
-            if (i < tricountList.size()){
+            //No tricount
+            if (i == paginator.getStart() && tricountList.isEmpty()) {
+                noTricountToDisplay.addTo(tricount);
+                tricount.addTo(tricountsGrid);
+            }
+
+            //Normal tricount
+            else if (i < tricountList.size()){
 
                 //GET CONTEXT TRICOUNT
                 Tricount objTricount = tricountList.get(i);
@@ -166,26 +175,28 @@ public class ListTricountsView extends BasicWindow {
                 Label tricountCreator = new Label("Created by " + creator)
                         .center().addTo(tricount);
                 Label tricountParicipation = new Label("With "
-                        + (participants == 0 ? "no":participants) + " friend" + (participants > 1 ? "s":""))
+                        + (participants == 1 ? "no":participants-1) + " friend" + (participants > 2 ? "s":""))
                         .center().addTo(tricount);
                 Button open = new Button("Open", () -> {
-                    openTricount(objTricount,getLoggedUser());
+                    openTricount(objTricount,getLoggedUser(),this);
                 }).center().addTo(tricount);
 
                 border.addTo(tricountsGrid);
-            } else {
+            }
+
+            //Empty tricount
+            else {
                 border.setVisible(false).addTo(tricountsGrid);
             }
         }
     }
-
-    private void openTricount(Tricount tricount, User user) {
+    private void openTricount(Tricount tricount, User user, ListTricountsView listTricountsView) {
         if (user.isAdmin()) {
             user = tricount.getCreator();
         } else {
             user = getLoggedUser();
         }
-        controller.openTricount(tricount, user);
+        controller.openTricount(tricount, user, listTricountsView);
 
 //        private void openTricount (Tricount tricount) {
 //            Controller.navigateTo(new ViewTricountController(tricount, Security.getLoggedUser()));
