@@ -41,7 +41,6 @@ public class AddOperationController extends Controller {
         //Operation Initialization based on tricount
         currentOperation = new Operation();
         currentOperation.setId(0);
-        currentOperation.setInitiatorId(Security.getLoggedUserId());
         currentOperation.setTricountId(currentTricount.getId());
 
         //Context Variables Initialization

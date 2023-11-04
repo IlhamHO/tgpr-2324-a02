@@ -39,13 +39,13 @@ public class AddOperationView extends DialogWindow {
         //Title
         private final Label title = new Label("Title:");
         private final TextBox txtTitle = new TextBox().sizeTo(30);
-        private final Label titleError = new Label("minimum 3 chars")
+        private final Label titleError = new Label("")
                 .setForegroundColor(TextColor.ANSI.RED).setVisible(false);
 
         //Amount
         private final Label amount = new Label("Amount:");
         private final TextBox txtAmount = new TextBox().sizeTo(9);
-        private final Label amountError = new Label("amount must be positive")
+        private final Label amountError = new Label("")
                 .setForegroundColor(TextColor.ANSI.RED).setVisible(false);
 
         //Date
@@ -154,7 +154,7 @@ public class AddOperationView extends DialogWindow {
 
         //Buttons line
         buttons.addTo(root);
-        save.addTo(buttons);
+        save.addTo(buttons).setEnabled(false);
         saveRepartition.addTo(buttons);
         cancel.addTo(buttons);
 
@@ -166,23 +166,32 @@ public class AddOperationView extends DialogWindow {
         var errors = new ErrorList();
 
         //Title
-        if (!txtTitle.getText().isEmpty() && txtTitle.getText().length() < 3) {
-            titleError.setVisible(true);
-            errors.add("wrong title",errorsFields.title);
+        if (txtTitle.getText().isEmpty() || txtTitle.getText().isBlank()){
+            errors.add("you must define a title", errorsFields.title);
+            titleError.setVisible(true).setText(errors.getFirstErrorMessage(errorsFields.title));
         } else {
-            titleError.setVisible(false);
-            errors.clear(errorsFields.title);
+            if (txtTitle.getText().length() < 3) {
+                errors.add("minimum 3 chars",errorsFields.title);
+                titleError.setVisible(true).setText(errors.getFirstErrorMessage(errorsFields.title));
+            } else {
+                titleError.setVisible(false);
+                //errors.clear(errorsFields.title);
+            }
         }
 
         //Amount
-        if (!txtAmount.getText().isEmpty()
-                && txtAmount.getText().isValidDouble()
-                && parseDouble(txtAmount.getText()) <= 0) {
-            amountError.setVisible(true);
-            errors.add("wrong amount",errorsFields.amount);
+        if (txtAmount.getText().isEmpty()){
+            errors.add("you must define an amount",errorsFields.amount);
+            amountError.setVisible(true).setText(errors.getFirstErrorMessage(errorsFields.amount));
         } else {
-            amountError.setVisible(false);
-            errors.clear(errorsFields.amount);
+            if (txtAmount.getText().isValidDouble()
+                    && parseDouble(txtAmount.getText()) <= 0){
+                errors.add("amount must be positive",errorsFields.amount);
+                amountError.setVisible(true).setText(errors.getFirstErrorMessage(errorsFields.amount));
+            } else {
+                amountError.setVisible(false);
+                //errors.clear(errorsFields.amount);
+            }
         }
 
         //Date
@@ -205,7 +214,7 @@ public class AddOperationView extends DialogWindow {
                 errors.add("date in future",errorsFields.date);
             } else {
                 dateError.setVisible(false);
-                errors.clear(errorsFields.date);
+                //errors.clear(errorsFields.date);
             }
         }
 
@@ -254,6 +263,7 @@ public class AddOperationView extends DialogWindow {
             curOp.setAmount(parseDouble(txtAmount.getText()));
             curOp.setOperationDate((LocalDate.parse(txtDate.getText(),DateTimeFormatter.ofPattern("dd-MM-yyyy"))));
             curOp.setCreatedAt(LocalDateTime.now());
+            curOp.setInitiatorId(paidByUsers.getSelectedItem().getId());
 
             //Save & get index automatically !
             curOp = curOp.save();
