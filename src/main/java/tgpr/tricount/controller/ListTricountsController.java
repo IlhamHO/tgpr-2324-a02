@@ -22,8 +22,8 @@ public class ListTricountsController extends Controller {
     }
 
     //METHODS
-    public void viewProfile(){
-        Controller.navigateTo(new ProfileController(new User()));
+    public void viewProfile(ListTricountsView listTricountsView){
+        Controller.navigateTo(new ProfileController(listTricountsView));
     }
     public void logout(){
         Security.logout();
