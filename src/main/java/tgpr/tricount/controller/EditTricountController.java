@@ -37,6 +37,11 @@ public class EditTricountController extends Controller {
             subscription.reload();
         }
     }
+    public void btnsaveTricount(String titre, String description){
+        tricount.setTitle(titre);
+        tricount.setDescription(description);
+        tricount.save();
+    }
 
     @Override
     public Window getView() {

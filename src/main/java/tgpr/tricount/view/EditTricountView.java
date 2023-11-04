@@ -8,6 +8,7 @@ import tgpr.framework.Error;
 import tgpr.framework.Margin;
 import tgpr.framework.Spacing;
 import tgpr.tricount.controller.EditTricountController;
+import tgpr.tricount.controller.ListTricountsController;
 import tgpr.tricount.model.Subscription;
 import tgpr.tricount.model.User;
 
@@ -98,7 +99,9 @@ public class EditTricountView extends DialogWindow {
         controller.deleteTricount();
     }
     private void save(){
+        controller.btnsaveTricount(txtTitle.getText(), txtDescription.getText());
 
+        close();
     }
     private void reloadSubscribers() {
         //Remove ActionList Items
@@ -130,4 +133,5 @@ public class EditTricountView extends DialogWindow {
         controller.btnAddUserOnTricount(userName);
         reloadSubscribers();
     }
+
 }

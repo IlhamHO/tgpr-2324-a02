@@ -97,7 +97,9 @@ public class ViewTricountView extends DialogWindow {
 
         refresh();
     }
-    private void editTricount() {controller.edit();
+    private void editTricount() {
+        controller.edit();
+        reloadData();
     }
     private void newExpense() {
         controller.newExpense(this);
