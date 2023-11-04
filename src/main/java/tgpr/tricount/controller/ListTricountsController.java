@@ -5,9 +5,11 @@ import tgpr.framework.Controller;
 import tgpr.framework.Model;
 import tgpr.tricount.model.Security;
 import tgpr.tricount.model.Tricount;
+import tgpr.tricount.model.User;
 import tgpr.tricount.view.ListTricountsView;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class ListTricountsController extends Controller {
@@ -21,7 +23,7 @@ public class ListTricountsController extends Controller {
 
     //METHODS
     public void viewProfile(){
-        Controller.navigateTo(new ProfileController());
+        Controller.navigateTo(new ProfileController(new User()));
     }
     public void logout(){
         Security.logout();
@@ -31,6 +33,7 @@ public class ListTricountsController extends Controller {
         System.exit(0);
     }
     public void getTricountsByPattern(String pattern) {
+        System.out.println(pattern);
         tricountsList = Model.queryList(Tricount.class,
                 "SELECT * \n" +
                         "FROM tricounts t\n" +
@@ -42,10 +45,20 @@ public class ListTricountsController extends Controller {
                         "    OR u.full_name LIKE '%"+pattern+"%'\n" +
                         "    OR o.title LIKE '%"+pattern+"%'\n" +
                         "GROUP BY t.id;");
-
+        tricountsList.sort(new Comparator<Tricount>() {
+            @Override
+            public int compare(Tricount o1, Tricount o2) {
+                return o2.getCreatedAt().compareTo(o1.getCreatedAt());
+            }
+        });
     }
     @Override
+
     public Window getView() {
         return new ListTricountsView(this);
+    }
+
+    public void openTricount(Tricount tricount, User user) {
+        Controller.navigateTo(new ViewTricountController(tricount,user));
     }
 }

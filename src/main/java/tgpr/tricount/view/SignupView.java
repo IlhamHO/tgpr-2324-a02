@@ -5,14 +5,14 @@ import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.gui2.dialogs.DialogWindow;
 import com.googlecode.lanterna.gui2.*;
 import tgpr.tricount.controller.SignupController;
-import tgpr.tricount.controller.TestController;
-import tgpr.tricount.model.User;
+import tgpr.tricount.model.Security;
 
 import java.util.List;
 
 public class SignupView extends DialogWindow {
 
     private final SignupController controller;
+    private final Panel root;
 
     private final Label labelMail;
     private final TextBox txtboxMail;
@@ -29,24 +29,23 @@ public class SignupView extends DialogWindow {
     private final Label labelPasswordConfirm;
     private final TextBox txtboxPasswordConfirm;
     private final Label labelErrPasswordConfirm;
-    private final Button btnSignup;
+    private final Button btnSignupOrSaveProfile;
     private final Button btnClose;
 
-
-    public SignupView(SignupController controller ) {
-        super("Sign Up");
+    public SignupView(SignupController controller, Enum type) {
+        super(type.equals(SignupController.Enum.SIGNUP)?"Sign Up":"Edit Profile");
         this.controller = controller;
+        this.controller.view = this;
+        root = new Panel().setLayoutManager(new GridLayout(2).setTopMarginSize(2));
+        setComponent(root);
 
         setHints(List.of(Hint.CENTERED));
-        setFixedSize(new TerminalSize(60, 15));
+        setFixedSize(new TerminalSize(60, controller.type.equals(SignupController.Enum.SIGNUP)?15:10));
         setCloseWindowWithEscape(true);
 
-        Panel ver = Panel.verticalPanel();
-        Panel root = new Panel();
-        root.setLayoutManager(new GridLayout(2).setTopMarginSize(2));
-
+        //Graphical content
         labelMail = new Label("Mail : ").addTo(root).sizeTo(18);
-        txtboxMail = new TextBox(new TerminalSize(30,1)).addTo(root)/**.setTextChangeListener((txt, byUser) -> validate("mail"))**/;
+        txtboxMail = new TextBox(new TerminalSize(30,1)).addTo(root);
         new EmptySpace().addTo(root);
         labelErrMail = new Label("").addTo(root).setForegroundColor(TextColor.ANSI.RED);
 
@@ -60,39 +59,62 @@ public class SignupView extends DialogWindow {
         new EmptySpace().addTo(root);
         labelErrIban = new Label("").addTo(root).setForegroundColor(TextColor.ANSI.RED);
 
-        labelPassword = new Label("Password : ").addTo(root).sizeTo(18);
-        txtboxPassword = new TextBox(new TerminalSize(30,1)).addTo(root).setMask('*');
-        new EmptySpace().addTo(root);
-        labelErrPassword = new Label("").addTo(root).setForegroundColor(TextColor.ANSI.RED);
+        //Preload fields values for the "edit_profile" case
+        if (controller.type.equals(SignupController.Enum.EDIT_PROFILE)){
+            var user = Security.getLoggedUser();
+            txtboxMail.setText(user.getMail());
+            txtboxFullName.setText(user.getFullName());
+            txtboxIban.setText(user.getIban() == null ? "": user.getIban());
+        }
 
-        labelPasswordConfirm = new Label("Confirm Password : ").addTo(root).sizeTo(18);
-        txtboxPasswordConfirm = new TextBox(new TerminalSize(30,1)).addTo(root).setMask('*');
-        new EmptySpace().addTo(root);
-        labelErrPasswordConfirm = new Label("").addTo(root).setForegroundColor(TextColor.ANSI.RED);
+        //Postponing mail/fullname/iban listeners after eventual modification
+        txtboxMail.setTextChangeListener((txt, byUser) -> validate());
+        txtboxFullName.setTextChangeListener((txt, byUser) -> validate());
+        txtboxIban.setTextChangeListener((txt, byUser) -> validate());
 
-        new EmptySpace().addTo(root);
+        //Following fields only apply to signup scenario (not for edit_profile scenario)
+        if (controller.type.equals(SignupController.Enum.SIGNUP)) {
+
+            labelPassword = new Label("Password : ").addTo(root).sizeTo(18);
+            txtboxPassword = new TextBox(new TerminalSize(30, 1))
+                    .addTo(root).setMask('*').setTextChangeListener((txt, byUser) -> validate());
+            new EmptySpace().addTo(root);
+            labelErrPassword = new Label("").addTo(root).setForegroundColor(TextColor.ANSI.RED);
+
+            labelPasswordConfirm = new Label("Confirm Password : ").addTo(root).sizeTo(18);
+            txtboxPasswordConfirm = new TextBox(new TerminalSize(30, 1))
+                    .addTo(root).setMask('*').setTextChangeListener((txt, byUser) -> validate());
+            new EmptySpace().addTo(root);
+            labelErrPasswordConfirm = new Label("").addTo(root).setForegroundColor(TextColor.ANSI.RED);
+        } else {
+            labelPassword = null;
+            txtboxPassword = null;
+            labelErrPassword = null;
+            labelPasswordConfirm = null;
+            txtboxPasswordConfirm = null;
+            labelErrPasswordConfirm = null;
+        }
+
+            new EmptySpace().addTo(root);
 
         Panel btns = Panel.horizontalPanel().setLayoutManager(new GridLayout(2));
-        btnSignup = new Button("Sign Up", this::signup).addTo(btns);
+        btnSignupOrSaveProfile = new Button(controller.type.equals(SignupController.Enum.SIGNUP) ? "Sign Up":"Save",
+                this::signupOrSaveProfile).addTo(btns);
         btnClose = new Button("Close", this::closeSignup).addTo(btns);
 
         btns.addTo(root);
-
-        root.addTo(ver);
-
-        setComponent(ver);                 //sans ça, rien ne s'affiche
     }
-    private void signup(){
-        controller.signup(
-                txtboxMail.getText(),
-                txtboxFullName.getText(),
-                txtboxIban.getText(),
-                txtboxPassword.getText(),
-                txtboxPasswordConfirm.getText());
+    private void signupOrSaveProfile(){
+            boolean isSignup = controller.type.equals(SignupController.Enum.SIGNUP);
+            controller.signup(
+                    txtboxMail.getText(),
+                    txtboxFullName.getText(),
+                    txtboxIban.getText(),
+                    isSignup ? txtboxPassword.getText() : null,
+                    isSignup ? txtboxPasswordConfirm.getText() : null);
     }
-
     private void closeSignup(){
-        controller.closeSignup();
+        close();
     }
     public void setErrMailLabel(String errTxt){
         labelErrMail.setText(errTxt);
@@ -109,5 +131,11 @@ public class SignupView extends DialogWindow {
     public void setErrPasswordConfirm(String errPasswordConfirm){
         labelErrPasswordConfirm.setText(errPasswordConfirm);
     }
-
+    private void validate(){
+        btnSignupOrSaveProfile.setEnabled(controller.validate(txtboxMail.getText(),
+                txtboxFullName.getText(),
+                txtboxIban.getText(),
+                controller.type.equals(SignupController.Enum.SIGNUP) ? txtboxPassword.getText() : null,
+                controller.type.equals(SignupController.Enum.SIGNUP) ? txtboxPasswordConfirm.getText() : null));
+    }
 }

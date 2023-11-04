@@ -1,0 +1,75 @@
+package tgpr.tricount.controller;
+
+import com.googlecode.lanterna.gui2.CheckBoxList;
+import com.googlecode.lanterna.gui2.ComboBox;
+import com.googlecode.lanterna.gui2.Window;
+import tgpr.framework.Controller;
+import tgpr.tricount.model.*;
+import tgpr.tricount.view.AddOperationView;
+import tgpr.tricount.view.ViewTricountView;
+
+public class AddOperationController extends Controller {
+    public final ViewTricountView viewTricountView;
+    enum errorsFields{title,amount,date,weight};
+    public final Tricount currentTricount;
+    public final ComboBox<Template> currentTemplates;
+    public final CheckBoxList<Repartition> currentRepartitions;
+    public final ComboBox<User> currentUsers;
+    public final Operation currentOperation;
+    public ComboBox<User> getParticipantsList(){
+        var combo = new ComboBox<User>();
+        var usersList = currentTricount.getParticipants();
+        for (int i = 0 ; i < usersList.size() ; ++i)
+            combo.addItem(i,usersList.get(i));
+        return combo;
+    }
+    public ComboBox<Template> getTemplatesList(){
+        //Templates loading
+        ComboBox<Template> combo = new ComboBox<>();
+        var repartitionTemplates = Template.getAll();
+        combo.addItem(Template.DUMMY);
+        for (int i = 0 ; i < repartitionTemplates.size() ; ++i){
+            combo.addItem(i+1,repartitionTemplates.get(i));
+        }
+        return combo;
+    }
+    public AddOperationController(Tricount tricount, ViewTricountView viewTricountView){
+        //Tricount Initialization
+        currentTricount = tricount;
+        this.viewTricountView = viewTricountView;
+
+        //Operation Initialization based on tricount
+        currentOperation = new Operation();
+        currentOperation.setId(0);
+        currentOperation.setTricountId(currentTricount.getId());
+
+        //Context Variables Initialization
+        currentUsers = getParticipantsList();
+        currentTemplates = getTemplatesList();
+        currentRepartitions = generateRepartitions();
+    }
+    public CheckBoxList<Repartition> generateRepartitions(){
+        CheckBoxList<Repartition> res = new CheckBoxList<>();
+        for (int i = 0 ; i < currentUsers.getItemCount() ; ++i){
+            Repartition rep = new Repartition();
+            rep.setUserId(currentUsers.getItem(i).getId());
+            rep.setWeight(1);
+            res.addItem(rep,true);
+        }
+        return res;
+    }
+    public int whereIsCurrentUserInParticipantsListIdx(ComboBox<User> combo){
+        var user = Security.getLoggedUser().getId();
+
+        for (int i = 0 ; i < combo.getItemCount() ; ++i) {
+            if (combo.getItem(i).getId() == user){
+                return i;
+            }
+        }
+        return 0;
+    }
+    @Override
+    public Window getView() {
+        return new AddOperationView(this);
+    }
+}
