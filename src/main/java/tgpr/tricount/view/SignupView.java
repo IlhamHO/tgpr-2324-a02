@@ -103,6 +103,8 @@ public class SignupView extends DialogWindow {
         btnClose = new Button("Close", this::closeSignup).addTo(btns);
 
         btns.addTo(root);
+
+        txtboxMail.takeFocus();
     }
     private void signupOrSaveProfile(){
             boolean isSignup = controller.type.equals(SignupController.Enum.SIGNUP);

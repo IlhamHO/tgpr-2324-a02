@@ -39,6 +39,7 @@ public class EditTricountView extends DialogWindow {
         createComboBoxPanel().addTo(root);
         createButtonsPanel().addTo(root);
 
+        txtTitle.takeFocus();
     }
     private Panel createFieldsPanel() {
         Panel panel = Panel.gridPanel(2,Margin.of(1),Spacing.of(1)).center();

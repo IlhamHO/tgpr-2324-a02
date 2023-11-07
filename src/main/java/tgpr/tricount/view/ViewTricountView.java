@@ -96,6 +96,8 @@ public class ViewTricountView extends DialogWindow {
         btnClose = new Button("Close", this::closeWindow).addTo(buttons);
 
         refresh();
+
+        btnBalance.takeFocus();
     }
     private void editTricount() {
         controller.edit();

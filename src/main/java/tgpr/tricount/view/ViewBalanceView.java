@@ -92,6 +92,7 @@ public class ViewBalanceView extends DialogWindow {
         Button btnClose = new Button("Close", this::close);
         btnClose.addTo(buttons);
         refresh();
+        btnClose.takeFocus();
     }
 
 }
