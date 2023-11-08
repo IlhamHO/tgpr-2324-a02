@@ -6,6 +6,7 @@ import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.gui2.*;
 import com.googlecode.lanterna.gui2.dialogs.DialogWindow;
 import com.googlecode.lanterna.input.KeyStroke;
+import tgpr.framework.ErrorList;
 import tgpr.framework.Layouts;
 import tgpr.framework.Margin;
 import tgpr.framework.Spacing;
@@ -16,13 +17,11 @@ import java.util.List;
 public class AddTricountView extends DialogWindow {
     private final AddTricountController controller;
     private final TextBox txtTitle = new TextBox();
-    private final Label txtTitleError = new Label("minimum 3 chars")
-            .setForegroundColor(TextColor.ANSI.RED).addStyle(SGR.BOLD)
-            .setVisible(false);
+    private final Label txtTitleError = new Label("")
+            .setForegroundColor(TextColor.ANSI.RED).addStyle(SGR.BOLD);
     private final TextBox txtDescription = new TextBox("", TextBox.Style.MULTI_LINE);
-    private final Label txtDescriptionError = new Label("minimum 3 chars")
-            .setForegroundColor(TextColor.ANSI.RED_BRIGHT).addStyle(SGR.BOLD)
-            .setVisible(false);
+    private final Label txtDescriptionError = new Label("")
+            .setForegroundColor(TextColor.ANSI.RED_BRIGHT).addStyle(SGR.BOLD);
     private final Button btnCreate = new Button("Create");
     private final Button btnCancel = new Button("Cancel");
     public AddTricountView(AddTricountController controller) {
@@ -49,8 +48,8 @@ public class AddTricountView extends DialogWindow {
                 .center()
                 .setPreferredSize(new TerminalSize(45,8));
         //TITLE FIELD & ERROR LABEL
-        panel.addComponent(new Label("Title:"));
-        txtTitle.addTo(panel).setPreferredSize(new TerminalSize(20,1));
+        panel.addComponent(new Label("Title:").setPreferredSize(new TerminalSize(22,1)));
+        txtTitle.addTo(panel).setPreferredSize(new TerminalSize(40,1));
         txtTitle.setTextChangeListener((txt, byUser) -> validate());
         panel.addEmpty();
         txtTitleError.addTo(panel);
@@ -58,7 +57,7 @@ public class AddTricountView extends DialogWindow {
 
         //DESCRIPTION FIELD & ERROR LABEL
         panel.addComponent(new Label("Description:"));
-        txtDescription.addTo(panel).setPreferredSize(new TerminalSize(30,3));
+        txtDescription.addTo(panel).setPreferredSize(new TerminalSize(40,3));
         txtDescription.setTextChangeListener((txt, byUser) -> validate());
         panel.addEmpty();
         txtDescriptionError.addTo(panel);
@@ -88,16 +87,26 @@ public class AddTricountView extends DialogWindow {
     private void cancel(){
         close();
     }
-    private boolean isFulfilled() {
-        return (!txtTitle.getText().isEmpty()
-                    && txtTitle.getText().length() >= 3
-                    && (txtDescription.getText().isEmpty() || (txtDescription.getText().length() >= 3)));
-    }
     private void validate(){
-        btnCreate.setEnabled(isFulfilled());
-        txtTitleError.setVisible(txtTitle.getText().length() < 3 &&
-                !txtTitle.getText().isEmpty());
-        txtDescriptionError.setVisible(txtDescription.getText().length() < 3 &&
-                !txtDescription.getText().isEmpty());
+        //Variables
+        String title = txtTitle.getText().isEmpty() || txtTitle.getText().isBlank() ? null : txtTitle.getText();
+        String description = txtDescription.getText().isEmpty() || txtDescription.getText().isBlank() ?
+                null : txtDescription.getText();
+        var errorList = new ErrorList();
+
+        //Title validation
+            controller.titleValidation(title,errorList);
+            //Set the title error label according to the lowest (and only) error
+            txtTitleError.setText(errorList.hasErrors(AddTricountController.Errors.TITLE)?
+                    errorList.getFirstErrorMessage(AddTricountController.Errors.TITLE):"");
+
+        //Description validation
+            controller.descriptionValidation(description,errorList);
+            //Set the description error label according to a potential error
+            txtDescriptionError.setText(errorList.hasErrors(AddTricountController.Errors.DESCRIPTION)?
+                    errorList.getFirstErrorMessage(AddTricountController.Errors.DESCRIPTION):"");
+
+        //Activation or unactivation of the "Create" button according to potential error(s) in the list
+        btnCreate.setEnabled(!errorList.hasErrors());
     }
 }
