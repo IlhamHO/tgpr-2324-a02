@@ -1,23 +1,28 @@
 package tgpr.tricount.view;
 
 import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.gui2.Button;
-import com.googlecode.lanterna.gui2.ComboBox;
-import com.googlecode.lanterna.gui2.Label;
-import com.googlecode.lanterna.gui2.Panel;
+import com.googlecode.lanterna.gui2.*;
 import com.googlecode.lanterna.gui2.dialogs.DialogWindow;
+import com.googlecode.lanterna.gui2.menu.Menu;
+import com.googlecode.lanterna.gui2.menu.MenuBar;
+import com.googlecode.lanterna.gui2.menu.MenuItem;
+import com.googlecode.lanterna.input.KeyStroke;
 import tgpr.framework.Controller;
 import tgpr.framework.Margin;
 import tgpr.framework.Spacing;
 import tgpr.tricount.controller.AddTricountController;
+import tgpr.tricount.controller.ChangePasswordController;
+import tgpr.tricount.controller.EditTricountController;
 import tgpr.tricount.controller.TestController;
+import tgpr.tricount.model.Tricount;
 import tgpr.tricount.model.User;
 import tgpr.tricount.model.Security;
 
 import java.util.List;
 
-public class TestView extends DialogWindow {
+public class TestView extends BasicWindow {
     private final TestController controller;
+
     // la première combo contient des objets de type User
     private final ComboBox<User> cbo1;
     // la seconde combo contient des strings car on y mélange des objets User et un string pour la première entrée
@@ -32,9 +37,6 @@ public class TestView extends DialogWindow {
 
         var root = Panel.gridPanel(1, Margin.of(1), Spacing.of(1));
         setComponent(root);
-
-        Button btn = new Button("Create tricount (test)",this::testCreateTricount).addTo(root);
-
 
         cbo1 = new ComboBox<User>()
                 .sizeTo(25)
@@ -116,7 +118,4 @@ public class TestView extends DialogWindow {
         return User.getByFullName(fullName);
     }
 
-    private void testCreateTricount(){
-        Controller.navigateTo(new AddTricountController());
-    }
 }
