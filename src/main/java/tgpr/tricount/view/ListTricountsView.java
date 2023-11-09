@@ -162,7 +162,8 @@ public class ListTricountsView extends BasicWindow {
 
                 //VARS
                 String title = tricountList.get(i).getTitle();
-                String description = tricountList.get(i).getDescription() == null ?
+                //modifcation du code ajout de || tricountList.get(i).getDescription().isEmpty() ?
+                String description = tricountList.get(i).getDescription() == null || tricountList.get(i).getDescription().isEmpty() ?
                         "No description": tricountList.get(i).getDescription();
                 String creator = tricountList.get(i).getCreator().getFullName();
                 int participants = tricountList.get(i).getParticipants().size();

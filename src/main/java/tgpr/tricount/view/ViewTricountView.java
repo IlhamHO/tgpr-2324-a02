@@ -114,7 +114,8 @@ public class ViewTricountView extends DialogWindow {
             if (tricount.getDescription() != null && !tricount.getDescription().isEmpty()  ) {
                 lblDescription.setText(tricount.getDescription());
             } else {
-                lblDescription.setText("No description yet !");
+                lblDescription.setText("No description");
+                lblDescription.addStyle(SGR.ITALIC);
             }
 
             lblCreatedby.setText(tricount.getCreator().toString());
