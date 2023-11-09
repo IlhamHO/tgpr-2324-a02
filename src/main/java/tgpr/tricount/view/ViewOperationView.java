@@ -23,7 +23,7 @@ import tgpr.tricount.model.Repartition;
 import tgpr.tricount.model.Tricount;
 import tgpr.tricount.model.User;
 
-public class ViewOperationView extends BasicWindow {
+public class ViewOperationView extends DialogWindow {
 
     private final ViewOperationController controller;
     private final User user;
@@ -54,7 +54,7 @@ public class ViewOperationView extends BasicWindow {
         this.user = user;
         this.operation = operation;
 
-        setHints(List.of(Hint.CENTERED));
+        setHints(List.of(Hint.CENTERED, Hint.MODAL));
         setCloseWindowWithEscape(true);
 
 
