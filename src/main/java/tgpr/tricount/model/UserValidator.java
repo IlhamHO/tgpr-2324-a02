@@ -33,6 +33,13 @@ public abstract class UserValidator{
             return new Error("Invalid name", User.Fields.FullName);
         return Error.NOERROR;
     }
+    public static Error fullNameAlreadyExist(String fullName){
+        var user = User.getByFullName(fullName);
+        if(user != null){
+            return new Error("This FullName already exist !", User.Fields.FullName);
+        }
+        return Error.NOERROR;
+    }
     public static Error isValidIban(String iban){
         if(iban == null || iban.isBlank())
             return Error.NOERROR;
