@@ -36,7 +36,10 @@ public class ViewTricountView extends DialogWindow {
     private ObjectTable<Operation> tabOperation;
     private List<Operation> operations;
 
-
+    private void closeWindow() {
+        controller.listTricountsView.followsTxtBoxFilter();
+        close();
+    }
     public ViewTricountView(ViewTricountController controller, Tricount tricount) {
         super("View Tricount Detail");
         this.controller = controller;
@@ -175,7 +178,7 @@ public class ViewTricountView extends DialogWindow {
                     btnNewExpense = new Button("New Expense", this::newExpense).addTo(buttons);
                     btnEditTricount = new Button("Edit Tricount", this::editTricount).addTo(buttons);
                 }
-                btnClose = new Button("Close", this::close).addTo(buttons);
+                btnClose = new Button("Close", this::closeWindow).addTo(buttons);
             }
 
 
