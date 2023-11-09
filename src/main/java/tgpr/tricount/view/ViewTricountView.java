@@ -1,7 +1,6 @@
 package tgpr.tricount.view;
 
 import com.googlecode.lanterna.SGR;
-import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.gui2.*;
@@ -22,33 +21,68 @@ import java.util.List;
 public class ViewTricountView extends DialogWindow {
     private Panel root;
     private final ViewTricountController controller;
-    private final Tricount tricount;
-    private final Button btnBalance;
-    private final Button btnNewExpense;
-    private final Button btnEditTricount;
-    private final Button btnClose;
-    private final Label lblTitle;
-    private final Label lblDescription;
-    private final Label lblCreatedby;
-    private final Label lblDate;
-    private final Label lblTotalExpenses;
-    private final Label lblMyExpenses;
-    private final Label lblMyBalance;
-    private final ObjectTable<Operation> tabOperation;
+    private  Tricount tricount;
+    private Button btnBalance;
+    private Button btnNewExpense;
+    private Button btnEditTricount;
+    private Button btnClose;
+    private Label lblTitle;
+    private Label lblDescription;
+    private Label lblCreatedby;
+    private Label lblDate;
+    private Label lblTotalExpenses;
+    private Label lblMyExpenses;
+    private Label lblMyBalance;
+    private ObjectTable<Operation> tabOperation;
+    private List<Operation> operations;
+
+
     public ViewTricountView(ViewTricountController controller, Tricount tricount) {
-        //Main Window
         super("View Tricount Detail");
         this.controller = controller;
         this.tricount = tricount;
-        setHints(List.of(Hint.CENTERED,Hint.MODAL));
+        createView();
+    }
+
+    private void editTricount() {
+        controller.editTricount();
+    }
+
+    private void newExpense() {
+        controller.newExpense(this);
+    }
+
+    private void balance() {
+        controller.balance();
+    }
+
+    private void createView() {
+        setHints(List.of(Hint.CENTERED, Hint.MODAL));
         setCloseWindowWithEscape(true);
         setFixedSize(new TerminalSize(60, 20));
 
         root = new Panel();
         setComponent(root);
 
-        //Graphical content
-        Panel fields = new Panel().setLayoutManager(new GridLayout(2).setTopMarginSize(1)).addTo(root);
+        if (tricount != null) {
+            createTricountView();
+            new EmptySpace().addTo(root);
+            operations = controller.tricountOprations();
+            if (operations.size() > 0)
+                creatOperationView();
+            else {
+                Label msg = new Label("No operation yet!").setForegroundColor(TextColor.ANSI.RED);
+                msg.addTo(root);
+                new EmptySpace().addTo(root);
+            }
+            createButtonsView();
+        }
+    }
+
+    private void createTricountView() {
+
+        Panel fields = new Panel().setLayoutManager(new GridLayout(2).setTopMarginSize(1));
+        root.addComponent(1, fields);
         fields.addComponent(new Label("Title:").addTo(root));
         lblTitle = new Label("").addTo(fields).addStyle(SGR.BOLD);
         fields.addComponent(new Label("Descritpion:").addTo(root));
@@ -63,57 +97,14 @@ public class ViewTricountView extends DialogWindow {
         lblMyExpenses = new Label("").addTo(fields).addStyle(SGR.BOLD);
         fields.addComponent(new Label("My Balance:").addTo(root));
         lblMyBalance = new Label("").addTo(fields).addStyle(SGR.BOLD);
-        new EmptySpace().addTo(root);
+        fillTricount();
+    }
+
+    private void fillTricount() {
         DecimalFormat df = new DecimalFormat("#0.00 €");
         df.setRoundingMode(RoundingMode.HALF_DOWN);
-        tabOperation = new ObjectTable<>(
-                new ColumnSpec<>("Operation               ", Operation::getTitle),
-                new ColumnSpec<>(String.format("%10s","Amount"), m -> String.format("%10s", df.format(m.getAmount()))),
-                new ColumnSpec<>("Paid by    ", Operation::getInitiator),
-                new ColumnSpec<Operation>("Date", m ->m.getOperationDate().asString())
-        );
-        // Partie du code apres creation de view operation
-//        tabOperation.setSelectAction(() -> {
-//        var member = tabOperation.getSelected();
-//        controller.viewOperation(operation);
-//        reloadData();
-//        tabOperation.setSelected(member);
-//        });
-        tabOperation.setSelectAction(() -> {
-            var operation = tabOperation.getSelected();
-            controller.viewOperation(operation);
-            reloadData();
-            tabOperation.setSelected(operation);
-        });
-        root.addComponent(tabOperation);
-        tabOperation.setPreferredSize(new TerminalSize(ViewManager.getTerminalColumns(), 20));
-        reloadData();
-        Panel buttons = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL)).setLayoutData(Layouts.LINEAR_CENTER).addTo(root);
-
-        btnBalance = new Button("Balance",this::balance).addTo(buttons);
-        btnNewExpense = new Button("New Expense",this::newExpense).addTo(buttons);
-        btnEditTricount = new Button("Edit Tricount", this::editTricount).addTo(buttons);
-        btnClose = new Button("Close", this::closeWindow).addTo(buttons);
-
-        refresh();
-
-        btnBalance.takeFocus();
-    }
-    private void editTricount() {
-        controller.edit();
-        reloadData();
-    }
-    private void newExpense() {
-        controller.newExpense(this);
-    }
-    private void balance() {
-        controller.balance();
-    }
-    public void refresh(){
-        DecimalFormat df = new DecimalFormat("#0.00 €") ;
-        df.setRoundingMode(RoundingMode.HALF_DOWN);
         Double d;
-        if(tricount != null){
+        if (tricount != null) {
             lblTitle.setText(tricount.getTitle());
             if (tricount.getDescription() != null) {
                 lblDescription.setText(tricount.getDescription());
@@ -121,15 +112,15 @@ public class ViewTricountView extends DialogWindow {
 
             if (tricount.getDescription() == null) lblDescription.setText("");
             else lblDescription.setText(tricount.getDescription());
-            
+
 
             lblCreatedby.setText(tricount.getCreator().toString());
-            lblDate.setText(tricount.getCreatedAt().asString());
-            d =controller.totalExpenses();
+            lblDate.setText(tricount.getCreatedAt().toString());
+            d = controller.totalExpenses();
             lblTotalExpenses.setText(df.format(d));
-            d =controller.myBalance();
+            d = controller.myBalance();
             lblMyBalance.setText(df.format(d));
-            d =controller.myExpenses();
+            d = controller.myExpenses();
             lblMyExpenses.setText(df.format(d));
             d = controller.myBalance();
             String myBalanceText = df.format(d);
@@ -143,13 +134,76 @@ public class ViewTricountView extends DialogWindow {
             lblMyExpenses.setText(df.format(d));
         }
     }
-    public void reloadData() {
-        tabOperation.clear();
-        var operations = controller.tricountOprations();
-        tabOperation.add(operations);
+
+
+    private void creatOperationView() {
+        DecimalFormat df = new DecimalFormat("#0.00 €") ;
+        df.setRoundingMode(RoundingMode.HALF_DOWN);
+
+        tabOperation = new ObjectTable<>(
+                new ColumnSpec<>("Operation               ", Operation::getTitle),
+                new ColumnSpec<>(String.format("%10s", "Amount"), m -> String.format("%10s", df.format(m.getAmount()))),
+                new ColumnSpec<>("Paid by    ", Operation::getInitiator),
+                new ColumnSpec<Operation>("Date", m -> m.getOperationDate().toString())
+        );
+
+        tabOperation.setSelectAction(() -> {
+            var operation = tabOperation.getSelected();
+            controller.viewOperation(operation);
+            fillOperationsView();
+            tabOperation.setSelected(operation);
+        });
+        fillOperationsView();
+        root.addComponent(2, tabOperation);
+        tabOperation.setPreferredSize(new TerminalSize(ViewManager.getTerminalColumns(), 20));
     }
-    private void closeWindow() {
-        controller.listTricountsView.followsTxtBoxFilter();
-        close();
-    }
-}
+
+
+
+
+
+        private void fillOperationsView(){
+            tabOperation.clear();
+            tabOperation.add(operations);
+        }
+
+            private void createButtonsView(){
+                Panel buttons = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL)).setLayoutData(Layouts.LINEAR_CENTER).addTo(root);
+                root.addComponent(3, buttons);
+                if (tricount != null) {
+                    btnBalance = new Button("Balance", this::balance).addTo(buttons);
+                    btnNewExpense = new Button("New Expense", this::newExpense).addTo(buttons);
+                    btnEditTricount = new Button("Edit Tricount", this::editTricount).addTo(buttons);
+                }
+                btnClose = new Button("Close", this::close).addTo(buttons);
+            }
+
+
+            public void refresh() {
+                tricount = controller.tricountReload();
+                if (tricount == null) {
+                    root.removeAllComponents();
+                    createView();
+                } else {
+                    fillTricount();
+                    reloadData();
+                }
+            }
+
+
+            public void reloadData () {
+                operations = controller.tricountOprations();
+                if (!operations.isEmpty()) {
+                    fillOperationsView();
+                } else {
+                    root.removeComponent(tabOperation);
+                    Label lp = new Label("No operation yet!").setForegroundColor(TextColor.ANSI.RED);
+                    root.addComponent(2, lp);
+                    root.addComponent(3, new EmptySpace());
+                }
+            }
+        }
+
+
+
+
