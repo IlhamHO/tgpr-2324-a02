@@ -37,7 +37,17 @@ public class ViewOperationView extends BasicWindow {
 
     private final Label labelForWhom;
 
+    private final Button btnUp = new Button("Up");
+
+    private final Button btnDown= new Button("Down");
+
+    private final Button btnClose = new Button("Close");
+
+    private final Button btnEditOperation;
+
     private final ObjectTable<Repartition> tabForWhom;
+
+    //private final Button btnEditOperation;
 
     public ViewOperationView(ViewOperationController controller, User user, Operation operation) {
         super("View Expense Detail");
@@ -84,14 +94,33 @@ public class ViewOperationView extends BasicWindow {
 
         fields.addComponent(tabForWhom);
         reloadData();
-        //tabForWhom.setPreferredSize(new TerminalSize(ViewManager.getTerminalColumns(), 20));
+
+        //BUTTONS
+
+        var buttons = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL));
+
+        btnUp.addTo(buttons).addListener(button -> upButton());
+        btnDown.addTo(buttons).addListener(button -> downButton());
+        btnEditOperation = new Button("Edit", this::editOperation).addTo(buttons);
+        btnClose.addTo(buttons).addListener(button -> close());
 
 
-        //new ColumnSpec<>(String.format("%10s","Amount"), m -> String.format("%10s", df.format(m.getAmount()))),
-        //new ColumnSpec<>("Paid by", Operation::getInitiator),
 
+        root.addComponent(buttons, LinearLayout.createLayoutData(LinearLayout.Alignment.Center));
         refresh();
 
+    }
+
+    private void editOperation() {
+        controller.editOperation();
+    }
+
+    private void upButton() {
+        controller.upButton();
+    }
+
+    private void downButton() {
+        controller.downButton();
     }
 
     private void reloadData() {
