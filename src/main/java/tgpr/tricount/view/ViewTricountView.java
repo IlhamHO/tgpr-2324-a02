@@ -46,6 +46,7 @@ public class ViewTricountView extends DialogWindow {
 
     private void editTricount() {
         controller.editTricount();
+        fillTricount();
     }
 
     private void newExpense() {
@@ -97,6 +98,7 @@ public class ViewTricountView extends DialogWindow {
         lblMyExpenses = new Label("").addTo(fields).addStyle(SGR.BOLD);
         fields.addComponent(new Label("My Balance:").addTo(root));
         lblMyBalance = new Label("").addTo(fields).addStyle(SGR.BOLD);
+
         fillTricount();
     }
 
@@ -106,13 +108,11 @@ public class ViewTricountView extends DialogWindow {
         Double d;
         if (tricount != null) {
             lblTitle.setText(tricount.getTitle());
-            if (tricount.getDescription() != null) {
+            if (tricount.getDescription() != null && !tricount.getDescription().isEmpty()  ) {
                 lblDescription.setText(tricount.getDescription());
+            } else {
+                lblDescription.setText("No description yet !");
             }
-
-            if (tricount.getDescription() == null) lblDescription.setText("");
-            else lblDescription.setText(tricount.getDescription());
-
 
             lblCreatedby.setText(tricount.getCreator().toString());
             lblDate.setText(tricount.getCreatedAt().toString());
