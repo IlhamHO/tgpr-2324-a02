@@ -64,7 +64,7 @@ public class ViewTricountView extends DialogWindow {
         fields.addComponent(new Label("My Balance:").addTo(root));
         lblMyBalance = new Label("").addTo(fields).addStyle(SGR.BOLD);
         new EmptySpace().addTo(root);
-        DecimalFormat df = new DecimalFormat("#.00 €");
+        DecimalFormat df = new DecimalFormat("#0.00 €");
         df.setRoundingMode(RoundingMode.HALF_DOWN);
         tabOperation = new ObjectTable<>(
                 new ColumnSpec<>("Operation               ", Operation::getTitle),
@@ -110,7 +110,7 @@ public class ViewTricountView extends DialogWindow {
         controller.balance();
     }
     public void refresh(){
-        DecimalFormat df = new DecimalFormat("#.00 €") ;
+        DecimalFormat df = new DecimalFormat("#0.00 €") ;
         df.setRoundingMode(RoundingMode.HALF_DOWN);
         Double d;
         if(tricount != null){
