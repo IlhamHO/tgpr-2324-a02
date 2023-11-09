@@ -19,15 +19,10 @@ public abstract class Tools {
      * Retourne la valeur du premier argument, sauf dans le cas où celle-ci vaut {@code null} et pour lequel on
      * retourne alors la valeur de {@code defaultValue}.
      *
-     * @param value        la valeur à évaluer
-     * @param defaultValue la valeur par défaut à retourner si {@code value} est {@code null}
+     * @param value la valeur à évaluer
      * @return value si différente de {@code null}, sinon {@code defaultValue}
      */
-    public static <T> T ifNull(T value, T defaultValue) {
-        if (value == null)
-            return defaultValue;
-        return value;
-    }
+
 
     /**
      * Retourne une clé de hachage calculée, avec l'algorithme MD5
@@ -79,5 +74,9 @@ public abstract class Tools {
             return defaultValue;
         else
             return str;
+    }
+
+    public static Object ifNull(double amount, String s) {
+        return null;
     }
 }

@@ -1,7 +1,9 @@
 package tgpr.tricount.view;
 
+import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.gui2.*;
 import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.terminal.Terminal;
 import tgpr.tricount.controller.LoginController;
 import tgpr.framework.Configuration;
 import tgpr.framework.Layouts;
@@ -29,9 +31,9 @@ public class LoginView extends BasicWindow {
 
         Panel panel = new Panel().setLayoutManager(new GridLayout(2).setTopMarginSize(1).setVerticalSpacing(1)).setLayoutData(Layouts.LINEAR_CENTER).addTo(root);
         panel.addComponent(new Label("E_Mail :"));
-        txtMail = new TextBox().addTo(panel);
+        txtMail = new TextBox(new TerminalSize(20,1)).addTo(panel);
         panel.addComponent(new Label("Password :"));
-        txtPassword = new TextBox().setMask('*').addTo(panel);
+        txtPassword = new TextBox(new TerminalSize(20,1)).setMask('*').addTo(panel);
 
         new EmptySpace().addTo(root);
 

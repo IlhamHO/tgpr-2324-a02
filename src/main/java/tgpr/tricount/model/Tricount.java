@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Objects;
 
 public class Tricount extends Model {
+
     public enum Fields {
         Id, Title, Description, CreatedAt, Templates, Creator
     }
@@ -60,6 +61,27 @@ public class Tricount extends Model {
                         join users u on s.user=u.id
                         where tricount=:id
                         """,
+                new Params("id", id));
+    }
+    public List<User> getNotParticipants(){
+        return queryList(User.class, """
+                        SELECT u.*
+                        FROM users u
+                        LEFT JOIN subscriptions s ON u.id = s.user AND s.tricount = :id
+                        WHERE s.user IS NULL;""",
+                new Params("id", id));
+    }
+    public List<User> usersHaveWeight(){
+        return queryList(User.class, """
+                        SELECT DISTINCT u.*
+                         FROM users u
+                         JOIN repartitions r ON u.id = r.user
+                         WHERE r.operation IN (
+                             SELECT id
+                             FROM operations
+                             WHERE tricount = 4
+                         )
+                         AND r.weight >= 1;""",
                 new Params("id", id));
     }
 
