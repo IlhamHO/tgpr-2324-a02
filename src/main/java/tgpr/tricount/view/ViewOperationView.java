@@ -101,7 +101,7 @@ public class ViewOperationView extends DialogWindow {
         btnUp.addTo(buttons).addListener(button -> upButton());
         btnDown.addTo(buttons).addListener(button -> downButton());
         btnEditOperation = new Button("Edit", this::editOperation).addTo(buttons);
-        btnClose.addTo(buttons).addListener(button -> close());
+        btnClose.addTo(buttons).addListener(button -> this.close());
 
 
 
