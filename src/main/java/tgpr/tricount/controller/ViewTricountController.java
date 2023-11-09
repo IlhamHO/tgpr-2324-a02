@@ -1,25 +1,31 @@
 package tgpr.tricount.controller;
+
+import com.googlecode.lanterna.gui2.Window;
+import tgpr.framework.Controller;
+import tgpr.tricount.model.Operation;
+import tgpr.tricount.model.Repartition;
+import tgpr.tricount.model.Tricount;
+import tgpr.tricount.model.User;
+import tgpr.tricount.view.ListTricountsView;
+import tgpr.tricount.view.ViewTricountView;
+
 import java.util.Collections;
 import java.util.List;
-import com.googlecode.lanterna.gui2.Window;
-import tgpr.tricount.model.*;
-import tgpr.tricount.view.ViewTricountView;
-import tgpr.framework.Controller;
-import tgpr.tricount.model.Security;
+
 import static tgpr.tricount.model.Security.getLoggedUser;
 
 public class ViewTricountController extends Controller {
     private final Tricount tricount;
+    public ListTricountsView listTricountsView;
     private final User user;
-    private final ViewTricountView view ;
-    public ViewTricountController(Tricount tricount, User user){
+    public ViewTricountController(Tricount tricount, User user, ListTricountsView listTricountsView){
         this.tricount = tricount;
-        this.user=getLoggedUser() ;
-        view = new ViewTricountView(this, tricount);
+        this.user=getLoggedUser();
+        this.listTricountsView = listTricountsView;
     }
     @Override
     public Window getView() {
-        return view;
+        return new ViewTricountView(this, tricount);
     }
     public Double totalExpenses(){
         List<Operation> operationList=this.tricount.getOperations();
@@ -67,22 +73,18 @@ public class ViewTricountController extends Controller {
         return operations;
     }
     public void viewOperation(Operation operation) {
-        System.out.println("en construction");
+        Controller.navigateTo(new ViewOperationController(user, operation));
     }
-    //public void balance() {
-    //  Controller.navigateTo(new ViewbalanceController());
-    // return controller.getBalance;
-    //}
     public void balance() {
-        //  Controller.navigateTo(new ViewbalanceController());
-        // return controller.getBalance;
+         Controller.navigateTo(new ViewBalanceController(tricount));
+
         System.out.println("test");
     }
     public void edit(){
          Controller.navigateTo(new EditTricountController(tricount,user));
        // System.out.println("test");
     }
-    public void newExpense(){
-        System.out.println("new expense");
+    public void newExpense(ViewTricountView viewTricountView){
+        navigateTo(new AddOperationController(tricount, viewTricountView));
     }
 }

@@ -11,6 +11,7 @@ import tgpr.framework.Controller;
 import tgpr.framework.Margin;
 import tgpr.framework.Spacing;
 import tgpr.tricount.controller.AddTricountController;
+import tgpr.tricount.controller.ChangePasswordController;
 import tgpr.tricount.controller.EditTricountController;
 import tgpr.tricount.controller.TestController;
 import tgpr.tricount.model.Tricount;
@@ -21,36 +22,6 @@ import java.util.List;
 
 public class TestView extends BasicWindow {
     private final TestController controller;
-
-    //HADRI___Menu principal de list_tricount
-    private final Menu menuFile = new Menu("File");
-    private MenuBar createMenu() {
-        MenuBar menuBar = new MenuBar();
-
-        menuBar.add(menuFile);
-        addShortcut(menuFile, KeyStroke.fromString("<A-f>"));
-
-        MenuItem menuViewProfile = new MenuItem("View Profile", controller::viewProfile);
-        menuFile.add(menuViewProfile);
-
-        MenuItem menuLogout = new MenuItem("Logout", controller::logout);
-        menuFile.add(menuLogout);
-
-        MenuItem menuExit = new MenuItem("Exit", controller::exit);
-        menuFile.add(menuExit);
-
-        return menuBar;
-    }
-
-    //HADRI___Test "Create tricount"
-    private final Button createTricountTestButton = new Button("Create tricount (test)",this::testCreateTricount);
-    private final Button editTricountTestButton = new Button("Edit tricount (Test)", this::testEditTricount);
-    private void testCreateTricount(){
-        Controller.navigateTo(new AddTricountController());
-    }
-    private void testEditTricount(){
-        Controller.navigateTo(new EditTricountController(Tricount.getByKey(4),User.getByKey(2)));
-    }
 
     // la première combo contient des objets de type User
     private final ComboBox<User> cbo1;
@@ -66,13 +37,6 @@ public class TestView extends BasicWindow {
 
         var root = Panel.gridPanel(1, Margin.of(1), Spacing.of(1));
         setComponent(root);
-
-        //HADRI___Menu principal de list_tricount
-        createMenu().addTo(root);
-
-        //HADRI___Test "Create tricount"
-        createTricountTestButton.addTo(root);
-        editTricountTestButton.addTo(root);
 
         cbo1 = new ComboBox<User>()
                 .sizeTo(25)

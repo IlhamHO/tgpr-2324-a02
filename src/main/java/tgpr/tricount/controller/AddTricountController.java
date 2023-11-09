@@ -2,15 +2,18 @@ package tgpr.tricount.controller;
 
 import com.googlecode.lanterna.gui2.Window;
 import tgpr.framework.Controller;
+import tgpr.framework.ErrorList;
 import tgpr.tricount.model.Security;
 import tgpr.tricount.model.Tricount;
 import tgpr.tricount.model.Subscription;
 import tgpr.tricount.view.AddTricountView;
+import tgpr.tricount.view.ListTricountsView;
 
 public class AddTricountController extends Controller {
-    private final AddTricountView view;
-    public AddTricountController(){
-        view = new AddTricountView(this);
+    public enum Errors {TITLE, DESCRIPTION}
+    public ListTricountsView listTricountsView;
+    public AddTricountController(ListTricountsView listTricountsView){
+        this.listTricountsView = listTricountsView;
     }
     public void createTricount(String title, String description){
         Tricount tricount = new Tricount(title,description, Security.getLoggedUserId());
@@ -21,8 +24,32 @@ public class AddTricountController extends Controller {
     public String sanitizeSql(String sql){
         return sql.replaceAll("'","\'");
     }
+    public static boolean tricountExists(String title){
+        var listOfAllTricounts = Tricount.getAll();
+        for (int i = 0 ; i < listOfAllTricounts.size() ; ++i){
+            if (listOfAllTricounts.get(i).getTitle().equals(title))
+                return true;
+        }
+        return false;
+    }
+    public void titleValidation(String title, ErrorList errorList){
+        //Is title defined ?
+        if (title == null)
+            errorList.add("You must define a title",AddTricountController.Errors.TITLE);
+            //If yes, is title long enough ?
+        else if (title.length() < 3)
+            errorList.add("minimum 3 chars", AddTricountController.Errors.TITLE);
+            //If yes, is title unique ?
+        else if (tricountExists(title))
+            errorList.add("this title is already taken", AddTricountController.Errors.TITLE);
+    }
+    public void descriptionValidation(String description, ErrorList errorList){
+        //Is description long enough ?
+        if (description != null && description.length() < 3)
+            errorList.add("optional but minimum 3 chars",AddTricountController.Errors.DESCRIPTION);
+    }
     @Override
     public Window getView() {
-        return view;
+        return new AddTricountView(this);
     }
 }

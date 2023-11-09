@@ -3,9 +3,13 @@ package tgpr.tricount.view;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.gui2.*;
 import com.googlecode.lanterna.gui2.dialogs.DialogWindow;
+import tgpr.framework.Controller;
+import tgpr.framework.Error;
 import tgpr.framework.Margin;
 import tgpr.framework.Spacing;
 import tgpr.tricount.controller.EditTricountController;
+import tgpr.tricount.controller.ListTricountsController;
+import tgpr.tricount.model.Subscription;
 import tgpr.tricount.model.User;
 
 import java.util.List;
@@ -35,6 +39,7 @@ public class EditTricountView extends DialogWindow {
         createComboBoxPanel().addTo(root);
         createButtonsPanel().addTo(root);
 
+        txtTitle.takeFocus();
     }
     private Panel createFieldsPanel() {
         Panel panel = Panel.gridPanel(2,Margin.of(1),Spacing.of(1)).center();
@@ -51,10 +56,8 @@ public class EditTricountView extends DialogWindow {
 
         panel.addComponent(new Label("Subscribers:"));
         lstUserInTricount.addTo(panel);
-        List<User> userInTricount = controller.participants();
-        for(var user : userInTricount){
-            lstUserInTricount.addItem(user.getFullName() + controller.CreatorTricount(user.getId() , controller.getTricount().getCreatorId()  )  + controller.userHasSpent(user), () -> supprimUserFromTricount());
-        }
+        reloadSubscribers();
+
         return panel;
     }
     private Panel createComboBoxPanel(){
@@ -66,7 +69,7 @@ public class EditTricountView extends DialogWindow {
         for(var user: controller.getTricount().getNotParticipants()) {
             comboBox.addItem(user.toString());
         }
-        btnAdd.addTo(panel).sizeTo(6,2).addListener(button -> add());
+        btnAdd.addTo(panel).sizeTo(6,2).addListener(button -> addBtnAction(comboBox.getSelectedItem()));
 
         return panel;
     }
@@ -81,18 +84,6 @@ public class EditTricountView extends DialogWindow {
 
         return panel;
     }
-    private void add(){
-        controller.btnAddUserOnTricount(comboBox.getText());
-        while (lstUserInTricount.getItemCount() > 0) {
-            lstUserInTricount.removeItem(0);
-        }
-        List<User> userInTricount = controller.participants();
-        for(var user : userInTricount){
-            lstUserInTricount.addItem(user.getFullName()
-                    + controller.CreatorTricount(user.getId(), controller.getTricount().getCreatorId() )
-                    + controller.userHasSpent(user), () -> supprimUserFromTricount());
-        };
-    }
     private void template(){
 
     }
@@ -106,12 +97,42 @@ public class EditTricountView extends DialogWindow {
         btnSave.setEnabled(isFulfilled());
     }
     private void delete(){
-
+        controller.deleteTricount();
     }
     private void save(){
+        controller.btnsaveTricount(txtTitle.getText(), txtDescription.getText());
 
+        close();
     }
-    private void supprimUserFromTricount(){
+    private void reloadSubscribers() {
+        //Remove ActionList Items
+        lstUserInTricount.clearItems();
+        //Add new items in ActionList
+        var list = controller.participants();
+        for (User user : controller.participants()) {
+            lstUserInTricount.addItem(user.getFullName()
+                            + ((controller.userHasSpent(user)
+                                || controller.isCreator(user.getId())) ? " (*)" : ""),
+                    () -> removeUserFromTricount(user.getId(), lstUserInTricount.getSelectedIndex()));
+        }
+    }
+    private void removeUserFromTricount(int userId, int selectedIdx){
+        var subscription = Subscription.getByKey(controller.getTricount().getId(),userId);
+        var user = User.getByKey(userId);
 
+        if (!controller.isCreator(userId)
+            && !controller.userHasSpent(user)){
+            subscription.delete();
+            subscription.reload();
+            reloadSubscribers();
+        } else {
+            Controller.showError(new Error("You may not remove this participant" +
+                    " because\n he is the creator or he is implied in one or\n more expenses!"));
+        }
     }
+    private void addBtnAction(String userName){
+        controller.btnAddUserOnTricount(userName);
+        reloadSubscribers();
+    }
+
 }
