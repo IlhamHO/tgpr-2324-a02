@@ -231,7 +231,7 @@ public class EditOperationView extends DialogWindow {
         save.addTo(buttons);
         saveRepartition.addTo(buttons);
         cancel.addTo(buttons);
-        new EmptySpace().addTo(root);
+
         Panel msgPanel = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL)).setLayoutData(Layouts.LINEAR_CENTER);
         root.addComponent(msgPanel);
         msgPanel.setLayoutManager(new GridLayout(1));
