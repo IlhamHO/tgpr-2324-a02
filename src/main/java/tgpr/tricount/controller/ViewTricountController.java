@@ -80,11 +80,15 @@ public class ViewTricountController extends Controller {
 
        // System.out.println("test");
     }
-    public void edit(){
+    public void editTricount(){
          Controller.navigateTo(new EditTricountController(tricount,user));
        // System.out.println("test");
     }
     public void newExpense(ViewTricountView viewTricountView){
         navigateTo(new AddOperationController(tricount, viewTricountView));
+    }
+    public Tricount tricountReload(){
+        tricount.reload();
+        return tricount;
     }
 }
