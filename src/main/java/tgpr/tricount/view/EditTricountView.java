@@ -9,6 +9,7 @@ import tgpr.framework.Margin;
 import tgpr.framework.Spacing;
 import tgpr.tricount.controller.EditTricountController;
 import tgpr.tricount.controller.ListTricountsController;
+import tgpr.tricount.model.Security;
 import tgpr.tricount.model.Subscription;
 import tgpr.tricount.model.User;
 
@@ -73,6 +74,14 @@ public class EditTricountView extends DialogWindow {
 
         return panel;
     }
+    private void refreshComboBox(){
+        comboBox.clearItems();
+
+        comboBox.addItem("-- Select a User --");
+        for(var user: controller.getTricount().getNotParticipants()) {
+            comboBox.addItem(user.toString());
+        }
+    }
     private Panel createButtonsPanel() {
 
         Panel panel = Panel.horizontalPanel().end();
@@ -125,6 +134,7 @@ public class EditTricountView extends DialogWindow {
             subscription.delete();
             subscription.reload();
             reloadSubscribers();
+            refreshComboBox();
         } else {
             Controller.showError(new Error("You may not remove this participant" +
                     " because\n he is the creator or he is implied in one or\n more expenses!"));
@@ -133,6 +143,7 @@ public class EditTricountView extends DialogWindow {
     private void addBtnAction(String userName){
         controller.btnAddUserOnTricount(userName);
         reloadSubscribers();
+        refreshComboBox();
     }
 
 }
