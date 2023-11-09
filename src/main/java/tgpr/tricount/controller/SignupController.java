@@ -62,6 +62,14 @@ public class SignupController extends Controller{
         view.setErrFullName(list.hasErrors(User.Fields.FullName) ?
                 list.getFirstErrorMessage(User.Fields.FullName) : "");
 
+            if (!list.hasErrors(User.Fields.FullName)){
+                if (type.equals(Enum.SIGNUP) || !fullName.equals(user.getFullName())){
+                    list.add(UserValidator.fullNameAlreadyExist(fullName));
+                    view.setErrFullName(list.hasErrors(User.Fields.FullName) ?
+                            list.getFirstErrorMessage(User.Fields.FullName) : "");
+                }
+            }
+
         //Iban Validation
         list.add(UserValidator.isValidIban(iban));
         view.setErrIban(list.hasErrors(User.Fields.Iban) ?
