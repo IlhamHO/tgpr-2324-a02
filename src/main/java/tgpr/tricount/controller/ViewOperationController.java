@@ -61,4 +61,18 @@ public class ViewOperationController extends Controller {
     public Window getView() {
         return view;
     }
+
+    //BUTTONS
+
+    public void upButton(){
+        //a completer
+    }
+
+    public void downButton(){
+        //a completer
+    }
+    public void editOperation(){
+        Controller.navigateTo(new EditOperationController(operation, viewTricountView));
+        //System.out.println("test");
+    }
 }
