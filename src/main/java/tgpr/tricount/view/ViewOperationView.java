@@ -1,27 +1,17 @@
 package tgpr.tricount.view;
-import java.text.DecimalFormat;
+
 import com.googlecode.lanterna.SGR;
-import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.gui2.Button;
-import com.googlecode.lanterna.gui2.GridLayout;
-import com.googlecode.lanterna.gui2.Panel;
 import com.googlecode.lanterna.gui2.*;
 import com.googlecode.lanterna.gui2.dialogs.DialogWindow;
-import tgpr.tricount.controller.ProfileController;
-import tgpr.framework.Layouts;
-import tgpr.framework.ViewManager;
-import com.googlecode.lanterna.gui2.Label;
-import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.gui2.EmptySpace;
 import tgpr.framework.ColumnSpec;
 import tgpr.framework.ObjectTable;
-import java.util.List;
-
 import tgpr.tricount.controller.ViewOperationController;
 import tgpr.tricount.model.Operation;
 import tgpr.tricount.model.Repartition;
-import tgpr.tricount.model.Tricount;
 import tgpr.tricount.model.User;
+
+import java.text.DecimalFormat;
+import java.util.List;
 
 public class ViewOperationView extends DialogWindow {
 
@@ -141,7 +131,7 @@ public class ViewOperationView extends DialogWindow {
             labelTitle.setText(operation.getTitle());
             labelTitle.addStyle(SGR.BOLD);
 
-            labelDate.setText(operation.getOperationDate().asString());
+            labelDate.setText(operation.getOperationDate().toString());
             labelDate.addStyle(SGR.BOLD);
 
             double operationAmount = operation.getAmount();

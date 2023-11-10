@@ -19,12 +19,9 @@ public class ViewOperationController extends Controller {
     private final ViewOperationView view ;
     private final ListTricountsView listTricountsView;
 
-<<<<<<< HEAD
     public ViewOperationController (User user, Operation operation, ListTricountsView listTricountsView, ViewTricountView viewTricountView){
-=======
-    public ViewOperationController (User user, Operation operation, ListTricountsView listTricountsView){
+    //public ViewOperationController (User user, Operation operation, ListTricountsView listTricountsView){
 
->>>>>>> 0feb1fe6222b946f07f22f512abbee255dbfc933
         this.user= user;
         this.operation = operation;
         this.viewTricountView = viewTricountView;
@@ -32,11 +29,8 @@ public class ViewOperationController extends Controller {
 
         view = new ViewOperationView(this, user, operation);
     }
-<<<<<<< HEAD
 
-=======
-    
->>>>>>> 0feb1fe6222b946f07f22f512abbee255dbfc933
+
     public int nbParticipants(Operation operation){
         List<Repartition> currentRepartitions = operation.getRepartitions();
 
@@ -56,10 +50,8 @@ public class ViewOperationController extends Controller {
         return rightAmount;
     }
 
-<<<<<<< HEAD
     public List<Repartition> getRepartionx(){
         return  Repartition.getAll();}
-=======
 
 
     public List<Repartition> getRepartitionx() {
@@ -77,7 +69,6 @@ public class ViewOperationController extends Controller {
 
     }
 
->>>>>>> 0feb1fe6222b946f07f22f512abbee255dbfc933
 
     public List<User> getUsers() {
         return User.getAll();
