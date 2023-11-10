@@ -5,6 +5,7 @@ import tgpr.framework.Controller;
 import tgpr.tricount.model.Operation;
 import tgpr.tricount.model.Repartition;
 import tgpr.tricount.model.User;
+import tgpr.tricount.view.ListTricountsView;
 import tgpr.tricount.view.ViewOperationView;
 import tgpr.tricount.view.ViewTricountView;
 
@@ -15,11 +16,13 @@ public class ViewOperationController extends Controller {
     private ViewTricountView viewTricountView;
     private final User user;
     private final ViewOperationView view ;
+    private final ListTricountsView listTricountsView;
 
-    public ViewOperationController (User user, Operation operation){
+    public ViewOperationController (User user, Operation operation, ListTricountsView listTricountsView){
         this.user= user;
         this.operation = operation;
         this.viewTricountView = viewTricountView;
+        this.listTricountsView = listTricountsView;
 
         view = new ViewOperationView(this, user, operation);
     }
@@ -55,7 +58,7 @@ public class ViewOperationController extends Controller {
         return User.getAll();
     }
     public void edit() {
-        Controller.navigateTo(new EditOperationController(operation, viewTricountView));
+        Controller.navigateTo(new EditOperationController(operation, viewTricountView, listTricountsView));
     }
 
     public Window getView() {
@@ -72,7 +75,7 @@ public class ViewOperationController extends Controller {
         //a completer
     }
     public void editOperation(){
-        Controller.navigateTo(new EditOperationController(operation, viewTricountView));
+        Controller.navigateTo(new EditOperationController(operation, viewTricountView, listTricountsView));
         //System.out.println("test");
     }
 }

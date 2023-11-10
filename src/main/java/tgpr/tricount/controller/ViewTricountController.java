@@ -73,7 +73,7 @@ public class ViewTricountController extends Controller {
         return operations;
     }
     public void viewOperation(Operation operation) {
-        Controller.navigateTo(new ViewOperationController(user, operation));
+        Controller.navigateTo(new ViewOperationController(user, operation, listTricountsView));
     }
     public void balance() {
          Controller.navigateTo(new ViewBalanceController(tricount));

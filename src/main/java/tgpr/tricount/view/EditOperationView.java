@@ -359,9 +359,8 @@ public class EditOperationView extends DialogWindow {
 
 
     private void delete(){
-        Operation operation = controller.operation;
-        // msg de confirmation avant de supprimer
-        Boolean deleted = controller.delete(operation);
+        controller.deleteOperation();
+
         // il faut ajouter le message soit d'erreur soit de succès
     }
     private void saveRepartitionAsTemplate(){
