@@ -115,6 +115,7 @@ public class ViewOperationView extends DialogWindow {
 
     private void editOperation() {
         controller.editOperation();
+        close();
     }
 
     private void upButton() {

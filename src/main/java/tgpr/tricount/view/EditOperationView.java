@@ -360,7 +360,7 @@ public class EditOperationView extends DialogWindow {
 
     private void delete(){
         controller.deleteOperation();
-
+        close();
         // il faut ajouter le message soit d'erreur soit de succès
     }
     private void saveRepartitionAsTemplate(){

@@ -77,7 +77,6 @@ public class EditOperationController extends Controller {
             if (Security.isAdmin() || isCreator(user.getId())) {
                 if (askConfirmation("You're about to delete this operation. Do you confirm?", "Delete operation")) {
                     operation.delete();
-                    Controller.navigateTo(new ViewTricountController(tricount, user, listTricountsView));
                 }
             }
          }
