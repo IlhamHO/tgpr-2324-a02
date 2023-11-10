@@ -21,7 +21,7 @@ import java.util.List;
 public class ViewTricountView extends DialogWindow {
     private Panel root;
     private final ViewTricountController controller;
-    private  Tricount tricount;
+    private Tricount tricount;
     private Button btnBalance;
     private Button btnNewExpense;
     private Button btnEditTricount;
@@ -33,18 +33,22 @@ public class ViewTricountView extends DialogWindow {
     private Label lblTotalExpenses;
     private Label lblMyExpenses;
     private Label lblMyBalance;
+
+    private Label lblNoOperationYet;
+
     private ObjectTable<Operation> tabOperation;
     private List<Operation> operations;
 
-    private void closeWindow() {
-        controller.listTricountsView.followsTxtBoxFilter();
-        close();
-    }
     public ViewTricountView(ViewTricountController controller, Tricount tricount) {
         super("View Tricount Detail");
         this.controller = controller;
         this.tricount = tricount;
         createView();
+    }
+
+    private void closeWindow() {
+        controller.listTricountsView.followsTxtBoxFilter();
+        close();
     }
 
     private void editTricount() {
@@ -70,21 +74,19 @@ public class ViewTricountView extends DialogWindow {
 
         if (tricount != null) {
             createTricountView();
+            fillTricount();
             new EmptySpace().addTo(root);
-            operations = controller.tricountOprations();
-            if (operations.size() > 0)
-                creatOperationView();
-            else {
-                Label msg = new Label("No operation yet!").setForegroundColor(TextColor.ANSI.RED);
-                msg.addTo(root);
-                new EmptySpace().addTo(root);
-            }
+            createOperationView();
+            fillOperationsView();
             createButtonsView();
+        } else {
+            //afficher un message disan que le tricount a afficher n'existe plus
+            root.addComponent(new Label("the tricount no longer exists").addStyle(SGR.BOLD).setForegroundColor(TextColor.ANSI.RED));
+//fields.addComponent(new Label("Descritpion:").addTo(root));
         }
     }
 
     private void createTricountView() {
-
         Panel fields = new Panel().setLayoutManager(new GridLayout(2).setTopMarginSize(1));
         root.addComponent(1, fields);
         fields.addComponent(new Label("Title:").addTo(root));
@@ -101,17 +103,13 @@ public class ViewTricountView extends DialogWindow {
         lblMyExpenses = new Label("").addTo(fields).addStyle(SGR.BOLD);
         fields.addComponent(new Label("My Balance:").addTo(root));
         lblMyBalance = new Label("").addTo(fields).addStyle(SGR.BOLD);
-
-        fillTricount();
     }
 
     private void fillTricount() {
-        DecimalFormat df = new DecimalFormat("#0.00 €");
-        df.setRoundingMode(RoundingMode.HALF_DOWN);
-        Double d;
+
         if (tricount != null) {
             lblTitle.setText(tricount.getTitle());
-            if (tricount.getDescription() != null && !tricount.getDescription().isEmpty()  ) {
+            if (tricount.getDescription() != null && !tricount.getDescription().isEmpty()) {
                 lblDescription.setText(tricount.getDescription());
             } else {
                 lblDescription.setText("No description");
@@ -120,29 +118,38 @@ public class ViewTricountView extends DialogWindow {
 
             lblCreatedby.setText(tricount.getCreator().toString());
             lblDate.setText(tricount.getCreatedAt().toString());
-            d = controller.totalExpenses();
-            lblTotalExpenses.setText(df.format(d));
-            d = controller.myBalance();
-            lblMyBalance.setText(df.format(d));
-            d = controller.myExpenses();
-            lblMyExpenses.setText(df.format(d));
-            d = controller.myBalance();
-            String myBalanceText = df.format(d);
-            lblMyBalance.setText(myBalanceText);
-            if (d < 0) {
-                lblMyBalance.setForegroundColor(TextColor.ANSI.RED);
-            } else {
-                lblMyBalance.setForegroundColor(TextColor.ANSI.BLACK);
-            }
-            d = controller.myExpenses();
-            lblMyExpenses.setText(df.format(d));
+            fillBalance();
         }
     }
-
-
-    private void creatOperationView() {
-        DecimalFormat df = new DecimalFormat("#0.00 €") ;
+private void fillBalance(){
+    DecimalFormat df = new DecimalFormat("#0.00 €");
+    df.setRoundingMode(RoundingMode.HALF_DOWN);
+    Double d;
+    d = controller.totalExpenses();
+    lblTotalExpenses.setText(df.format(d));
+    d = controller.myBalance();
+    lblMyBalance.setText(df.format(d));
+    d = controller.myExpenses();
+    lblMyExpenses.setText(df.format(d));
+    d = controller.myBalance();
+    String myBalanceText = df.format(d);
+    lblMyBalance.setText(myBalanceText);
+    if (d < 0) {
+        lblMyBalance.setForegroundColor(TextColor.ANSI.RED);
+    } else {
+        lblMyBalance.setForegroundColor(TextColor.ANSI.BLACK);
+    }
+    d = controller.myExpenses();
+    lblMyExpenses.setText(df.format(d));
+}
+    private void createOperationView() {
+        DecimalFormat df = new DecimalFormat("#0.00 €");
         df.setRoundingMode(RoundingMode.HALF_DOWN);
+
+        lblNoOperationYet = new Label("No operation yet!").setForegroundColor(TextColor.ANSI.RED);
+        lblNoOperationYet.addTo(root);
+
+        new EmptySpace().addTo(root);
 
         tabOperation = new ObjectTable<>(
                 new ColumnSpec<>("Operation               ", Operation::getTitle),
@@ -153,60 +160,57 @@ public class ViewTricountView extends DialogWindow {
 
         tabOperation.setSelectAction(() -> {
             var operation = tabOperation.getSelected();
-            controller.viewOperation(operation);
+            controller.viewOperation(operation, this);
             fillOperationsView();
             tabOperation.setSelected(operation);
         });
-        fillOperationsView();
         root.addComponent(2, tabOperation);
         tabOperation.setPreferredSize(new TerminalSize(ViewManager.getTerminalColumns(), 20));
     }
 
-
-
-
-
-        private void fillOperationsView(){
-            tabOperation.clear();
+    private void fillOperationsView() {
+        tabOperation.clear();
+        this.operations = controller.tricountOprations();
+        if ((operations == null) || operations.isEmpty()) {
+            lblNoOperationYet.setVisible(true);
+            tabOperation.setVisible(false);
+        } else {
+            lblNoOperationYet.setVisible(false);
+            tabOperation.setVisible(true);
             tabOperation.add(operations);
         }
+    }
 
-            private void createButtonsView(){
-                Panel buttons = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL)).setLayoutData(Layouts.LINEAR_CENTER).addTo(root);
-                root.addComponent(3, buttons);
-                if (tricount != null) {
-                    btnBalance = new Button("Balance", this::balance).addTo(buttons);
-                    btnNewExpense = new Button("New Expense", this::newExpense).addTo(buttons);
-                    btnEditTricount = new Button("Edit Tricount", this::editTricount).addTo(buttons);
-                }
-                btnClose = new Button("Close", this::closeWindow).addTo(buttons);
-            }
-
-
-            public void refresh() {
-                tricount = controller.tricountReload();
-                if (tricount == null) {
-                    root.removeAllComponents();
-                    createView();
-                } else {
-                    fillTricount();
-                    reloadData();
-                }
-            }
-
-
-            public void reloadData () {
-                operations = controller.tricountOprations();
-                if (!operations.isEmpty()) {
-                    fillOperationsView();
-                } else {
-                    root.removeComponent(tabOperation);
-                    Label lp = new Label("No operation yet!").setForegroundColor(TextColor.ANSI.RED);
-                    root.addComponent(2, lp);
-                    root.addComponent(3, new EmptySpace());
-                }
-            }
+    private void createButtonsView() {
+        Panel buttons = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL)).setLayoutData(Layouts.LINEAR_CENTER).addTo(root);
+        root.addComponent(3, buttons);
+        if (tricount != null) {
+            btnBalance = new Button("Balance", this::balance).addTo(buttons);
+            btnNewExpense = new Button("New Expense", this::newExpense).addTo(buttons);
+            btnEditTricount = new Button("Edit Tricount", this::editTricount).addTo(buttons);
         }
+        btnClose = new Button("Close", this::closeWindow).addTo(buttons);
+    }
+
+    public void refresh() {
+        tricount = controller.tricountReload();
+        if (tricount == null) {
+            root.removeAllComponents();
+            createView();
+        } else {
+            fillTricount();
+            reloadData();
+        }
+    }
+
+    public void reloadData() {
+        operations = controller.tricountOprations();
+        //on devrait savoir quand raffraichir
+        //on rafraichit quand il ya eu un edit ou delete
+        fillBalance();
+        fillOperationsView();
+    }
+}
 
 
 

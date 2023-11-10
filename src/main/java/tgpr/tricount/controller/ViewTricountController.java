@@ -18,11 +18,13 @@ public class ViewTricountController extends Controller {
     private final Tricount tricount;
     public ListTricountsView listTricountsView;
     private final User user;
+
     public ViewTricountController(Tricount tricount, User user, ListTricountsView listTricountsView){
         this.tricount = tricount;
         this.user=getLoggedUser();
         this.listTricountsView = listTricountsView;
     }
+
     @Override
     public Window getView() {
         return new ViewTricountView(this, tricount);
@@ -35,6 +37,7 @@ public class ViewTricountController extends Controller {
         }
         return totalExpense;
     }
+
     public Double myBalance(){
         double myPayment = 0.0;
         List<Operation> operationList = this.tricount.getOperations();
@@ -45,6 +48,7 @@ public class ViewTricountController extends Controller {
         }
         return myPayment-this.myExpenses();
     }
+
     public Double myExpenses(){
         Repartition repartition;
         int sumRepatitionWeight;
@@ -66,27 +70,32 @@ public class ViewTricountController extends Controller {
         }
         return myExpenses;
     }
+
     public List<Operation> tricountOprations(){
         List<Operation> operations = this.tricount.getOperations();
         // Tri personnalisé basé sur la dernière colonne (Date)
         Collections.sort(operations, (op1, op2) -> op2.getOperationDate().compareTo(op1.getOperationDate()));
         return operations;
     }
-    public void viewOperation(Operation operation) {
-        Controller.navigateTo(new ViewOperationController(user, operation, listTricountsView));
+
+    public void viewOperation(Operation operation, ViewTricountView viewTricountView) {
+        Controller.navigateTo(new ViewOperationController(user, operation, listTricountsView, viewTricountView));
+        viewTricountView.reloadData();
     }
+
     public void balance() {
          Controller.navigateTo(new ViewBalanceController(tricount));
-
-       // System.out.println("test");
     }
+
     public void editTricount(){
          Controller.navigateTo(new EditTricountController(tricount,user));
        // System.out.println("test");
     }
+
     public void newExpense(ViewTricountView viewTricountView){
         navigateTo(new AddOperationController(tricount, viewTricountView));
     }
+
     public Tricount tricountReload(){
         tricount.reload();
         return tricount;

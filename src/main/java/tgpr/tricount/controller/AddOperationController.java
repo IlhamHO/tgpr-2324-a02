@@ -16,6 +16,7 @@ public class AddOperationController extends Controller {
     public final CheckBoxList<Repartition> currentRepartitions;
     public final ComboBox<User> currentUsers;
     public final Operation currentOperation;
+
     public ComboBox<User> getParticipantsList(){
         var combo = new ComboBox<User>();
         var usersList = currentTricount.getParticipants();
@@ -23,6 +24,7 @@ public class AddOperationController extends Controller {
             combo.addItem(i,usersList.get(i));
         return combo;
     }
+
     public ComboBox<Template> getTemplatesList(){
         //Templates loading
         ComboBox<Template> combo = new ComboBox<>();
@@ -33,6 +35,7 @@ public class AddOperationController extends Controller {
         }
         return combo;
     }
+
     public AddOperationController(Tricount tricount, ViewTricountView viewTricountView){
         //Tricount Initialization
         currentTricount = tricount;
@@ -48,6 +51,7 @@ public class AddOperationController extends Controller {
         currentTemplates = getTemplatesList();
         currentRepartitions = generateRepartitions();
     }
+
     public CheckBoxList<Repartition> generateRepartitions(){
         CheckBoxList<Repartition> res = new CheckBoxList<>();
         for (int i = 0 ; i < currentUsers.getItemCount() ; ++i){
@@ -58,6 +62,7 @@ public class AddOperationController extends Controller {
         }
         return res;
     }
+
     public int whereIsCurrentUserInParticipantsListIdx(ComboBox<User> combo){
         var user = Security.getLoggedUser().getId();
 
@@ -68,6 +73,7 @@ public class AddOperationController extends Controller {
         }
         return 0;
     }
+
     @Override
     public Window getView() {
         return new AddOperationView(this);

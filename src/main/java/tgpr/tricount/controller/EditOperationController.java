@@ -33,6 +33,7 @@ public class EditOperationController extends Controller {
         this.user = getLoggedUser();
         this.listTricountsView = listTricountsView;
     }
+
     public List<String> save(Operation operation, List<Repartition>repartitions) {
         List<String> errors = new ArrayList<>();
         try {
@@ -60,29 +61,23 @@ public class EditOperationController extends Controller {
 
         } return errors;
     }
-        //controller.viewTricountView.reloadData();
-        //controller.viewTricountView.refresh();
-        //close();
 
-
-    //Methode delete ICI
 
     public boolean isCreator(int userId) {
         return (userId == this.tricount.getCreatorId());
     }
 
-    public void deleteOperation(){
-
+    public boolean deleteOperation() {
         if (Security.isLoggedUser(user)) {
             if (Security.isAdmin() || isCreator(user.getId())) {
                 if (askConfirmation("You're about to delete this operation. Do you confirm?", "Delete operation")) {
                     operation.delete();
                 }
             }
-         }
+        }
+        return true;
+
     }
-
-
 
     public Template saveRepartitionAsTemplate(List<Repartition>repartitions){
         Template template = new Template();

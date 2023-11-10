@@ -18,7 +18,7 @@ public class ViewOperationController extends Controller {
     private final ViewOperationView view ;
     private final ListTricountsView listTricountsView;
 
-    public ViewOperationController (User user, Operation operation, ListTricountsView listTricountsView){
+    public ViewOperationController (User user, Operation operation, ListTricountsView listTricountsView, ViewTricountView viewTricountView){
         this.user= user;
         this.operation = operation;
         this.viewTricountView = viewTricountView;
@@ -26,7 +26,6 @@ public class ViewOperationController extends Controller {
 
         view = new ViewOperationView(this, user, operation);
     }
-
 
     public int nbParticipants(Operation operation){
         List<Repartition> currentRepartitions = operation.getRepartitions();
@@ -41,15 +40,11 @@ public class ViewOperationController extends Controller {
         return nbParticipants;
     }
 
-
     public Double rightAmount(Operation operation){
-
         double rightAmount= 0.0;
         rightAmount += operation.getAmount()/ 2 ; // 2 est à titre d'exemple, ce sera nbParticipants(operation);
         return rightAmount;
     }
-
-
 
     public List<Repartition> getRepartionx(){
         return  Repartition.getAll();}
@@ -57,8 +52,10 @@ public class ViewOperationController extends Controller {
     public List<User> getUsers() {
         return User.getAll();
     }
+
     public void edit() {
         Controller.navigateTo(new EditOperationController(operation, viewTricountView, listTricountsView));
+        viewTricountView.reloadData();
     }
 
     public Window getView() {
@@ -66,7 +63,6 @@ public class ViewOperationController extends Controller {
     }
 
     //BUTTONS
-
     public void upButton(){
         //a completer
     }
@@ -74,8 +70,9 @@ public class ViewOperationController extends Controller {
     public void downButton(){
         //a completer
     }
+
     public void editOperation(){
         Controller.navigateTo(new EditOperationController(operation, viewTricountView, listTricountsView));
-        //System.out.println("test");
+        viewTricountView.reloadData();
     }
 }
