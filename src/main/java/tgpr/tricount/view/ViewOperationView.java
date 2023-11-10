@@ -86,8 +86,8 @@ public class ViewOperationView extends DialogWindow {
         DecimalFormat df = new DecimalFormat("#.00 €");
 
         tabForWhom = new ObjectTable<>(
-                new ColumnSpec<>("Participant", Repartition::getUserId), //à compléter avec methode
-                new ColumnSpec<>("Weight", Repartition::getWeight), //à compléter avec methode
+                new ColumnSpec<>("Participant", Repartition::getUser),
+                new ColumnSpec<>("Weight", Repartition::getWeight),
                 new ColumnSpec<>(String.format("%10s", "Amount"), m -> String.format("%10s", df.format(controller.rightAmount(operation))))
         );
 
@@ -128,8 +128,8 @@ public class ViewOperationView extends DialogWindow {
 
     private void reloadData() {
         tabForWhom.clear();
-        var repartions = controller.getRepartionx();
-        tabForWhom.add(repartions);
+        var repartitions = controller.getRepartitionx();
+        tabForWhom.add(repartitions);
     }
 
     private void refresh() {
