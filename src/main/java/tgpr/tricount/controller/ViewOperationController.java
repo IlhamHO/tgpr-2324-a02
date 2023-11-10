@@ -10,6 +10,7 @@ import tgpr.tricount.view.ViewOperationView;
 import tgpr.tricount.view.ViewTricountView;
 
 import java.util.List;
+import java.util.ArrayList;
 
 public class ViewOperationController extends Controller {
     private final Operation operation;
@@ -18,7 +19,12 @@ public class ViewOperationController extends Controller {
     private final ViewOperationView view ;
     private final ListTricountsView listTricountsView;
 
+<<<<<<< HEAD
     public ViewOperationController (User user, Operation operation, ListTricountsView listTricountsView, ViewTricountView viewTricountView){
+=======
+    public ViewOperationController (User user, Operation operation, ListTricountsView listTricountsView){
+
+>>>>>>> 0feb1fe6222b946f07f22f512abbee255dbfc933
         this.user= user;
         this.operation = operation;
         this.viewTricountView = viewTricountView;
@@ -26,7 +32,11 @@ public class ViewOperationController extends Controller {
 
         view = new ViewOperationView(this, user, operation);
     }
+<<<<<<< HEAD
 
+=======
+    
+>>>>>>> 0feb1fe6222b946f07f22f512abbee255dbfc933
     public int nbParticipants(Operation operation){
         List<Repartition> currentRepartitions = operation.getRepartitions();
 
@@ -46,8 +56,28 @@ public class ViewOperationController extends Controller {
         return rightAmount;
     }
 
+<<<<<<< HEAD
     public List<Repartition> getRepartionx(){
         return  Repartition.getAll();}
+=======
+
+
+    public List<Repartition> getRepartitionx() {
+
+        List<Repartition> allRepartitions = Repartition.getAll();
+        List<Repartition> filteredRepartitions = new ArrayList<>();
+
+        for (Repartition repartition : allRepartitions) {
+            if (repartition.getOperationId() == operation.getId()) {
+                filteredRepartitions.add(repartition);
+            }
+        }
+
+        return filteredRepartitions;
+
+    }
+
+>>>>>>> 0feb1fe6222b946f07f22f512abbee255dbfc933
 
     public List<User> getUsers() {
         return User.getAll();
@@ -68,11 +98,39 @@ public class ViewOperationController extends Controller {
     }
 
     public void downButton(){
+        /*if (currentOperationIndex > 0) {
+            currentOperationIndex--;
+            displayCurrentOperationDetails();
+        }
         //a completer
+
+         */
     }
 
     public void editOperation(){
         Controller.navigateTo(new EditOperationController(operation, viewTricountView, listTricountsView));
         viewTricountView.reloadData();
     }
+
+
+    /*
+
+    public void updateButtonsVisibility() {
+        // Masquer le bouton "Up" si on est à la première dépense
+        // Masquer le bouton "Down" si on est à la dernière dépense
+
+        if (currentOperationIndex == 0) {
+            btnUp.setEnabled(false);
+        } else {
+            btnUp.setEnabled(true);
+        }
+
+        if (currentOperationIndex == operations.size() - 1) {
+            btnDown.setEnabled(false);
+        } else {
+            btnDown.setEnabled(true);
+        }
+    }
+
+     */
 }
