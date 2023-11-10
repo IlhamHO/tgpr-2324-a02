@@ -95,4 +95,3 @@ public class Paginator extends Panel {
         setPage(numPages - 1);
     }
 }
-

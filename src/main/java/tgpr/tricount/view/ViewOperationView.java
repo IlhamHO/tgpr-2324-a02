@@ -23,7 +23,7 @@ import tgpr.tricount.model.Repartition;
 import tgpr.tricount.model.Tricount;
 import tgpr.tricount.model.User;
 
-public class ViewOperationView extends BasicWindow {
+public class ViewOperationView extends DialogWindow {
 
     private final ViewOperationController controller;
     private final User user;
@@ -36,14 +36,13 @@ public class ViewOperationView extends BasicWindow {
     private final Label labelPaidBy;
 
     private final Label labelForWhom;
+    private final Button btnEditOperation;
 
     private final Button btnUp = new Button("Up");
 
     private final Button btnDown= new Button("Down");
 
     private final Button btnClose = new Button("Close");
-
-    private final Button btnEditOperation;
 
     private final ObjectTable<Repartition> tabForWhom;
 
@@ -55,7 +54,7 @@ public class ViewOperationView extends BasicWindow {
         this.user = user;
         this.operation = operation;
 
-        setHints(List.of(Hint.CENTERED));
+        setHints(List.of(Hint.CENTERED, Hint.MODAL));
         setCloseWindowWithEscape(true);
 
 
@@ -89,7 +88,7 @@ public class ViewOperationView extends BasicWindow {
         tabForWhom = new ObjectTable<>(
                 new ColumnSpec<>("Participant", Repartition::getUserId), //à compléter avec methode
                 new ColumnSpec<>("Weight", Repartition::getWeight), //à compléter avec methode
-                new ColumnSpec<>(String.format("%10s","Amount"), m -> String.format("%10s", df.format(controller.rightAmount(operation))))
+                new ColumnSpec<>(String.format("%10s", "Amount"), m -> String.format("%10s", df.format(controller.rightAmount(operation))))
         );
 
         fields.addComponent(tabForWhom);
@@ -102,13 +101,16 @@ public class ViewOperationView extends BasicWindow {
         btnUp.addTo(buttons).addListener(button -> upButton());
         btnDown.addTo(buttons).addListener(button -> downButton());
         btnEditOperation = new Button("Edit", this::editOperation).addTo(buttons);
-        btnClose.addTo(buttons).addListener(button -> close());
+        btnClose.addTo(buttons).addListener(button -> this.close());
 
 
 
         root.addComponent(buttons, LinearLayout.createLayoutData(LinearLayout.Alignment.Center));
         refresh();
 
+
+        //Panel buttons = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL)).setLayoutData(Layouts.LINEAR_CENTER).addTo(root);
+        //btnEditOperation = new Button("Edit", this::edit).addTo(buttons);
     }
 
     private void editOperation() {
@@ -122,6 +124,7 @@ public class ViewOperationView extends BasicWindow {
     private void downButton() {
         controller.downButton();
     }
+
 
     private void reloadData() {
         tabForWhom.clear();

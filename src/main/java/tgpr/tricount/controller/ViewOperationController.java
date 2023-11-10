@@ -1,21 +1,26 @@
 package tgpr.tricount.controller;
 
 import com.googlecode.lanterna.gui2.Window;
+import tgpr.framework.Controller;
 import tgpr.tricount.model.Operation;
 import tgpr.tricount.model.Repartition;
-import tgpr.tricount.model.Tricount;
 import tgpr.tricount.model.User;
 import tgpr.tricount.view.ViewOperationView;
-import tgpr.framework.Controller;
+import tgpr.tricount.view.ViewTricountView;
+
 import java.util.List;
 
 public class ViewOperationController extends Controller {
-
+    private final Operation operation;
+    private ViewTricountView viewTricountView;
     private final User user;
     private final ViewOperationView view ;
 
     public ViewOperationController (User user, Operation operation){
         this.user= user;
+        this.operation = operation;
+        this.viewTricountView = viewTricountView;
+
         view = new ViewOperationView(this, user, operation);
     }
 
@@ -49,7 +54,9 @@ public class ViewOperationController extends Controller {
     public List<User> getUsers() {
         return User.getAll();
     }
-
+    public void edit() {
+        Controller.navigateTo(new EditOperationController(operation, viewTricountView));
+    }
 
     public Window getView() {
         return view;
@@ -65,7 +72,7 @@ public class ViewOperationController extends Controller {
         //a completer
     }
     public void editOperation(){
-        Controller.navigateTo(new EditOperationController());
+        Controller.navigateTo(new EditOperationController(operation, viewTricountView));
         //System.out.println("test");
     }
 }
