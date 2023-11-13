@@ -1,18 +1,13 @@
 package tgpr.tricount.controller;
 
-import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.gui2.*;
-import com.googlecode.lanterna.gui2.dialogs.DialogWindow;
+import com.googlecode.lanterna.gui2.Window;
 import tgpr.framework.Controller;
+import tgpr.framework.ErrorList;
 import tgpr.framework.Tools;
 import tgpr.tricount.model.User;
 import tgpr.tricount.view.ChangePasswordView;
-import tgpr.framework.ErrorList;
 
-import java.util.List;
 import java.util.Objects;
-import java.util.regex.Pattern;
 
 public class ChangePasswordController extends Controller{
     public enum Fields{
@@ -36,4 +31,12 @@ public class ChangePasswordController extends Controller{
             errors.add("New passwords must be the same", Fields.PasswordConfirm);
         return errors;
     }
+//    public ErrorList isValidOldPassword(String oldPassword){
+//        if(oldPassword == null || oldPassword.isBlank())
+//            return  new Error();
+//    }
+    public void isValidNewPassword(){};
+    public void isValidConfPassword(){};
+
+
 }

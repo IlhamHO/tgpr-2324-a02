@@ -35,7 +35,7 @@ public class SignupController extends Controller{
         //System.out.println("Verification des erreurs...");
 
         var list = new ErrorList();
-
+ b
         User user = null;
         if (type.equals(Enum.EDIT_PROFILE)){
             user = Security.getLoggedUser();
