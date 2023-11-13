@@ -81,4 +81,9 @@ public class EditTricountController extends Controller {
             }
         }
     }
+
+    public void getTemplates(Tricount tricount){
+        var controller = new TemplatesController(tricount);
+        navigateTo(controller);
+    }
 }

@@ -11,6 +11,7 @@ import tgpr.tricount.controller.EditTricountController;
 import tgpr.tricount.controller.ListTricountsController;
 import tgpr.tricount.model.Security;
 import tgpr.tricount.model.Subscription;
+import tgpr.tricount.model.Tricount;
 import tgpr.tricount.model.User;
 
 import java.util.List;
@@ -94,7 +95,7 @@ public class EditTricountView extends DialogWindow {
         return panel;
     }
     private void template(){
-
+        controller.getTemplates(Tricount.getByTitleAndUser(controller.titleTricount(), Security.getLoggedUser()));
     }
     private void cancel(){
         close();
