@@ -125,7 +125,13 @@ public class ListTricountsView extends BasicWindow {
     }
     public void followsTxtBoxFilter(){
         //RUN QUERY
-        controller.getTricountsByPattern(filterBox.getText());
+        if (Security.getLoggedUser().isAdmin()) {
+            // Si l'utilisateur connecté est un admin, récupérer tous les tricounts
+            controller.getTricountsByPatternForAdmin(filterBox.getText());
+        } else {
+            // Sinon, récupérer uniquement les tricounts associés à l'utilisateur connecté
+            controller.getTricountsByPattern(filterBox.getText(), Security.getLoggedUser());
+        }
         var tricountList = controller.getTricountsList();
 
         //TELLS PAGINATOR HOW MANY OBJECTS AND SET PAGE TO 0
