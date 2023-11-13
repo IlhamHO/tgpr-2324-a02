@@ -1,8 +1,10 @@
 package tgpr.tricount.model;
 
 import tgpr.framework.Error;
+import tgpr.framework.ErrorList;
 import tgpr.framework.Tools;
 
+import java.util.List;
 import java.util.regex.Pattern;
 
 public abstract class UserValidator{
@@ -60,5 +62,12 @@ public abstract class UserValidator{
         if(!(password.compareTo(passwordConfirm)==0))
             return new Error("is not the same as password", User.Fields.ConfirmPassword);
         return Error.NOERROR;
+    }
+    public static List<Error> validate(User user){
+        var errors = new ErrorList();
+        errors.add(isValidMail(user.getMail()));
+        errors.add(isValidFullName(user.getFullName()));
+        errors.add(isValidIban(user.getIban()));
+        return errors;
     }
 }
