@@ -20,9 +20,9 @@ public class ViewOperationView extends DialogWindow {
 
     private final Operation operation;
 
-    private final Label labelTitle;
-    private final Label labelAmount;
-    private final Label labelDate;
+    public final Label labelTitle;
+    public final Label labelAmount;
+    public final Label labelDate;
     private final Label labelPaidBy;
 
     private final Label labelForWhom;

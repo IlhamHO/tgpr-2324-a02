@@ -80,7 +80,7 @@ public class ViewTricountController extends Controller {
     }
 
     public void viewOperation(Operation operation, ViewTricountView viewTricountView) {
-        Controller.navigateTo(new ViewOperationController(user, operation, listTricountsView, viewTricountView));
+        Controller.navigateTo(new ViewOperationController(user, operation, listTricountsView, viewTricountView, tricount));
         viewTricountView.reloadData();
     }
 
