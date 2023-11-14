@@ -1,5 +1,6 @@
 package tgpr.tricount.controller;
 
+import com.googlecode.lanterna.gui2.Panel;
 import com.googlecode.lanterna.gui2.Window;
 import tgpr.framework.Controller;
 import tgpr.framework.Model;
@@ -75,8 +76,9 @@ public class ListTricountsController extends Controller {
             }
         });
     }
-    public void openTricount(Tricount tricount, User user, ListTricountsView listTricountsView) {
-        Controller.navigateTo(new ViewTricountController(tricount,user,listTricountsView));
+    public void openTricount(Tricount tricount, User user,
+                             ListTricountsView listTricountsView, Panel tricountPanel) {
+        Controller.navigateTo(new ViewTricountController(tricount,user,listTricountsView, tricountPanel));
     }
     @Override
     public Window getView() {

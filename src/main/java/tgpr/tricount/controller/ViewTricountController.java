@@ -1,5 +1,6 @@
 package tgpr.tricount.controller;
 
+import com.googlecode.lanterna.gui2.Panel;
 import com.googlecode.lanterna.gui2.Window;
 import tgpr.framework.Controller;
 import tgpr.tricount.model.Operation;
@@ -17,11 +18,14 @@ import static tgpr.tricount.model.Security.getLoggedUser;
 
 public class ViewTricountController extends Controller {
     private final Tricount tricount;
-    public ListTricountsView listTricountsView;
+    public final ListTricountsView listTricountsView;
+    public final Panel tricountPanel;
     private final User user;
 
-    public ViewTricountController(Tricount tricount, User user, ListTricountsView listTricountsView){
+    public ViewTricountController(Tricount tricount, User user,
+                                  ListTricountsView listTricountsView, Panel tricountPanel){
         this.tricount = tricount;
+        this.tricountPanel = tricountPanel;
         this.user=getLoggedUser();
         this.listTricountsView = listTricountsView;
     }
