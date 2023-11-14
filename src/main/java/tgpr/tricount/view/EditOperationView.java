@@ -40,7 +40,7 @@ public class EditOperationView extends DialogWindow {
 
     private final Label amount = new Label("Amount:");
     private final TextBox txtAmount = new TextBox().sizeTo(9);
-    private final Label amountError = new Label("amount must be positive")
+    private final Label amountError = new Label("amount must be number and positive")
             .setForegroundColor(TextColor.ANSI.RED).setVisible(false);
 
     private final Label date = new Label("Date:");
@@ -269,15 +269,21 @@ public class EditOperationView extends DialogWindow {
         }
 
         //Amount
-        if (txtAmount.getText().isEmpty()
-                || !txtAmount.getText().isValidDouble()
-                || parseDouble(txtAmount.getText()) <= 0) {
+        try {
+            //Tentative de conversion de la chaine en double.
+            double value = Double.parseDouble(txtAmount.getText());
+
+            if (value > 0) {
+                amountError.setVisible(false);
+                errors.clear(errorsFields.amount);
+            } else {
+                amountError.setVisible(true);
+                errors.add("wrong amount", errorsFields.amount);
+            }
+        }catch (NumberFormatException ex){
             amountError.setVisible(true);
             errors.add("wrong amount", errorsFields.amount);
-        } else {
-            amountError.setVisible(false);
-            errors.clear(errorsFields.amount);
-        }
+            }
 
         //Date
         boolean dateErrorBool = false;
@@ -313,33 +319,36 @@ public class EditOperationView extends DialogWindow {
         // Permets de savoir si une des valeurs du formulaire a changer
         Boolean changed = false;
         boolean repartitionChanged = false;
-        if (!Objects.equals(txtTitle.getText(), controller.operation.getTitle()) ||
-                !Objects.equals(parseDouble(txtAmount.getText()), controller.operation.getAmount()) ||
-                !Objects.equals(LocalDate.parse(txtDate.getText(), DateTimeFormatter.ofPattern("dd-MM-yyyy")), controller.operation.getOperationDate()) ||
-                !Objects.equals(paricipantsComboBox.getItem(paricipantsComboBox.getSelectedIndex()).getId(), controller.operation.getInitiatorId())
-        ) {
-            changed = true;
-        } else {
-            List<Repartition> repartitions = controller.operation.getRepartitions();
-            if (repartitions.size() != repartitionsCheckBoxList.getCheckedItems().size()) {
+        if(!errors.hasErrors()){
+            if (!Objects.equals(txtTitle.getText(), controller.operation.getTitle()) ||
+                    !Objects.equals(parseDouble(txtAmount.getText()), controller.operation.getAmount()) ||
+                    !Objects.equals(LocalDate.parse(txtDate.getText(), DateTimeFormatter.ofPattern("dd-MM-yyyy")), controller.operation.getOperationDate()) ||
+                    !Objects.equals(paricipantsComboBox.getItem(paricipantsComboBox.getSelectedIndex()).getId(), controller.operation.getInitiatorId())
+            ) {
                 changed = true;
             } else {
-                for (Repartition repartition : repartitionsCheckBoxList.getCheckedItems()) {
-                    if (!repartitions.contains(repartition)) {
-                        changed = true;
-                        repartitionChanged = true;
-                        break;
+                List<Repartition> repartitions = controller.operation.getRepartitions();
+                if (repartitions.size() != repartitionsCheckBoxList.getCheckedItems().size()) {
+                    changed = true;
+                } else {
+                    for (Repartition repartition : repartitionsCheckBoxList.getCheckedItems()) {
+                        if (!repartitions.contains(repartition)) {
+                            changed = true;
+                            repartitionChanged = true;
+                            break;
+                        }
                     }
                 }
             }
         }
 
         //Save button
+        save.setEnabled(!errors.hasErrors() && changed);
         saveRepartition.setEnabled(!errors.hasErrors(errorsFields.weight));
     }
 
     private void save(){
-        List<String> errors;
+        ErrorList errors = new ErrorList();
         List<Repartition> repartitions;
         Operation operation = controller.operation;
         operation.setTitle(txtTitle.getText());
@@ -350,7 +359,7 @@ public class EditOperationView extends DialogWindow {
         repartitions = repartitionsCheckBoxList.getCheckedItems();
         errors = controller.save(operation, repartitions);
         Label msg = new Label("");
-        if (!errors.isEmpty()) {
+        if (errors.hasErrors()) {
             msg1AfterSave.setVisible(true);
             msg2AfterSave.setVisible(true);
         } else
