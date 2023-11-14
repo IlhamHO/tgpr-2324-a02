@@ -5,7 +5,6 @@ import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.gui2.*;
 import com.googlecode.lanterna.gui2.dialogs.DialogWindow;
-
 import tgpr.framework.ColumnSpec;
 import tgpr.framework.Layouts;
 import tgpr.framework.ObjectTable;
@@ -16,6 +15,7 @@ import tgpr.tricount.model.Tricount;
 
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class ViewTricountView extends DialogWindow {
@@ -44,11 +44,6 @@ public class ViewTricountView extends DialogWindow {
         this.controller = controller;
         this.tricount = tricount;
         createView();
-    }
-
-    private void closeWindow() {
-        controller.listTricountsView.followsTxtBoxFilter();
-        close();
     }
 
     private void editTricount() {
@@ -107,6 +102,8 @@ public class ViewTricountView extends DialogWindow {
 
     private void fillTricount() {
 
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+
         if (tricount != null) {
             lblTitle.setText(tricount.getTitle());
             if (tricount.getDescription() != null && !tricount.getDescription().isEmpty()) {
@@ -117,7 +114,7 @@ public class ViewTricountView extends DialogWindow {
             }
 
             lblCreatedby.setText(tricount.getCreator().toString());
-            lblDate.setText(tricount.getCreatedAt().toString());
+            lblDate.setText(tricount.getCreatedAt().format(formatter));
             fillBalance();
         }
     }
@@ -190,6 +187,10 @@ private void fillBalance(){
             btnEditTricount = new Button("Edit Tricount", this::editTricount).addTo(buttons);
         }
         btnClose = new Button("Close", this::closeWindow).addTo(buttons);
+    }
+    private void closeWindow() {
+        controller.listTricountsView.followsTxtBoxFilter();
+        close();
     }
 
     public void refresh() {
