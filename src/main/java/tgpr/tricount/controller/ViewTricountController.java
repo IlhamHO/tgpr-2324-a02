@@ -11,6 +11,7 @@ import tgpr.tricount.view.ViewTricountView;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 import static tgpr.tricount.model.Security.getLoggedUser;
 
@@ -42,9 +43,9 @@ public class ViewTricountController extends Controller {
         double myPayment = 0.0;
         List<Operation> operationList = this.tricount.getOperations();
         for (Operation operation : operationList) {
-            if (operation.getInitiator() != this.user)
-                continue;
-            myPayment += operation.getAmount() ;
+            if(Objects.equals(operation.getInitiator(), this.user)){
+                myPayment+=operation.getAmount();
+            }
         }
         return myPayment-this.myExpenses();
     }
