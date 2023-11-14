@@ -189,7 +189,7 @@ private void fillBalance(){
         btnClose = new Button("Close", this::closeWindow).addTo(buttons);
     }
     private void closeWindow() {
-        controller.listTricountsView.followsTxtBoxFilter();
+        controller.listTricountsView.makeTricountForList(tricount,controller.tricountPanel);
         close();
     }
 
