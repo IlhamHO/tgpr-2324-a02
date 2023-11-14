@@ -202,7 +202,7 @@ public class ListTricountsView extends BasicWindow {
                 .center().addTo(tricount);
         Button open = new Button("Open", () -> {
             openTricount(objTricount,getLoggedUser(),this, tricount);
-        }).center().addTo(tricount);
+        }).center().addTo(tricount).takeFocus();
     }
     private void openTricount(Tricount tricount, User user,
                               ListTricountsView listTricountsView, Panel tricountPanel) {
