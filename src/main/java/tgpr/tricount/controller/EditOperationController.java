@@ -71,7 +71,8 @@ public class EditOperationController extends Controller {
     public boolean deleteOperation() {
         if (Security.isLoggedUser(user)) {
             if (Security.isAdmin() || isCreator(user.getId())) {
-                if (askConfirmation("You're about to delete this operation. Do you confirm?", "Delete operation")) {
+                if (askConfirmation("You're about to delete this operation. \n" +
+                        "Do you confirm?", "Delete operation")) {
                     operation.delete();
                 }
             }
