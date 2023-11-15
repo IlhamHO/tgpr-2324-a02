@@ -10,6 +10,7 @@ import tgpr.tricount.view.ListTricountsView;
 import tgpr.tricount.view.ViewOperationView;
 import tgpr.tricount.view.ViewTricountView;
 
+
 import java.util.List;
 import java.util.ArrayList;
 
@@ -17,12 +18,13 @@ import static tgpr.tricount.model.Operation.getOperationsForTricount;
 
 public class ViewOperationController extends Controller {
     private Operation operation;
-
+    private Repartition repartition;
     private ViewTricountView viewTricountView;
     private final User user;
     private final Tricount tricount;
     private final ViewOperationView view ;
     private final ListTricountsView listTricountsView;
+
 
     public ViewOperationController (User user, Operation operation, ListTricountsView listTricountsView, ViewTricountView viewTricountView, Tricount tricount){
     //public ViewOperationController (User user, Operation operation, ListTricountsView listTricountsView){
@@ -32,7 +34,6 @@ public class ViewOperationController extends Controller {
         this.viewTricountView = viewTricountView;
         this.listTricountsView = listTricountsView;
         this.tricount = tricount;
-
         view = new ViewOperationView(this, user, operation);
     }
 
@@ -105,6 +106,13 @@ public class ViewOperationController extends Controller {
         view.labelTitle.setText(operation.getTitle());
         view.labelAmount.setText(String.valueOf(operation.getAmount()));
         view.labelDate.setText(operation.getOperationDate().toString());
+        view.labelPaidBy.setText(operation.getInitiator().getFullName());
+
+        List<Repartition> repartitions = getRepartitionx();
+        var tabForWhom = view.getTabForWhom();
+        tabForWhom.clear();
+        tabForWhom.add(repartitions);
+
     }
     public void downButton(){
         List<Operation> operations = getOperationsForTricount(tricount.getId());
@@ -122,26 +130,4 @@ public class ViewOperationController extends Controller {
         Controller.navigateTo(new EditOperationController(operation, viewTricountView, listTricountsView));
         viewTricountView.reloadData();
     }
-
-
-    /*
-
-    public void updateButtonsVisibility() {
-        // Masquer le bouton "Up" si on est à la première dépense
-        // Masquer le bouton "Down" si on est à la dernière dépense
-
-        if (currentOperationIndex == 0) {
-            btnUp.setEnabled(false);
-        } else {
-            btnUp.setEnabled(true);
-        }
-
-        if (currentOperationIndex == operations.size() - 1) {
-            btnDown.setEnabled(false);
-        } else {
-            btnDown.setEnabled(true);
-        }
-    }
-
-     */
 }

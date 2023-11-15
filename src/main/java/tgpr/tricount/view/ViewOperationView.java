@@ -23,7 +23,7 @@ public class ViewOperationView extends DialogWindow {
     public final Label labelTitle;
     public final Label labelAmount;
     public final Label labelDate;
-    private final Label labelPaidBy;
+    public final Label labelPaidBy;
 
     private final Label labelForWhom;
     private final Button btnEditOperation;
@@ -121,6 +121,7 @@ public class ViewOperationView extends DialogWindow {
         tabForWhom.clear();
         var repartitions = controller.getRepartitionx();
         tabForWhom.add(repartitions);
+        System.out.println("je met à jour.");
     }
 
     private void refresh() {
@@ -143,5 +144,8 @@ public class ViewOperationView extends DialogWindow {
             labelPaidBy.addStyle(SGR.BOLD);
 
         }
+    }
+    public ObjectTable<Repartition>getTabForWhom(){
+        return tabForWhom;
     }
 }
