@@ -27,7 +27,7 @@ public class AddTricountController extends Controller {
     public static boolean tricountExists(String title){
         var listOfAllTricounts = Tricount.getAll();
         for (int i = 0 ; i < listOfAllTricounts.size() ; ++i){
-            if (listOfAllTricounts.get(i).getTitle().equals(title))
+            if (listOfAllTricounts.get(i).getTitle().equalsIgnoreCase(title))
                 return true;
         }
         return false;
