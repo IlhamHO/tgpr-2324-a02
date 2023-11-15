@@ -122,9 +122,13 @@ public class TemplatesView extends DialogWindow {
         btnDelete = new Button("Delete",this::delete).addTo(panelButtons);
 
         btnSave = new Button("Save", () -> {
+            if(!templates.isEmpty()){
+                controller.updateTemplateItems(controller.templatesListByTricount(),templatesTable.getSelected());
+                lblRepartition.setText("Repartition");
+                lblRepartition.addTo(root);
 
-            controller.updateTemplateItems(controller.templatesListByTricount(),templatesTable.getSelected());
-            lblRepartition.setText("Repartition");}).addTo(panelButtons);
+            }
+        }).addTo(panelButtons);
 
         btnClose = new Button("Close", this::close).addTo(panelButtons);
 
@@ -139,7 +143,8 @@ public class TemplatesView extends DialogWindow {
     }
 
     public void delete(){
-        if( templatesTable.getSelected() != null){
+        var templates = controller.templatesListByTricount();
+        if( !templates.isEmpty()){
             controller.deleteTemplate(templatesTable.getSelected());
         }
     }
