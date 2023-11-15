@@ -1,0 +1,133 @@
+package tgpr.tricount.controller;
+
+import com.googlecode.lanterna.gui2.Window;
+import tgpr.framework.Controller;
+import tgpr.tricount.model.Operation;
+import tgpr.tricount.model.Repartition;
+import tgpr.tricount.model.Tricount;
+import tgpr.tricount.model.User;
+import tgpr.tricount.view.ListTricountsView;
+import tgpr.tricount.view.ViewOperationView;
+import tgpr.tricount.view.ViewTricountView;
+
+
+import java.util.List;
+import java.util.ArrayList;
+
+import static tgpr.tricount.model.Operation.getOperationsForTricount;
+
+public class ViewOperationController extends Controller {
+    private Operation operation;
+    private Repartition repartition;
+    private ViewTricountView viewTricountView;
+    private final User user;
+    private final Tricount tricount;
+    private final ViewOperationView view ;
+    private final ListTricountsView listTricountsView;
+
+
+    public ViewOperationController (User user, Operation operation, ListTricountsView listTricountsView, ViewTricountView viewTricountView, Tricount tricount){
+    //public ViewOperationController (User user, Operation operation, ListTricountsView listTricountsView){
+
+        this.user= user;
+        this.operation = operation;
+        this.viewTricountView = viewTricountView;
+        this.listTricountsView = listTricountsView;
+        this.tricount = tricount;
+        view = new ViewOperationView(this, user, operation);
+    }
+
+
+    public int nbParticipants(Operation operation){
+        List<Repartition> currentRepartitions = operation.getRepartitions();
+
+        int nbParticipants =  0;
+
+        /*for(Operation : operation){
+            ++nbParticipants;
+
+        }*/
+
+        return nbParticipants;
+    }
+
+    public Double rightAmount(Operation operation){
+        double rightAmount= 0.0;
+        rightAmount += operation.getAmount()/ 2 ; // 2 est à titre d'exemple, ce sera nbParticipants(operation);
+        return rightAmount;
+    }
+
+    public List<Repartition> getRepartionx(){
+        return  Repartition.getAll();}
+
+
+    public List<Repartition> getRepartitionx() {
+
+        List<Repartition> allRepartitions = Repartition.getAll();
+        List<Repartition> filteredRepartitions = new ArrayList<>();
+
+        for (Repartition repartition : allRepartitions) {
+            if (repartition.getOperationId() == operation.getId()) {
+                filteredRepartitions.add(repartition);
+            }
+        }
+
+        return filteredRepartitions;
+
+    }
+
+
+    public List<User> getUsers() {
+        return User.getAll();
+    }
+
+    public void edit() {
+        Controller.navigateTo(new EditOperationController(operation, viewTricountView, listTricountsView));
+        viewTricountView.reloadData();
+    }
+
+    public Window getView() {
+        return view;
+    }
+
+    //BUTTONS
+    public void upButton(){
+        List<Operation> operations = getOperationsForTricount(tricount.getId());
+
+        int currentIndex = operations.indexOf(operation);
+
+        if (currentIndex > 0) {
+            Operation previousOperation = operations.get(currentIndex - 1);
+            operation = previousOperation;
+            refreshData();
+        }
+    }
+    public void refreshData(){
+        view.labelTitle.setText(operation.getTitle());
+        view.labelAmount.setText(String.valueOf(operation.getAmount()));
+        view.labelDate.setText(operation.getOperationDate().toString());
+        view.labelPaidBy.setText(operation.getInitiator().getFullName());
+
+        List<Repartition> repartitions = getRepartitionx();
+        var tabForWhom = view.getTabForWhom();
+        tabForWhom.clear();
+        tabForWhom.add(repartitions);
+
+    }
+    public void downButton(){
+        List<Operation> operations = getOperationsForTricount(tricount.getId());
+
+        int currentIndex = operations.indexOf(operation);
+
+        if (currentIndex < operations.size()-1) {
+            Operation nextOperation = operations.get(currentIndex + 1);
+            operation = nextOperation;
+            refreshData();
+        }
+    }
+
+    public void editOperation(){
+        Controller.navigateTo(new EditOperationController(operation, viewTricountView, listTricountsView));
+        viewTricountView.reloadData();
+    }
+}
