@@ -27,14 +27,16 @@ public class TemplatesController extends Controller {
     public List<User> getParticipants(Tricount tricount){
         return tricount.getParticipants();
     }
-
+    public Template addTemplate(Tricount tricount) {
+        var controller = new EditTemplateController(tricount);
+        navigateTo(controller);
+        navigateTo(new TemplatesController(tricount));
+        return controller.getTemplate();
+    }
     public void editTemplate(Template template){
         navigateTo(new EditTemplateController(template,tricount));
     }
-    public Template addTemplate(Tricount tricount) {
-        //EN CONSTRUCTION
-       return null;
-    }
+
     public void updateTemplateItems(List<Template> templateList, Template template){
         for(var t: templateList){
             for(var i: t.getTemplateItems()){
