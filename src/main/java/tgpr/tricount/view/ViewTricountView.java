@@ -143,7 +143,7 @@ private void fillBalance(){
         DecimalFormat df = new DecimalFormat("#0.00 €");
         df.setRoundingMode(RoundingMode.HALF_DOWN);
 
-        lblNoOperationYet = new Label("No operation yet!").setForegroundColor(TextColor.ANSI.RED);
+        lblNoOperationYet = new Label("  No operation yet!").setForegroundColor(TextColor.ANSI.RED);
         lblNoOperationYet.addTo(root);
 
         new EmptySpace().addTo(root);
@@ -171,10 +171,14 @@ private void fillBalance(){
         if ((operations == null) || operations.isEmpty()) {
             lblNoOperationYet.setVisible(true);
             tabOperation.setVisible(false);
+            setFixedSize(new TerminalSize(60, 10));
+
         } else {
             lblNoOperationYet.setVisible(false);
             tabOperation.setVisible(true);
             tabOperation.add(operations);
+            setFixedSize(new TerminalSize(60, 20));
+
         }
     }
 
