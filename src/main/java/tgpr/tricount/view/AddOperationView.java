@@ -64,7 +64,6 @@ public class AddOperationView extends DialogWindow {
         //Repartition template
         private final Label repartitionLabel = new Label("");
         private final Panel subRepartitionPanel = Panel.horizontalPanel();
-            //Sub panel repartition
             private final ComboBox<Template> templatesComboBox;
             private final Button apply = new Button("Apply");
 
@@ -139,7 +138,7 @@ public class AddOperationView extends DialogWindow {
         subRepartitionPanel.addTo(grid);
         templatesComboBox.addTo(subRepartitionPanel);
 
-        apply.addTo(subRepartitionPanel);
+        apply.addTo(subRepartitionPanel).addListener(button -> applyBtnAction(templatesComboBox.getSelectedItem()));
         grid.addEmpty().addEmpty();
 
         //Repartition list
@@ -283,5 +282,10 @@ public class AddOperationView extends DialogWindow {
     }
     private void saveRepartitionAsTemplate(){
         //Faire redirection
+    }
+    private void applyBtnAction(Template template){
+        repartitions = controller.btnApplyRepartition(template);
+        save();
+        controller.getView();
     }
 }

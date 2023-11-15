@@ -8,6 +8,8 @@ import tgpr.tricount.model.*;
 import tgpr.tricount.view.AddOperationView;
 import tgpr.tricount.view.ViewTricountView;
 
+import java.util.List;
+
 public class AddOperationController extends Controller {
     public final ViewTricountView viewTricountView;
     enum errorsFields{title,amount,date,weight};
@@ -50,6 +52,7 @@ public class AddOperationController extends Controller {
         currentUsers = getParticipantsList();
         currentTemplates = getTemplatesList();
         currentRepartitions = generateRepartitions();
+
     }
 
     public CheckBoxList<Repartition> generateRepartitions(){
@@ -62,7 +65,6 @@ public class AddOperationController extends Controller {
         }
         return res;
     }
-
     public int whereIsCurrentUserInParticipantsListIdx(ComboBox<User> combo){
         var user = Security.getLoggedUser().getId();
 
@@ -73,7 +75,20 @@ public class AddOperationController extends Controller {
         }
         return 0;
     }
-
+    public CheckBoxList<Repartition> btnApplyRepartition (Template template){
+        List<TemplateItem> list = template.getTemplateItems();
+        CheckBoxList<Repartition> res = new CheckBoxList<>();
+        for(TemplateItem ti : list) {
+            Repartition rep = new Repartition();
+            for (int i = 0; i < currentUsers.getItemCount(); ++i) {
+                rep.setUserId(currentUsers.getItem(i).getId());
+                if(ti.getUserId()==currentUsers.getItem(i).getId())
+                    rep.setWeight(ti.getWeight());
+                res.addItem(rep, true);
+            }
+        }
+        return res;
+    }
     @Override
     public Window getView() {
         return new AddOperationView(this);
