@@ -2,14 +2,15 @@ package tgpr.tricount.controller;
 
 import com.googlecode.lanterna.gui2.Window;
 import tgpr.framework.Controller;
+import tgpr.framework.ErrorList;
 import tgpr.tricount.model.*;
 import tgpr.tricount.view.EditOperationView;
 import tgpr.tricount.view.ListTricountsView;
 import tgpr.tricount.view.ViewTricountView;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
+
 import static tgpr.tricount.model.Security.getLoggedUser;
 
 public class EditOperationController extends Controller {
@@ -34,8 +35,8 @@ public class EditOperationController extends Controller {
         this.listTricountsView = listTricountsView;
     }
 
-    public List<String> save(Operation operation, List<Repartition>repartitions) {
-        List<String> errors = new ArrayList<>();
+    public ErrorList save(Operation operation, List<Repartition>repartitions) {
+        ErrorList errors = new ErrorList();
         try {
             operation.save();
         } catch (Exception exception) {
@@ -70,7 +71,8 @@ public class EditOperationController extends Controller {
     public boolean deleteOperation() {
         if (Security.isLoggedUser(user)) {
             if (Security.isAdmin() || isCreator(user.getId())) {
-                if (askConfirmation("You're about to delete this operation. Do you confirm?", "Delete operation")) {
+                if (askConfirmation("You're about to delete this operation. \n" +
+                        "Do you confirm?", "Delete operation")) {
                     operation.delete();
                 }
             }

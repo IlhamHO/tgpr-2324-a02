@@ -125,7 +125,13 @@ public class ListTricountsView extends BasicWindow {
     }
     public void followsTxtBoxFilter(){
         //RUN QUERY
-        controller.getTricountsByPattern(filterBox.getText());
+        if (Security.getLoggedUser().isAdmin()) {
+            // Si l'utilisateur connecté est un admin, récupérer tous les tricounts
+            controller.getTricountsByPatternForAdmin(filterBox.getText());
+        } else {
+            // Sinon, récupérer uniquement les tricounts associés à l'utilisateur connecté
+            controller.getTricountsByPattern(filterBox.getText(), Security.getLoggedUser());
+        }
         var tricountList = controller.getTricountsList();
 
         //TELLS PAGINATOR HOW MANY OBJECTS AND SET PAGE TO 0
@@ -134,7 +140,6 @@ public class ListTricountsView extends BasicWindow {
 
         //LOAD THE FIRST LIST INTO GRID
         updateList();
-        filterBox.takeFocus();
     }
     private void updateList(){
         //MAIN CONTAINER RESET
@@ -148,6 +153,8 @@ public class ListTricountsView extends BasicWindow {
             Panel tricount = Panel.verticalPanel().sizeTo(33, 5);
             Border border = tricount.withBorder(Borders.singleLine());
 
+
+
             //No tricount
             if (i == paginator.getStart() && tricountList.isEmpty()) {
                 noTricountToDisplay.addTo(tricount);
@@ -160,27 +167,8 @@ public class ListTricountsView extends BasicWindow {
                 //GET CONTEXT TRICOUNT
                 Tricount objTricount = tricountList.get(i);
 
-                //VARS
-                String title = tricountList.get(i).getTitle();
-                //modifcation du code ajout de || tricountList.get(i).getDescription().isEmpty() ?
-                String description = tricountList.get(i).getDescription() == null || tricountList.get(i).getDescription().isEmpty() ?
-                        "No description": tricountList.get(i).getDescription();
-                String creator = tricountList.get(i).getCreator().getFullName();
-                int participants = tricountList.get(i).getParticipants().size();
-
-                //CONTENT
-                Label tricountTitle = new Label(title).setForegroundColor(TextColor.ANSI.BLUE_BRIGHT).addStyle(SGR.BOLD)
-                        .center().addTo(tricount);
-                Label tricountDescription = new Label(description).setForegroundColor(TextColor.ANSI.BLACK_BRIGHT)
-                        .addStyle(SGR.ITALIC).center().addTo(tricount);
-                Label tricountCreator = new Label("Created by " + creator)
-                        .center().addTo(tricount);
-                Label tricountParicipation = new Label("With "
-                        + (participants == 1 ? "no":participants-1) + " friend" + (participants > 2 ? "s":""))
-                        .center().addTo(tricount);
-                Button open = new Button("Open", () -> {
-                    openTricount(objTricount,getLoggedUser(),this);
-                }).center().addTo(tricount);
+                //Fullfill the tricount panel
+                makeTricountForList(objTricount,tricount);
 
                 border.addTo(tricountsGrid);
             }
@@ -191,13 +179,39 @@ public class ListTricountsView extends BasicWindow {
             }
         }
     }
-    private void openTricount(Tricount tricount, User user, ListTricountsView listTricountsView) {
+    public void makeTricountForList(Tricount objTricount, Panel tricount){
+        tricount.removeAllComponents();
+
+        //VARS
+        String title = objTricount.getTitle();
+        //modifcation du code ajout de || tricountList.get(i).getDescription().isEmpty() ?
+        String description = objTricount.getDescription() == null || objTricount.getDescription().isEmpty() ?
+                "No description": objTricount.getDescription();
+        String creator = objTricount.getCreator().getFullName();
+        int participants = objTricount.getParticipants().size();
+
+        //CONTENT
+        Label tricountTitle = new Label(title).setForegroundColor(TextColor.ANSI.BLUE_BRIGHT).addStyle(SGR.BOLD)
+                .center().addTo(tricount);
+        Label tricountDescription = new Label(description).setForegroundColor(TextColor.ANSI.BLACK_BRIGHT)
+                .addStyle(SGR.ITALIC).center().addTo(tricount);
+        Label tricountCreator = new Label("Created by " + creator)
+                .center().addTo(tricount);
+        Label tricountParicipation = new Label("With "
+                + (participants == 1 ? "no":participants-1) + " friend" + (participants > 2 ? "s":""))
+                .center().addTo(tricount);
+        Button open = new Button("Open", () -> {
+            openTricount(objTricount,getLoggedUser(),this, tricount);
+        }).center().addTo(tricount).takeFocus();
+    }
+    private void openTricount(Tricount tricount, User user,
+                              ListTricountsView listTricountsView, Panel tricountPanel) {
         if (user.isAdmin()) {
             user = tricount.getCreator();
         } else {
             user = getLoggedUser();
         }
-        controller.openTricount(tricount, user, listTricountsView);
+        controller.openTricount(tricount, user, listTricountsView, tricountPanel);
 
 //        private void openTricount (Tricount tricount) {
 //            Controller.navigateTo(new ViewTricountController(tricount, Security.getLoggedUser()));
