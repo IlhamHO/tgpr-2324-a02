@@ -111,7 +111,7 @@ public class TemplatesView extends DialogWindow {
         }).addTo(panelButtons);
 
         btnEditTitle = new Button("Edit Title", () -> {
-            if (templatesTable.getSelected() != null) {
+            if (!templates.isEmpty() && templatesTable.getSelected() != null)  {
                 Template template = templatesTable.getSelected();
                 controller.editTemplate(template);
                 reloadData();
@@ -122,11 +122,10 @@ public class TemplatesView extends DialogWindow {
         btnDelete = new Button("Delete",this::delete).addTo(panelButtons);
 
         btnSave = new Button("Save", () -> {
-            if(!templates.isEmpty()){
+            if(!templates.isEmpty() && templatesTable.getSelected() != null) {
                 controller.updateTemplateItems(controller.templatesListByTricount(),templatesTable.getSelected());
                 lblRepartition.setText("Repartition");
                 lblRepartition.addTo(root);
-
             }
         }).addTo(panelButtons);
 
@@ -140,12 +139,18 @@ public class TemplatesView extends DialogWindow {
 
     public void add(Tricount tricount) {
         controller.addTemplate(tricount);
+        reloadData();
+        templatesTable.invalidate();
+        lstRepartitions.invalidate();
     }
 
     public void delete(){
         var templates = controller.templatesListByTricount();
         if( !templates.isEmpty()){
             controller.deleteTemplate(templatesTable.getSelected());
+            reloadData();
+            templatesTable.invalidate();
+            lstRepartitions.invalidate();
         }
     }
 
@@ -262,7 +267,7 @@ public class TemplatesView extends DialogWindow {
     }
     public void reloadData() {
         // CLEAR TABLE
-        var templates = controller.templatesListByTricount();
+        var templates = tricount.getTemplates();
         if(templatesTable != null) {
             templatesTable.clear();
             lstRepartitions.clearItems();
