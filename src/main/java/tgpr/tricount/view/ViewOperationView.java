@@ -103,7 +103,8 @@ public class ViewOperationView extends DialogWindow {
 
     private void editOperation() {
         controller.editOperation();
-        close();
+        refresh();
+        //close();
     }
 
     private void upButton() {
@@ -125,7 +126,7 @@ public class ViewOperationView extends DialogWindow {
     private void refresh() {
         if (user != null) {
 
-            DecimalFormat df = new DecimalFormat("#.00 €") ;
+            DecimalFormat df = new DecimalFormat("#0.00 €") ;
 
             labelTitle.setText(operation.getTitle());
             labelTitle.addStyle(SGR.BOLD);
