@@ -21,7 +21,7 @@ public class AddTricountView extends DialogWindow {
             .setForegroundColor(TextColor.ANSI.RED).addStyle(SGR.BOLD);
     private final TextBox txtDescription = new TextBox("", TextBox.Style.MULTI_LINE);
     private final Label txtDescriptionError = new Label("")
-            .setForegroundColor(TextColor.ANSI.RED_BRIGHT).addStyle(SGR.BOLD);
+            .setForegroundColor(TextColor.ANSI.RED).addStyle(SGR.BOLD);
     private final Button btnCreate = new Button("Create");
     private final Button btnCancel = new Button("Cancel");
     public AddTricountView(AddTricountController controller) {

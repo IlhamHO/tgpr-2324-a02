@@ -27,13 +27,14 @@ public class TemplatesController extends Controller {
     public List<User> getParticipants(Tricount tricount){
         return tricount.getParticipants();
     }
-
     public Template addTemplate(Tricount tricount) {
-        //EN CONSTRUCTION
-       return null;
+        var controller = new EditTemplateController(tricount);
+        navigateTo(controller);
+        navigateTo(new TemplatesController(tricount));
+        return controller.getTemplate();
     }
     public void editTemplate(Template template){
-        System.out.println("//EN CONSTRUCTION");
+        navigateTo(new EditTemplateController(template,tricount));
     }
 
     public void updateTemplateItems(List<Template> templateList, Template template){

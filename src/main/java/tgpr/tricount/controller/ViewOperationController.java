@@ -4,50 +4,58 @@ import com.googlecode.lanterna.gui2.Window;
 import tgpr.framework.Controller;
 import tgpr.tricount.model.Operation;
 import tgpr.tricount.model.Repartition;
+import tgpr.tricount.model.Tricount;
 import tgpr.tricount.model.User;
 import tgpr.tricount.view.ListTricountsView;
 import tgpr.tricount.view.ViewOperationView;
 import tgpr.tricount.view.ViewTricountView;
 
+
 import java.util.List;
 import java.util.ArrayList;
 
+import static tgpr.tricount.model.Operation.getOperationsForTricount;
+
 public class ViewOperationController extends Controller {
-    private final Operation operation;
+    private Operation operation;
+    private Repartition repartition;
     private ViewTricountView viewTricountView;
     private final User user;
+    private final Tricount tricount;
     private final ViewOperationView view ;
     private final ListTricountsView listTricountsView;
 
-    public ViewOperationController (User user, Operation operation, ListTricountsView listTricountsView, ViewTricountView viewTricountView){
+
+    public ViewOperationController (User user, Operation operation, ListTricountsView listTricountsView, ViewTricountView viewTricountView, Tricount tricount){
     //public ViewOperationController (User user, Operation operation, ListTricountsView listTricountsView){
 
         this.user= user;
         this.operation = operation;
         this.viewTricountView = viewTricountView;
         this.listTricountsView = listTricountsView;
-
+        this.tricount = tricount;
         view = new ViewOperationView(this, user, operation);
     }
 
 
-    public int nbParticipants(Operation operation){
-        List<Repartition> currentRepartitions = operation.getRepartitions();
+    public Double rightAmount(Operation operation, User user){//
+        Repartition repartition;
+        int sumRepatitionWeight;
+        List<User> participants = operation.getTricount().getParticipants();
+        double myExpenses = 0.0;
+        sumRepatitionWeight = 0;
+        for (User participant : participants) {
+            repartition = Repartition.getByKey(operation.getId(),participant.getId());
+            if (repartition == null)
+                continue;
+            sumRepatitionWeight += repartition.getWeight();
+        }
+        repartition = Repartition.getByKey(operation.getId(),user.getId());
+        if (repartition != null) {
+            myExpenses += operation.getAmount() * ((double) repartition.getWeight() / sumRepatitionWeight);
+        }
 
-        int nbParticipants =  0;
-
-        /*for(Operation : operation){
-            ++nbParticipants;
-
-        }*/
-
-        return nbParticipants;
-    }
-
-    public Double rightAmount(Operation operation){
-        double rightAmount= 0.0;
-        rightAmount += operation.getAmount()/ 2 ; // 2 est à titre d'exemple, ce sera nbParticipants(operation);
-        return rightAmount;
+        return myExpenses;
     }
 
     public List<Repartition> getRepartionx(){
@@ -85,43 +93,42 @@ public class ViewOperationController extends Controller {
 
     //BUTTONS
     public void upButton(){
-        //a completer
-    }
+        List<Operation> operations = getOperationsForTricount(tricount.getId());
 
-    public void downButton(){
-        /*if (currentOperationIndex > 0) {
-            currentOperationIndex--;
-            displayCurrentOperationDetails();
+        int currentIndex = operations.indexOf(operation);
+
+        if (currentIndex > 0) {
+            Operation previousOperation = operations.get(currentIndex - 1);
+            operation = previousOperation;
+            refreshData();
         }
-        //a completer
+    }
+    public void refreshData(){
+        view.labelTitle.setText(operation.getTitle());
+        view.labelAmount.setText(String.valueOf(operation.getAmount()));
+        view.labelDate.setText(operation.getOperationDate().toString());
+        view.labelPaidBy.setText(operation.getInitiator().getFullName());
 
-         */
+        List<Repartition> repartitions = getRepartitionx();
+        var tabForWhom = view.getTabForWhom();
+        tabForWhom.clear();
+        tabForWhom.add(repartitions);
+
+    }
+    public void downButton(){
+        List<Operation> operations = getOperationsForTricount(tricount.getId());
+
+        int currentIndex = operations.indexOf(operation);
+
+        if (currentIndex < operations.size()-1) {
+            Operation nextOperation = operations.get(currentIndex + 1);
+            operation = nextOperation;
+            refreshData();
+        }
     }
 
     public void editOperation(){
         Controller.navigateTo(new EditOperationController(operation, viewTricountView, listTricountsView));
         viewTricountView.reloadData();
     }
-
-
-    /*
-
-    public void updateButtonsVisibility() {
-        // Masquer le bouton "Up" si on est à la première dépense
-        // Masquer le bouton "Down" si on est à la dernière dépense
-
-        if (currentOperationIndex == 0) {
-            btnUp.setEnabled(false);
-        } else {
-            btnUp.setEnabled(true);
-        }
-
-        if (currentOperationIndex == operations.size() - 1) {
-            btnDown.setEnabled(false);
-        } else {
-            btnDown.setEnabled(true);
-        }
-    }
-
-     */
 }
