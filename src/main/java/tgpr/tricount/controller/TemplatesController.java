@@ -29,8 +29,14 @@ public class TemplatesController extends Controller {
     }
 
     public Template addTemplate(Tricount tricount) {
-        //EN CONSTRUCTION
-       return null;
+        var templates = tricount.getTemplates();
+        var controller = new EditTemplateController(tricount);
+        navigateTo(controller);
+        if(templates.isEmpty()){
+            view.close();
+            navigateTo(new TemplatesController(tricount));
+        }
+        return controller.getTemplate();
     }
     public void editTemplate(Template template){
         System.out.println("//EN CONSTRUCTION");
@@ -49,7 +55,7 @@ public class TemplatesController extends Controller {
     public void deleteTemplate(Template template){
         if(askConfirmation("You are about to delete this template. Please confirm.","Delete Template")) {
             template.delete();
-            view.close();
+            tricount.getTemplates().remove(template);
             view.reloadData();
         }
     }
