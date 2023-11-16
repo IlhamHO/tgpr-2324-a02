@@ -44,6 +44,7 @@ public class ViewOperationView extends DialogWindow {
         setHints(List.of(Hint.CENTERED, Hint.MODAL));
         setCloseWindowWithEscape(true);
 
+        DecimalFormat df1 = new DecimalFormat("#0.00 €") ;
 
         //PANEL 1
         Panel root = new Panel();
@@ -75,7 +76,7 @@ public class ViewOperationView extends DialogWindow {
         tabForWhom = new ObjectTable<>(
                 new ColumnSpec<>("Participant", Repartition::getUser),
                 new ColumnSpec<>("Weight", Repartition::getWeight),
-                new ColumnSpec<>(String.format("%10s", "Amount"), m -> String.format("%10s", df.format(controller.rightAmount(operation,m.getUser()))))
+                new ColumnSpec<>(String.format("%10s", "Amount"), m -> String.format("%10s", df1.format(controller.rightAmount(operation,m.getUser()))))
         );
 
 
