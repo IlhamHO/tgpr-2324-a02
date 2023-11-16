@@ -45,18 +45,18 @@ public class AddTricountController extends Controller {
         //Is title defined ?
         if (title == null)
             errorList.add("You must define a title",AddTricountController.Errors.TITLE);
-            //If yes, is title long enough ?
-        else if (title.length() < 3)
-            errorList.add("minimum 3 chars", AddTricountController.Errors.TITLE);
-            //If yes, is title unique ?
-        else if (tricountExists(title))
-            errorList.add("this title is already taken", AddTricountController.Errors.TITLE);
-            //if yes, does it end with space?
-        else if (tricountsEndsWithSpace(title))
-            errorList.add("title can't end with space", AddTricountController.Errors.TITLE);
-            //if yes, does it start with space?
+        //If yes, does it start with space?
         else if (tricountStartsWithSpace(title))
             errorList.add("title cant start with space", AddTricountController.Errors.TITLE);
+        //If not, is title long enough ?
+        else if (title.length() < 3)
+            errorList.add("minimum 3 chars", AddTricountController.Errors.TITLE);
+        //If yes, is title unique ?
+        else if (tricountExists(title))
+            errorList.add("this title is already taken", AddTricountController.Errors.TITLE);
+        //If yes, does it end with space?
+        else if (tricountsEndsWithSpace(title))
+            errorList.add("title can't end with space", AddTricountController.Errors.TITLE);
     }
     public void descriptionValidation(String description, ErrorList errorList){
         //Is description long enough ?
