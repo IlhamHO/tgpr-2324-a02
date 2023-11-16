@@ -29,7 +29,14 @@ public class TemplatesController extends Controller {
     }
 
     public Template addTemplate(Tricount tricount) {
-        return null;
+        var templates = tricount.getTemplates();
+        var controller = new EditTemplateController(tricount);
+        navigateTo(controller);
+        if(templates.isEmpty()){
+            view.close();
+            navigateTo(new TemplatesController(tricount));
+        }
+        return controller.getTemplate();
     }
     public void editTemplate(Template template){
         System.out.println("//EN CONSTRUCTION");
