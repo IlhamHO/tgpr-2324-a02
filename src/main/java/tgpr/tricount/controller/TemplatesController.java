@@ -29,9 +29,13 @@ public class TemplatesController extends Controller {
     }
 
     public Template addTemplate(Tricount tricount) {
+        var templates = tricount.getTemplates();
         var controller = new EditTemplateController(tricount);
         navigateTo(controller);
-        navigateTo(new TemplatesController(tricount));
+        if(templates.isEmpty()){
+            view.close();
+            navigateTo(new TemplatesController(tricount));
+        }
         return controller.getTemplate();
 
     }
