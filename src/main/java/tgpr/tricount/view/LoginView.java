@@ -1,7 +1,9 @@
 package tgpr.tricount.view;
 
+import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.gui2.*;
 import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.terminal.Terminal;
 import tgpr.tricount.controller.LoginController;
 import tgpr.framework.Configuration;
 import tgpr.framework.Layouts;
@@ -29,16 +31,16 @@ public class LoginView extends BasicWindow {
 
         Panel panel = new Panel().setLayoutManager(new GridLayout(2).setTopMarginSize(1).setVerticalSpacing(1)).setLayoutData(Layouts.LINEAR_CENTER).addTo(root);
         panel.addComponent(new Label("E_Mail :"));
-        txtMail = new TextBox().addTo(panel);
+        txtMail = new TextBox(new TerminalSize(20,1)).addTo(panel);
         panel.addComponent(new Label("Password :"));
-        txtPassword = new TextBox().setMask('*').addTo(panel);
+        txtPassword = new TextBox(new TerminalSize(20,1)).setMask('*').addTo(panel);
 
         new EmptySpace().addTo(root);
 
         Panel buttons = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL)).setLayoutData(Layouts.LINEAR_CENTER).addTo(root);
         btnLogin = new Button("Login", this::logAsUser).addTo(buttons);
         addShortcut(btnLogin, KeyStroke.fromString("<A-l>"));
-        btnSignup = new Button("Sign Up").addTo(buttons);
+        btnSignup = new Button("Sign Up",this::signup ).addTo(buttons);
         addShortcut(btnSignup, KeyStroke.fromString("<A-s>"));
         btnExit = new Button("Exit", this::exit).addTo(buttons);
         addShortcut(btnExit, KeyStroke.fromString("<A-e>"));
@@ -70,6 +72,9 @@ public class LoginView extends BasicWindow {
         if (!errors.isEmpty()) {
             txtMail.takeFocus();
         }
+    }
+    private void signup(){
+        controller.signup();
     }
     private void logAsUser(){
         controller.login(txtMail.getText(), txtPassword.getText());
