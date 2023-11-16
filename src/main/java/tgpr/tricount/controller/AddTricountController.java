@@ -47,6 +47,9 @@ public class AddTricountController extends Controller {
         //Is description long enough ?
         if (description != null && description.length() < 3)
             errorList.add("optional but minimum 3 chars",AddTricountController.Errors.DESCRIPTION);
+        //Is description too long?
+        if(description != null && description.length() > 1023)
+            errorList.add("this description is too long, please reduce it", Errors.DESCRIPTION);
     }
     @Override
     public Window getView() {
