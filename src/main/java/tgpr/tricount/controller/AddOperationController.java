@@ -4,6 +4,7 @@ import com.googlecode.lanterna.gui2.CheckBoxList;
 import com.googlecode.lanterna.gui2.ComboBox;
 import com.googlecode.lanterna.gui2.Window;
 import tgpr.framework.Controller;
+import tgpr.framework.ErrorList;
 import tgpr.tricount.model.*;
 import tgpr.tricount.view.AddOperationView;
 import tgpr.tricount.view.ViewTricountView;
@@ -93,4 +94,5 @@ public class AddOperationController extends Controller {
     public Window getView() {
         return new AddOperationView(this);
     }
+
 }
