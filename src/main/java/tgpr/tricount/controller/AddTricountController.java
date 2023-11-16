@@ -24,18 +24,19 @@ public class AddTricountController extends Controller {
     public String sanitizeSql(String sql){
         return sql.replaceAll("'","\'");
     }
+
+    public static boolean tricountsEndsWithSpace(String title){
+        return title.endsWith(" ");
+    }
     public static boolean tricountExists(String title){
         var listOfAllTricounts = Tricount.getAll();
         for (int i = 0 ; i < listOfAllTricounts.size() ; ++i){
             var newTitle = listOfAllTricounts.get(i).getTitle();
-                newTitle = newTitle.trim();
+            newTitle = newTitle.trim();
             if (newTitle.equalsIgnoreCase(title))
                 return true;
         }
         return false;
-    }
-    public static boolean tricountsEndsWithSpace(String title){
-        return title.endsWith(" ");
     }
     public void titleValidation(String title, ErrorList errorList){
         //Is title defined ?
