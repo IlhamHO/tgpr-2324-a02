@@ -89,7 +89,7 @@ public class AddTricountView extends DialogWindow {
     }
     private void validate(){
         //Variables
-        String title = txtTitle.getText().isEmpty() || txtTitle.getText().isBlank() ? null : txtTitle.getText();
+        String title = txtTitle.getText().isEmpty() ? null : txtTitle.getText();
         String description = txtDescription.getText().isEmpty() || txtDescription.getText().isBlank() ?
                 null : txtDescription.getText();
         var errorList = new ErrorList();
