@@ -51,8 +51,8 @@ public class TemplatesController extends Controller {
         if(askConfirmation("You are about to delete this template. Please confirm.","Delete Template")) {
             template.delete();
             view.close();
+            view.reloadData();
         }
-        view.reloadData();
     }
 
     @Override

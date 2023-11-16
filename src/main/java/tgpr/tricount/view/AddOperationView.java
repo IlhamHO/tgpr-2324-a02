@@ -1,5 +1,7 @@
 package tgpr.tricount.view;
 
+import com.googlecode.lanterna.TerminalPosition;
+import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.gui2.*;
 import com.googlecode.lanterna.gui2.Button;
@@ -12,12 +14,14 @@ import tgpr.framework.ErrorList;
 import tgpr.tricount.controller.AddOperationController;
 import tgpr.tricount.model.Repartition;
 import tgpr.tricount.model.Template;
+import tgpr.tricount.model.TemplateItem;
 import tgpr.tricount.model.User;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.List;
 
 import static java.lang.Double.parseDouble;
@@ -64,7 +68,6 @@ public class AddOperationView extends DialogWindow {
         //Repartition template
         private final Label repartitionLabel = new Label("");
         private final Panel subRepartitionPanel = Panel.horizontalPanel();
-            //Sub panel repartition
             private final ComboBox<Template> templatesComboBox;
             private final Button apply = new Button("Apply");
 
@@ -139,7 +142,7 @@ public class AddOperationView extends DialogWindow {
         subRepartitionPanel.addTo(grid);
         templatesComboBox.addTo(subRepartitionPanel);
 
-        apply.addTo(subRepartitionPanel);
+        apply.addTo(subRepartitionPanel).addListener(button -> applyBtnAction());
         grid.addEmpty().addEmpty();
 
         //Repartition list
@@ -269,7 +272,7 @@ public class AddOperationView extends DialogWindow {
             curOp = curOp.save();
 
         //Repartition saving
-        var curRep = controller.currentRepartitions;
+        var curRep = repartitions;
         for (int i = 0 ; i < curRep.getItemCount() ; ++i){
             Repartition rep = curRep.getItemAt(i);
             rep.setOperationId(curOp.getId());
@@ -283,5 +286,51 @@ public class AddOperationView extends DialogWindow {
     }
     private void saveRepartitionAsTemplate(){
         //Faire redirection
+    }
+    public void fillRepartitionsCheckBoxList(List<Repartition> repartitionss){
+        repartitions = new CheckBoxList<>();
+        List<User> users = new ArrayList<>();
+        List<User> participants = controller.currentTricount.getParticipants();
+        System.out.println(repartitionss);
+        for (int i = 0; i < repartitionss.size() ; ++i){
+            repartitions.addItem(repartitionss.get(i), true);
+            users.add(repartitionss.get(i).getUser());
+        }
+
+        int i = repartitions.getItemCount();
+        for (User participant : participants){
+            if (!users.contains(participant)){
+                Repartition repartition = new Repartition();
+                repartition.setWeight(0);
+                repartition.setUserId(participant.getId());
+                repartition.setOperationId(controller.currentOperation.getId());
+                repartitions.addItem(repartition, false);
+                i++;
+            }
+        }
+    }
+    private void applyBtnAction(){
+        Repartition repartition;
+        Template template = templatesComboBox.getSelectedItem();
+        List<TemplateItem> templateItems = template.getTemplateItems();
+        List<Repartition> repartitionss = new ArrayList<>();
+        for ( TemplateItem templateItem : templateItems){
+            repartition = new Repartition();
+            repartition.setOperationId(controller.currentOperation.getId());
+            repartition.setWeight(templateItem.getWeight());
+            repartition.setUserId(templateItem.getUserId());
+            repartitionss.add(repartition);
+        }
+        System.out.println(repartitions.getPosition() + " - " + repartitions.getGlobalPosition() + " - " + repartitions.getSize());
+
+        TerminalPosition terminalPosition = repartitions.getPosition();
+        TerminalSize size = repartitions.getSize();
+        grid.removeComponent(repartitions);
+        fillRepartitionsCheckBoxList(repartitionss);
+        addKeyboardListener(repartitions,this::weightAjustByKeystroke);
+        repartitions.setPosition(terminalPosition);
+        repartitions.setSize(size);
+        repartitions.addTo(grid);
+        System.out.println(repartitions.getPosition() + " - " + repartitions.getGlobalPosition() + " - " + repartitions.getSize());
     }
 }
