@@ -38,23 +38,24 @@ public class ViewOperationController extends Controller {
     }
 
 
-    public int nbParticipants(Operation operation){
-        List<Repartition> currentRepartitions = operation.getRepartitions();
+    public Double rightAmount(Operation operation, User user){//
+        Repartition repartition;
+        int sumRepatitionWeight;
+        List<User> participants = operation.getTricount().getParticipants();
+        double myExpenses = 0.0;
+        sumRepatitionWeight = 0;
+        for (User participant : participants) {
+            repartition = Repartition.getByKey(operation.getId(),participant.getId());
+            if (repartition == null)
+                continue;
+            sumRepatitionWeight += repartition.getWeight();
+        }
+        repartition = Repartition.getByKey(operation.getId(),user.getId());
+        if (repartition != null) {
+            myExpenses += operation.getAmount() * ((double) repartition.getWeight() / sumRepatitionWeight);
+        }
 
-        int nbParticipants =  0;
-
-        /*for(Operation : operation){
-            ++nbParticipants;
-
-        }*/
-
-        return nbParticipants;
-    }
-
-    public Double rightAmount(Operation operation){
-        double rightAmount= 0.0;
-        rightAmount += operation.getAmount()/ 2 ; // 2 est à titre d'exemple, ce sera nbParticipants(operation);
-        return rightAmount;
+        return myExpenses;
     }
 
     public List<Repartition> getRepartionx(){
