@@ -11,6 +11,7 @@ import tgpr.tricount.view.ViewOperationView;
 import tgpr.tricount.view.ViewTricountView;
 
 
+import java.text.DecimalFormat;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -101,11 +102,15 @@ public class ViewOperationController extends Controller {
             Operation previousOperation = operations.get(currentIndex - 1);
             operation = previousOperation;
             refreshData();
+
         }
     }
     public void refreshData(){
+
+        DecimalFormat df = new DecimalFormat("#0.00 €") ;
         view.labelTitle.setText(operation.getTitle());
-        view.labelAmount.setText(String.valueOf(operation.getAmount()));
+        view.labelAmount.setText(df.format(operation.getAmount()));
+
         view.labelDate.setText(operation.getOperationDate().toString());
         view.labelPaidBy.setText(operation.getInitiator().getFullName());
 
