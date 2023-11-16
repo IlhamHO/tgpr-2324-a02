@@ -103,7 +103,7 @@ public class ViewOperationView extends DialogWindow {
 
     private void editOperation() {
         controller.editOperation();
-        close();
+        //close();
     }
 
     private void upButton() {
