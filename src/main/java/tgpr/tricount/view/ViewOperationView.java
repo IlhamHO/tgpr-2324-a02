@@ -120,7 +120,7 @@ public class ViewOperationView extends DialogWindow {
         tabForWhom.clear();
         var repartitions = controller.getRepartitionx();
         tabForWhom.add(repartitions);
-        System.out.println("Je mets à jour.");
+        //System.out.println("Je mets à jour.");
     }
 
     private void refresh() {
@@ -141,6 +141,8 @@ public class ViewOperationView extends DialogWindow {
 
             labelPaidBy.setText(user.getFullName());
             labelPaidBy.addStyle(SGR.BOLD);
+
+            reloadData();
 
         }
     }
