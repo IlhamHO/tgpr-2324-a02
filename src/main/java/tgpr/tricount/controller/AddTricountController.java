@@ -27,10 +27,15 @@ public class AddTricountController extends Controller {
     public static boolean tricountExists(String title){
         var listOfAllTricounts = Tricount.getAll();
         for (int i = 0 ; i < listOfAllTricounts.size() ; ++i){
-            if (listOfAllTricounts.get(i).getTitle().equalsIgnoreCase(title))
+            var newTitle = listOfAllTricounts.get(i).getTitle();
+                newTitle = newTitle.trim();
+            if (newTitle.equalsIgnoreCase(title))
                 return true;
         }
         return false;
+    }
+    public static boolean tricountsEndsWithSpace(String title){
+        return title.endsWith(" ");
     }
     public void titleValidation(String title, ErrorList errorList){
         //Is title defined ?
@@ -42,6 +47,9 @@ public class AddTricountController extends Controller {
             //If yes, is title unique ?
         else if (tricountExists(title))
             errorList.add("this title is already taken", AddTricountController.Errors.TITLE);
+            //if yes, does it end with a space?
+        else if (tricountsEndsWithSpace(title))
+            errorList.add("title can't end with space", AddTricountController.Errors.TITLE);
     }
     public void descriptionValidation(String description, ErrorList errorList){
         //Is description long enough ?
