@@ -294,8 +294,10 @@ public class AddOperationView extends DialogWindow {
         addKeyboardListener(repartitions, this::weightAjustByKeystroke);
         repartitionsList = repartitions.getCheckedItems();
         template = controller.saveRepartitionAsTemplate(repartitionsList);
-        templatesComboBox.addItem(template) ;
-        templatesComboBox.setSelectedIndex(templatesComboBox.getItemCount()-1);
+        if(template != null) {
+            templatesComboBox.addItem(template);
+            templatesComboBox.setSelectedIndex(templatesComboBox.getItemCount() - 1);
+        }
 
     }
     public void fillRepartitionsCheckBoxList(List<Repartition> repartitionss){

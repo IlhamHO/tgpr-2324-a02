@@ -83,13 +83,15 @@ public class AddOperationController extends Controller {
     }
     public Template saveRepartitionAsTemplate(List<Repartition>repartitions){
         Template template = addTemplate();
-        template = template.save();
-        for(Repartition repartition : repartitions){
-            TemplateItem templateItem = new TemplateItem();
-            templateItem.setTemplateId(template.getId());
-            templateItem.setUserId(repartition.getUserId());
-            templateItem.setWeight(repartition.getWeight());
-            templateItem.save();
+        if(template != null) {
+            template = template.save();
+            for(Repartition repartition : repartitions) {
+                TemplateItem templateItem = new TemplateItem();
+                templateItem.setTemplateId(template.getId());
+                templateItem.setUserId(repartition.getUserId());
+                templateItem.setWeight(repartition.getWeight());
+                templateItem.save();
+            }
         }
         return template;
     }
