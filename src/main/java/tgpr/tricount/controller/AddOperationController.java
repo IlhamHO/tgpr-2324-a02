@@ -31,7 +31,7 @@ public class AddOperationController extends Controller {
     public ComboBox<Template> getTemplatesList(){
         //Templates loading
         ComboBox<Template> combo = new ComboBox<>();
-        var repartitionTemplates = Template.getAll();
+        var repartitionTemplates = currentTricount.getTemplates();
         combo.addItem(Template.DUMMY);
         for (int i = 0 ; i < repartitionTemplates.size() ; ++i){
             combo.addItem(i+1,repartitionTemplates.get(i));

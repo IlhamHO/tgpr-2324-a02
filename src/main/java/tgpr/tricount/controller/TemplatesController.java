@@ -27,11 +27,17 @@ public class TemplatesController extends Controller {
     public List<User> getParticipants(Tricount tricount){
         return tricount.getParticipants();
     }
+
     public Template addTemplate(Tricount tricount) {
+        var templates = tricount.getTemplates();
         var controller = new EditTemplateController(tricount);
         navigateTo(controller);
-        navigateTo(new TemplatesController(tricount));
+        if(templates.isEmpty()){
+            view.close();
+            navigateTo(new TemplatesController(tricount));
+        }
         return controller.getTemplate();
+
     }
     public void editTemplate(Template template){
         navigateTo(new EditTemplateController(template,tricount));
@@ -51,6 +57,8 @@ public class TemplatesController extends Controller {
         if(askConfirmation("You are about to delete this template: \""+template.getTitle() + "\" Please confirm.","Delete Template")) {
             template.delete();
             //view.close();
+
+            tricount.getTemplates().remove(template);
             view.reloadData();
         }
     }

@@ -44,6 +44,7 @@ public class ViewOperationView extends DialogWindow {
         setHints(List.of(Hint.CENTERED, Hint.MODAL));
         setCloseWindowWithEscape(true);
 
+        DecimalFormat df = new DecimalFormat("#0.00 €") ;
 
         //PANEL 1
         Panel root = new Panel();
@@ -69,8 +70,6 @@ public class ViewOperationView extends DialogWindow {
         //TABLEAU DE REPARTITION
         fields.addComponent(new Label("For whom:").addTo(root));
 
-
-        DecimalFormat df = new DecimalFormat("#.00 €");
 
         tabForWhom = new ObjectTable<>(
                 new ColumnSpec<>("Participant", Repartition::getUser),
@@ -103,6 +102,7 @@ public class ViewOperationView extends DialogWindow {
 
     private void editOperation() {
         controller.editOperation();
+        refresh();
         //close();
     }
 
@@ -119,7 +119,7 @@ public class ViewOperationView extends DialogWindow {
         tabForWhom.clear();
         var repartitions = controller.getRepartitionx();
         tabForWhom.add(repartitions);
-        System.out.println("Je mets à jour.");
+        //System.out.println("Je mets à jour.");
     }
 
     private void refresh() {
@@ -140,6 +140,8 @@ public class ViewOperationView extends DialogWindow {
 
             labelPaidBy.setText(user.getFullName());
             labelPaidBy.addStyle(SGR.BOLD);
+
+            reloadData();
 
         }
     }
