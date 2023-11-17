@@ -14,7 +14,9 @@
 
 ### Liste des bugs connus
 
-  * bug 1
+  * view_operation (11) :
+    1. Boutons up&down : la mise à jour de la visibilité des boutons n'est pas immédiate après l'appel de la méthode,
+    il faut appuyer à nouveau dessus pour qu'ils se désactivent comme attendu (selon première ou dernière dépense).
   * bug 2
   * ...
 
