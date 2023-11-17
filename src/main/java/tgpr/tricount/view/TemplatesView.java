@@ -82,6 +82,8 @@ public class TemplatesView extends DialogWindow {
                 displayRepartition(selectedTemplate);
                 templatesTable.refresh();
             });
+            
+
 
 
             // LABEL REPARTITION

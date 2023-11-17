@@ -26,9 +26,9 @@ public class ViewOperationView extends DialogWindow {
     public final Label labelPaidBy;
     private final Button btnEditOperation;
 
-    private final Button btnUp = new Button("Up");
+    public Button btnUp = new Button("Up");
 
-    private final Button btnDown= new Button("Down");
+    public Button btnDown= new Button("Down");
 
     private final Button btnClose = new Button("Close");
 
@@ -74,7 +74,7 @@ public class ViewOperationView extends DialogWindow {
         tabForWhom = new ObjectTable<>(
                 new ColumnSpec<>("Participant", Repartition::getUser),
                 new ColumnSpec<>("Weight", Repartition::getWeight),
-                new ColumnSpec<>(String.format("%10s", "Amount"), m -> String.format("%10s", df.format(controller.rightAmount(operation,m.getUser()))))
+                new ColumnSpec<>(String.format("%10s", "Amount"), m -> String.format("%10s", df.format(controller.rightAmount(m.getOperation(),m.getUser()))))
         );
 
 
@@ -86,6 +86,7 @@ public class ViewOperationView extends DialogWindow {
         var buttons = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL));
 
         btnUp.addTo(buttons).addListener(button -> upButton());
+        btnUp.setEnabled(false);
         btnDown.addTo(buttons).addListener(button -> downButton());
         btnEditOperation = new Button("Edit", this::editOperation).addTo(buttons);
         btnClose.addTo(buttons).addListener(button -> this.close());
@@ -145,7 +146,9 @@ public class ViewOperationView extends DialogWindow {
 
         }
     }
+
     public ObjectTable<Repartition>getTabForWhom(){
         return tabForWhom;
     }
+
 }

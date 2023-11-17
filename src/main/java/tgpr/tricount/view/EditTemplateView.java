@@ -28,7 +28,7 @@ public class EditTemplateView extends DialogWindow {
 
         setHints(List.of(Hint.CENTERED,Hint.FIXED_SIZE));
         setCloseWindowWithEscape(true);
-        setFixedSize(new TerminalSize(30,5));
+        setFixedSize(new TerminalSize(40,6));
 
         Panel root = new Panel();
         setComponent(root);
@@ -37,7 +37,7 @@ public class EditTemplateView extends DialogWindow {
         lblTitle = new Label("Title").addTo(panel);
 
 
-        txtTitle = new TextBox(new TerminalSize(20, 1)).addTo(panel)
+        txtTitle = new TextBox(new TerminalSize(30, 1)).addTo(panel)
                 .setTextChangeListener((txt, byUser) -> validate());
 
 
