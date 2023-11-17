@@ -32,6 +32,13 @@
 	      -...
     3. Dans le même ordre d'idée, un listing récapitulatif des dépenses effectuées par un utilisateur
 
-### Divers
+### Liste des UC de chaque étudiant
+
+  * Hadrien : list_tricounts, change_password, add_tricount, delete_participant, logout
+  * Basma : view_tricount, view_balance, edit_operation
+  * Bruno : signup, login, edit_tricount, add_participant
+  * Ilham : edit_profile, add_operation, view_template, delete_template
+  * Kathline : profile, view_operation, delete_operation
+  * Nelson : apply_template, add_template, edit_template, delete_tricount
 
 ...
