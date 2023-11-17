@@ -76,12 +76,13 @@ public class TemplatesView extends DialogWindow {
             templatesTable.setPreferredSize(new TerminalSize(ViewManager.getTerminalColumns(), 8)).addTo(panelTemplates);
             templatesTable.takeFocus();
 
-            templatesTable.setSelectAction(()-> {
+            templatesTable.addSelectionChangeListener((oldRow, newRow, byUser) -> {
                 var selectedTemplate = templatesTable.getSelected();
                 drawArrow(selectedTemplate);
                 displayRepartition(selectedTemplate);
                 templatesTable.refresh();
             });
+            
 
 
 
