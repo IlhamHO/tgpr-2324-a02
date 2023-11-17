@@ -45,7 +45,9 @@ public class TemplatesController extends Controller {
     public void updateTemplateItems(List<Template> templateList, Template template){
         for(var t: templateList){
             for(var i: t.getTemplateItems()){
-                i.save();
+                if (i != null) {
+                    i.save();
+                }
             }
         }
         var controller = new TemplateItemsController(template);
