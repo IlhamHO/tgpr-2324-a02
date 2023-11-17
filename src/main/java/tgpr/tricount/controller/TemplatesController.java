@@ -56,6 +56,8 @@ public class TemplatesController extends Controller {
     public void deleteTemplate(Template template){
         if(askConfirmation("You are about to delete this template: \""+template.getTitle() + "\" Please confirm.","Delete Template")) {
             template.delete();
+            //view.close();
+
             tricount.getTemplates().remove(template);
             view.reloadData();
         }

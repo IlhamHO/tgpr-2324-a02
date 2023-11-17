@@ -187,13 +187,15 @@ public class AddOperationView extends DialogWindow {
             errors.add("you must define an amount",errorsFields.amount);
             amountError.setVisible(true).setText(errors.getFirstErrorMessage(errorsFields.amount));
         } else {
-            if (txtAmount.getText().isValidDouble()
-                    && parseDouble(txtAmount.getText()) <= 0){
+            if (!txtAmount.getText().isValidDouble()){
+                errors.add("amount must be valid number",errorsFields.amount);
+                amountError.setVisible(true).setText(errors.getFirstErrorMessage(errorsFields.amount));
+            }else if (parseDouble(txtAmount.getText()) <= 0){
                 errors.add("amount must be positive",errorsFields.amount);
                 amountError.setVisible(true).setText(errors.getFirstErrorMessage(errorsFields.amount));
             } else {
                 amountError.setVisible(false);
-                //errors.clear(errorsFields.amount);
+                errors.clear(errorsFields.amount);
             }
         }
 
