@@ -86,7 +86,6 @@ public class ViewOperationView extends DialogWindow {
         var buttons = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL));
 
         btnUp.addTo(buttons).addListener(button -> upButton());
-        btnUp.setEnabled(false);
         btnDown.addTo(buttons).addListener(button -> downButton());
         btnEditOperation = new Button("Edit", this::editOperation).addTo(buttons);
         btnClose.addTo(buttons).addListener(button -> this.close());

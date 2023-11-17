@@ -213,7 +213,7 @@ public class Operation extends Model {
     }
 
     public static List<Operation> getOperationsForTricount(int tricountId) {
-        return queryList(Operation.class, "select * from operations where tricount=:tricountId ORDER BY operation_date DESC",
+        return queryList(Operation.class, "select * from operations where tricount=:tricountId ORDER BY created_at DESC",
                 new Params("tricountId", tricountId));
     }
 

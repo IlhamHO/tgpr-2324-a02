@@ -98,12 +98,11 @@ public class ViewOperationController extends Controller {
         List<Operation> operations = getOperationsForTricount(tricount.getId());
 
         int currentIndex = operations.indexOf(operation);
+        updateButtonVisibility(currentIndex, operations);
 
         if (currentIndex > 0) {
             Operation previousOperation = operations.get(currentIndex - 1);
             operation = previousOperation;
-
-            updateButtonVisibility();
             refreshData();
         }
     }
@@ -112,23 +111,21 @@ public class ViewOperationController extends Controller {
         List<Operation> operations = getOperationsForTricount(tricount.getId());
 
         int currentIndex = operations.indexOf(operation);
+        updateButtonVisibility(currentIndex, operations);
 
         if (currentIndex < operations.size()-1) {
             Operation nextOperation = operations.get(currentIndex + 1);
             operation = nextOperation;
 
-            updateButtonVisibility();
             refreshData();
         }
 
     }
 
-    private void updateButtonVisibility() {
-        List<Operation> operations = getOperationsForTricount(tricount.getId());
-        int currentIndex = operations.indexOf(operation);
+    private void updateButtonVisibility(int currentIndex, List<Operation> operations) {
 
-        //UP
-        if (currentIndex == 0) {
+        //up
+        if (isFirstOperation(currentIndex, operations)) {
             // Si on est sur la première dépense, cacher le bouton "Up"
             view.btnUp.setEnabled(false);
         } else {
@@ -136,15 +133,28 @@ public class ViewOperationController extends Controller {
             view.btnUp.setEnabled(true);
         }
 
-        //DOWN
-        if (currentIndex == operations.size() - 1) {
+        //down
+        if (isLastOperation(currentIndex, operations)) {
             // Si on est sur la dernière dépense, cacher le bouton "Down"
             view.btnDown.setEnabled(false);
         } else {
             // Sinon, afficher le bouton "Down"
             view.btnDown.setEnabled(true);
         }
+
     }
+
+    private boolean isFirstOperation(int index, List<Operation> operations) {
+        // Comparer la date de l'opération actuelle avec la date de la première opération dans la liste
+        return operations.get(index).getCreatedAt().equals(operations.get(0).getCreatedAt());
+    }
+
+    private boolean isLastOperation(int index, List<Operation> operations) {
+        // Comparer la date de l'opération actuelle avec la date de la dernière opération dans la liste
+        return operations.get(index).getCreatedAt().equals(operations.get(operations.size() - 1).getCreatedAt());
+    }
+
+
     public void refreshData(){
 
         DecimalFormat df = new DecimalFormat("#0.00 €") ;
