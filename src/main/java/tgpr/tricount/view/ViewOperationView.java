@@ -74,7 +74,7 @@ public class ViewOperationView extends DialogWindow {
         tabForWhom = new ObjectTable<>(
                 new ColumnSpec<>("Participant", Repartition::getUser),
                 new ColumnSpec<>("Weight", Repartition::getWeight),
-                new ColumnSpec<>(String.format("%10s", "Amount"), m -> String.format("%10s", df.format(controller.rightAmount(operation,m.getUser()))))
+                new ColumnSpec<>(String.format("%10s", "Amount"), m -> String.format("%10s", df.format(controller.rightAmount(m.getOperation(),m.getUser()))))
         );
 
 
