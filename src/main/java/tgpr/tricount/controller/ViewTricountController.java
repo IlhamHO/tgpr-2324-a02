@@ -78,8 +78,8 @@ public class ViewTricountController extends Controller {
 
     public List<Operation> tricountOprations(){
         List<Operation> operations = this.tricount.getOperations();
-        // Tri personnalisé basé sur la dernière colonne (Date)
-        Collections.sort(operations, (op1, op2) -> op2.getOperationDate().compareTo(op1.getOperationDate()));
+        // Tri personnalisé basé sur la dernière colonne (Date avec l'heure)
+        Collections.sort(operations, (op1, op2) -> op2.getCreatedAt().compareTo(op1.getCreatedAt()));
         return operations;
     }
 

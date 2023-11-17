@@ -102,7 +102,7 @@ public class ViewTricountView extends DialogWindow {
 
     private void fillTricount() {
 
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
 
         if (tricount != null) {
             lblTitle.setText(tricount.getTitle());
