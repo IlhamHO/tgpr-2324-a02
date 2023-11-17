@@ -121,7 +121,7 @@ public class EditOperationView extends DialogWindow {
         repartitionsCheckBoxList = new CheckBoxList<>();
         List<User> users = new ArrayList<>();
         List<User> participants = controller.tricount.getParticipants();
-        System.out.println(repartitions);
+        //System.out.println(repartitions);
         for (int i = 0; i < repartitions.size() ; ++i){
             repartitionsCheckBoxList.addItem(repartitions.get(i), true);
             users.add(repartitions.get(i).getUser());
@@ -394,7 +394,7 @@ public class EditOperationView extends DialogWindow {
             repartition.setUserId(templateItem.getUserId());
             repartitions.add(repartition);
         }
-        System.out.println(repartitionsCheckBoxList.getPosition() + " - " + repartitionsCheckBoxList.getGlobalPosition() + " - " + repartitionsCheckBoxList.getSize());
+        //System.out.println(repartitionsCheckBoxList.getPosition() + " - " + repartitionsCheckBoxList.getGlobalPosition() + " - " + repartitionsCheckBoxList.getSize());
 
         TerminalPosition terminalPosition = repartitionsCheckBoxList.getPosition();
         TerminalSize size = repartitionsCheckBoxList.getSize();
@@ -404,7 +404,7 @@ public class EditOperationView extends DialogWindow {
         repartitionsCheckBoxList.setPosition(terminalPosition);
         repartitionsCheckBoxList.setSize(size);
         repartitionsCheckBoxList.addTo(grid);
-        System.out.println(repartitionsCheckBoxList.getPosition() + " - " + repartitionsCheckBoxList.getGlobalPosition() + " - " + repartitionsCheckBoxList.getSize());
+        //System.out.println(repartitionsCheckBoxList.getPosition() + " - " + repartitionsCheckBoxList.getGlobalPosition() + " - " + repartitionsCheckBoxList.getSize());
     }
 
 }

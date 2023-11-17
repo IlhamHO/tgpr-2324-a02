@@ -302,7 +302,7 @@ public class AddOperationView extends DialogWindow {
         repartitions = new CheckBoxList<>();
         List<User> users = new ArrayList<>();
         List<User> participants = controller.currentTricount.getParticipants();
-        System.out.println(repartitionss);
+        //System.out.println(repartitionss);
         for (int i = 0; i < repartitionss.size() ; ++i){
             repartitions.addItem(repartitionss.get(i), true);
             users.add(repartitionss.get(i).getUser());
@@ -332,7 +332,7 @@ public class AddOperationView extends DialogWindow {
             repartition.setUserId(templateItem.getUserId());
             repartitionss.add(repartition);
         }
-        System.out.println(repartitions.getPosition() + " - " + repartitions.getGlobalPosition() + " - " + repartitions.getSize());
+        //System.out.println(repartitions.getPosition() + " - " + repartitions.getGlobalPosition() + " - " + repartitions.getSize());
 
         TerminalPosition terminalPosition = repartitions.getPosition();
         TerminalSize size = repartitions.getSize();
@@ -342,6 +342,6 @@ public class AddOperationView extends DialogWindow {
         repartitions.setPosition(terminalPosition);
         repartitions.setSize(size);
         repartitions.addTo(grid);
-        System.out.println(repartitions.getPosition() + " - " + repartitions.getGlobalPosition() + " - " + repartitions.getSize());
+        //System.out.println(repartitions.getPosition() + " - " + repartitions.getGlobalPosition() + " - " + repartitions.getSize());
     }
 }

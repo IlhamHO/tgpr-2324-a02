@@ -59,26 +59,23 @@ public class AddOperationController extends Controller {
 
     public CheckBoxList<Repartition> generateRepartitions(List<Repartition> repartitions){
         CheckBoxList<Repartition> res = new CheckBoxList<>();
+
         List<User> users = new ArrayList<>();
         List<User> participants = currentTricount.getParticipants();
-        for (int i = 0; i < repartitions.size(); ++i) {
-            res.addItem(repartitions.get(i), true);
-            users.add(repartitions.get(i).getUser());
-        }
 
-        int i = res.getItemCount();
-        for (User participant : participants) {
-            if (!users.contains(participant)) {
+
+        for (int i = 0 ; i < currentUsers.getItemCount() ; ++i) {
                 Repartition repartition = new Repartition();
                 repartition.setWeight(1);
-                repartition.setUserId(participant.getId());
+                repartition.setUserId(currentUsers.getItem(i).getId());
                 repartition.setOperationId(currentOperation.getId());
                 res.addItem(repartition, true);
-                i++;
+
             }
-        }
+
         return res;
     }
+
     public Template addTemplate(){
         var controller = new EditTemplateController(currentTricount);
         navigateTo(controller);
