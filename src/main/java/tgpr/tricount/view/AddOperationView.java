@@ -178,7 +178,7 @@ public class AddOperationView extends DialogWindow {
                 titleError.setVisible(true).setText(errors.getFirstErrorMessage(errorsFields.title));
             } else {
                 titleError.setVisible(false);
-                //errors.clear(errorsFields.title);
+                errors.clear(errorsFields.title);
             }
         }
 
@@ -219,7 +219,7 @@ public class AddOperationView extends DialogWindow {
                 errors.add("date in future",errorsFields.date);
             } else {
                 dateError.setVisible(false);
-                //errors.clear(errorsFields.date);
+                errors.clear(errorsFields.date);
             }
         }
 
@@ -288,6 +288,15 @@ public class AddOperationView extends DialogWindow {
     }
     private void saveRepartitionAsTemplate(){
         //Faire redirection
+        Template template;
+        List<Repartition> repartitionsList;
+        repartitions.takeFocus();
+        addKeyboardListener(repartitions, this::weightAjustByKeystroke);
+        repartitionsList = repartitions.getCheckedItems();
+        template = controller.saveRepartitionAsTemplate(repartitionsList);
+        templatesComboBox.addItem(template) ;
+        templatesComboBox.setSelectedIndex(templatesComboBox.getItemCount()-1);
+
     }
     public void fillRepartitionsCheckBoxList(List<Repartition> repartitionss){
         repartitions = new CheckBoxList<>();
@@ -303,10 +312,10 @@ public class AddOperationView extends DialogWindow {
         for (User participant : participants){
             if (!users.contains(participant)){
                 Repartition repartition = new Repartition();
-                repartition.setWeight(0);
+                repartition.setWeight(1);
                 repartition.setUserId(participant.getId());
                 repartition.setOperationId(controller.currentOperation.getId());
-                repartitions.addItem(repartition, false);
+                repartitions.addItem(repartition, true);
                 i++;
             }
         }
