@@ -138,7 +138,7 @@ public class ViewOperationView extends DialogWindow {
             labelAmount.addStyle(SGR.BOLD);
 
 
-            labelPaidBy.setText(user.getFullName());
+            labelPaidBy.setText(operation.getInitiator().toString());
             labelPaidBy.addStyle(SGR.BOLD);
 
             reloadData();
