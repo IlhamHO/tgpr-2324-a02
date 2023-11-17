@@ -66,6 +66,29 @@ public class EditTemplateController extends Controller {
             return new Error("title required", Template.Fields.Title);
         if(!Pattern.matches("[a-zA-Z !@#$%^&*)(\\s]{3,}",title))
             return new Error("minimum 3 chars",Template.Fields.Title);
+        if(templateAlreadyExists(title))
+            return new Error("this title already exists", Template.Fields.Title);
+        if(templateEndsWithSpace(title))
+            return new Error("Title cant end with space", Template.Fields.Title);
+        if(templateStartsWithSpace(title))
+            return new Error("title cant start with space", Template.Fields.Title);
+
+
         return Error.NOERROR;
+    }
+    public static boolean templateAlreadyExists(String templateName){
+        var listOfAllTemplates = Template.getAll();
+        for(int i = 0; i < listOfAllTemplates.size(); ++i){
+            var existingTemp = listOfAllTemplates.get(i).getTitle();
+            if(templateName.equalsIgnoreCase(existingTemp))
+                return true;
+        }
+        return false;
+    }
+    public static boolean templateEndsWithSpace(String title){
+        return title.endsWith(" ");
+    }
+    public static boolean templateStartsWithSpace(String title){
+        return title.startsWith(" ");
     }
 }
