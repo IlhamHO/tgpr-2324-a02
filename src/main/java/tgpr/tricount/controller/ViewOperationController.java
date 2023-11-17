@@ -92,6 +92,7 @@ public class ViewOperationController extends Controller {
         return view;
     }
 
+
     //BUTTONS
     public void upButton(){
         List<Operation> operations = getOperationsForTricount(tricount.getId());
@@ -101,8 +102,47 @@ public class ViewOperationController extends Controller {
         if (currentIndex > 0) {
             Operation previousOperation = operations.get(currentIndex - 1);
             operation = previousOperation;
-            refreshData();
 
+            updateButtonVisibility();
+            refreshData();
+        }
+    }
+
+    public void downButton(){
+        List<Operation> operations = getOperationsForTricount(tricount.getId());
+
+        int currentIndex = operations.indexOf(operation);
+
+        if (currentIndex < operations.size()-1) {
+            Operation nextOperation = operations.get(currentIndex + 1);
+            operation = nextOperation;
+
+            updateButtonVisibility();
+            refreshData();
+        }
+
+    }
+
+    private void updateButtonVisibility() {
+        List<Operation> operations = getOperationsForTricount(tricount.getId());
+        int currentIndex = operations.indexOf(operation);
+
+        //UP
+        if (currentIndex == 0) {
+            // Si on est sur la première dépense, cacher le bouton "Up"
+            view.btnUp.setEnabled(false);
+        } else {
+            // Sinon, afficher le bouton "Up"
+            view.btnUp.setEnabled(true);
+        }
+
+        //DOWN
+        if (currentIndex == operations.size() - 1) {
+            // Si on est sur la dernière dépense, cacher le bouton "Down"
+            view.btnDown.setEnabled(false);
+        } else {
+            // Sinon, afficher le bouton "Down"
+            view.btnDown.setEnabled(true);
         }
     }
     public void refreshData(){
@@ -120,20 +160,10 @@ public class ViewOperationController extends Controller {
         tabForWhom.add(repartitions);
 
     }
-    public void downButton(){
-        List<Operation> operations = getOperationsForTricount(tricount.getId());
-
-        int currentIndex = operations.indexOf(operation);
-
-        if (currentIndex < operations.size()-1) {
-            Operation nextOperation = operations.get(currentIndex + 1);
-            operation = nextOperation;
-            refreshData();
-        }
-    }
 
     public void editOperation(){
         Controller.navigateTo(new EditOperationController(operation, viewTricountView, listTricountsView));
         viewTricountView.reloadData();
     }
+
 }
