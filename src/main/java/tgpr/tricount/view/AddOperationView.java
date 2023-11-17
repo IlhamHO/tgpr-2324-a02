@@ -312,10 +312,10 @@ public class AddOperationView extends DialogWindow {
         for (User participant : participants){
             if (!users.contains(participant)){
                 Repartition repartition = new Repartition();
-                repartition.setWeight(1);
+                repartition.setWeight(0);
                 repartition.setUserId(participant.getId());
                 repartition.setOperationId(controller.currentOperation.getId());
-                repartitions.addItem(repartition, true);
+                repartitions.addItem(repartition, false);
                 i++;
             }
         }
