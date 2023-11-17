@@ -1,6 +1,7 @@
 package tgpr.tricount.view;
 
 import com.googlecode.lanterna.TerminalSize;
+import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.gui2.*;
 import com.googlecode.lanterna.gui2.dialogs.DialogWindow;
 import tgpr.framework.Controller;
@@ -19,7 +20,9 @@ import java.util.List;
 public class EditTricountView extends DialogWindow {
     private final EditTricountController controller;
     private final TextBox txtTitle = new TextBox();
+    private final Label lblTitleError = new Label("");
     private final TextBox txtDescription = new TextBox("", TextBox.Style.MULTI_LINE);
+    private final Label lblDescriptionError = new Label("");
     private final ActionListBox lstUserInTricount = new ActionListBox();
     private final ComboBox<String> comboBox = new ComboBox<>();
     private final Button btnAdd = new Button("Add");
@@ -44,15 +47,19 @@ public class EditTricountView extends DialogWindow {
         txtTitle.takeFocus();
     }
     private Panel createFieldsPanel() {
-        Panel panel = Panel.gridPanel(2,Margin.of(1),Spacing.of(1)).center();
+        Panel panel = Panel.gridPanel(2, Margin.of(0), Spacing.of(0)).center();
 
         panel.addComponent(new Label("Title:"));
-        txtTitle.addTo(panel).setPreferredSize(new TerminalSize(20,1));
+        txtTitle.addTo(panel).setPreferredSize(new TerminalSize(20, 1));
+        panel.addComponent(new EmptySpace());
+        lblTitleError.addTo(panel).setForegroundColor(TextColor.ANSI.RED);
         txtTitle.setText(controller.titleTricount());
         txtTitle.setTextChangeListener((txt, byUser) -> validate());
 
         panel.addComponent(new Label("Description:"));
-        txtDescription.addTo(panel).setPreferredSize(new TerminalSize(30,3));
+        txtDescription.addTo(panel).setPreferredSize(new TerminalSize(30, 3));
+        panel.addComponent(new EmptySpace());
+        lblDescriptionError.addTo(panel).setForegroundColor(TextColor.ANSI.RED);
         txtDescription.setText(controller.descriptionTricount());
         txtDescription.setTextChangeListener((txt, byUser) -> validate());
 
@@ -104,16 +111,49 @@ public class EditTricountView extends DialogWindow {
         return true;
     }
     private void validate(){
-        btnSave.setEnabled(isFulfilled());
+        String title = controller.titleTricount();
+        String description = txtDescription.getText().trim();
+        boolean checkTitle = true;
+        boolean checkDescrip = true;
+
+        if(txtTitle.getText().compareTo("") == 0) {
+            lblTitleError.setText("Not empty");
+            checkTitle = false;
+            btnSave.setEnabled(false);
+        }
+        else if (controller.tricountExists(txtTitle.getText()) && title.compareTo(txtTitle.getText())!=0){
+            lblTitleError.setText("Already Exist");
+            checkTitle = false;
+            btnSave.setEnabled(false);
+        }
+        if (txtDescription.getText().compareTo("")!=0 && description.length()<3) {
+            lblDescriptionError.setText("3 caracters min");
+            checkDescrip = false;
+            btnSave.setEnabled(false);
+        }
+        else if (description.length()>1024){
+            lblDescriptionError.setText("Description too long");
+            checkDescrip = false;
+            btnSave.setEnabled(false);
+        }
+        if(checkTitle)
+            lblTitleError.setText("");
+        if(checkDescrip){
+            lblDescriptionError.setText("");
+        if(checkDescrip && checkTitle)
+            btnSave.setEnabled(true);
+        }
     }
     private void delete(){
         controller.deleteTricount();
     }
     private void save(){
-        controller.btnsaveTricount(txtTitle.getText(), txtDescription.getText());
 
+        controller.btnsaveTricount(txtTitle.getText(), txtDescription.getText());
         close();
+
     }
+
     private void reloadSubscribers() {
         //Remove ActionList Items
         lstUserInTricount.clearItems();

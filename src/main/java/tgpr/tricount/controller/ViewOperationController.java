@@ -11,6 +11,7 @@ import tgpr.tricount.view.ViewOperationView;
 import tgpr.tricount.view.ViewTricountView;
 
 
+import java.text.DecimalFormat;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -38,23 +39,24 @@ public class ViewOperationController extends Controller {
     }
 
 
-    public int nbParticipants(Operation operation){
-        List<Repartition> currentRepartitions = operation.getRepartitions();
+    public Double rightAmount(Operation operation, User user){//
+        Repartition repartition;
+        int sumRepatitionWeight;
+        List<User> participants = operation.getTricount().getParticipants();
+        double myExpenses = 0.0;
+        sumRepatitionWeight = 0;
+        for (User participant : participants) {
+            repartition = Repartition.getByKey(operation.getId(),participant.getId());
+            if (repartition == null)
+                continue;
+            sumRepatitionWeight += repartition.getWeight();
+        }
+        repartition = Repartition.getByKey(operation.getId(),user.getId());
+        if (repartition != null) {
+            myExpenses += operation.getAmount() * ((double) repartition.getWeight() / sumRepatitionWeight);
+        }
 
-        int nbParticipants =  0;
-
-        /*for(Operation : operation){
-            ++nbParticipants;
-
-        }*/
-
-        return nbParticipants;
-    }
-
-    public Double rightAmount(Operation operation){
-        double rightAmount= 0.0;
-        rightAmount += operation.getAmount()/ 2 ; // 2 est à titre d'exemple, ce sera nbParticipants(operation);
-        return rightAmount;
+        return myExpenses;
     }
 
     public List<Repartition> getRepartionx(){
@@ -100,11 +102,15 @@ public class ViewOperationController extends Controller {
             Operation previousOperation = operations.get(currentIndex - 1);
             operation = previousOperation;
             refreshData();
+
         }
     }
     public void refreshData(){
+
+        DecimalFormat df = new DecimalFormat("#0.00 €") ;
         view.labelTitle.setText(operation.getTitle());
-        view.labelAmount.setText(String.valueOf(operation.getAmount()));
+        view.labelAmount.setText(df.format(operation.getAmount()));
+
         view.labelDate.setText(operation.getOperationDate().toString());
         view.labelPaidBy.setText(operation.getInitiator().getFullName());
 

@@ -28,13 +28,21 @@ public class TemplatesController extends Controller {
         return tricount.getParticipants();
     }
 
+    public Template addTemplate(Tricount tricount) {
+        var templates = tricount.getTemplates();
+        var controller = new EditTemplateController(tricount);
+        navigateTo(controller);
+        if(templates.isEmpty()){
+            view.close();
+            navigateTo(new TemplatesController(tricount));
+        }
+        return controller.getTemplate();
+
+    }
     public void editTemplate(Template template){
         navigateTo(new EditTemplateController(template,tricount));
     }
-    public Template addTemplate(Tricount tricount) {
-        //EN CONSTRUCTION
-       return null;
-    }
+
     public void updateTemplateItems(List<Template> templateList, Template template){
         for(var t: templateList){
             for(var i: t.getTemplateItems()){
@@ -46,11 +54,13 @@ public class TemplatesController extends Controller {
         view.reloadData();
     }
     public void deleteTemplate(Template template){
-        if(askConfirmation("You are about to delete this template. Please confirm.","Delete Template")) {
+        if(askConfirmation("You are about to delete this template: \""+template.getTitle() + "\" Please confirm.","Delete Template")) {
             template.delete();
-            view.close();
+            //view.close();
+
+            tricount.getTemplates().remove(template);
+            view.reloadData();
         }
-        view.reloadData();
     }
 
     @Override

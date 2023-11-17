@@ -4,9 +4,12 @@ import com.googlecode.lanterna.gui2.CheckBoxList;
 import com.googlecode.lanterna.gui2.ComboBox;
 import com.googlecode.lanterna.gui2.Window;
 import tgpr.framework.Controller;
+import tgpr.framework.ErrorList;
 import tgpr.tricount.model.*;
 import tgpr.tricount.view.AddOperationView;
 import tgpr.tricount.view.ViewTricountView;
+
+import java.util.List;
 
 public class AddOperationController extends Controller {
     public final ViewTricountView viewTricountView;
@@ -28,7 +31,7 @@ public class AddOperationController extends Controller {
     public ComboBox<Template> getTemplatesList(){
         //Templates loading
         ComboBox<Template> combo = new ComboBox<>();
-        var repartitionTemplates = Template.getAll();
+        var repartitionTemplates = currentTricount.getTemplates();
         combo.addItem(Template.DUMMY);
         for (int i = 0 ; i < repartitionTemplates.size() ; ++i){
             combo.addItem(i+1,repartitionTemplates.get(i));
@@ -50,6 +53,7 @@ public class AddOperationController extends Controller {
         currentUsers = getParticipantsList();
         currentTemplates = getTemplatesList();
         currentRepartitions = generateRepartitions();
+
     }
 
     public CheckBoxList<Repartition> generateRepartitions(){
@@ -62,7 +66,6 @@ public class AddOperationController extends Controller {
         }
         return res;
     }
-
     public int whereIsCurrentUserInParticipantsListIdx(ComboBox<User> combo){
         var user = Security.getLoggedUser().getId();
 
@@ -73,9 +76,23 @@ public class AddOperationController extends Controller {
         }
         return 0;
     }
-
+    public CheckBoxList<Repartition> btnApplyRepartition (Template template){
+        List<TemplateItem> list = template.getTemplateItems();
+        CheckBoxList<Repartition> res = new CheckBoxList<>();
+        for(TemplateItem ti : list) {
+            Repartition rep = new Repartition();
+            for (int i = 0; i < currentUsers.getItemCount(); ++i) {
+                rep.setUserId(currentUsers.getItem(i).getId());
+                if(ti.getUserId()==currentUsers.getItem(i).getId())
+                    rep.setWeight(ti.getWeight());
+                res.addItem(rep, true);
+            }
+        }
+        return res;
+    }
     @Override
     public Window getView() {
         return new AddOperationView(this);
     }
+
 }

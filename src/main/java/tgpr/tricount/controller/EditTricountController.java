@@ -28,6 +28,7 @@ public class EditTricountController extends Controller {
         }
     }
     public void btnsaveTricount(String titre, String description){
+
         tricount.setTitle(titre);
         tricount.setDescription(description);
         tricount.save();
@@ -85,5 +86,14 @@ public class EditTricountController extends Controller {
     public void getTemplates(Tricount tricount){
         var controller = new TemplatesController(tricount);
         navigateTo(controller);
+    }
+
+    public boolean tricountExists(String title){
+        var listOfAllTricounts = Tricount.getAll();
+        for (int i = 0 ; i < listOfAllTricounts.size() ; ++i){
+            if (listOfAllTricounts.get(i).getTitle().equalsIgnoreCase(title))
+                return true;
+        }
+        return false;
     }
 }

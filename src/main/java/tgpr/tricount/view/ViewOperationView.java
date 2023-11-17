@@ -24,8 +24,6 @@ public class ViewOperationView extends DialogWindow {
     public final Label labelAmount;
     public final Label labelDate;
     public final Label labelPaidBy;
-
-    private final Label labelForWhom;
     private final Button btnEditOperation;
 
     private final Button btnUp = new Button("Up");
@@ -36,7 +34,6 @@ public class ViewOperationView extends DialogWindow {
 
     private final ObjectTable<Repartition> tabForWhom;
 
-    //private final Button btnEditOperation;
 
     public ViewOperationView(ViewOperationController controller, User user, Operation operation) {
         super("View Expense Detail");
@@ -47,6 +44,7 @@ public class ViewOperationView extends DialogWindow {
         setHints(List.of(Hint.CENTERED, Hint.MODAL));
         setCloseWindowWithEscape(true);
 
+        DecimalFormat df = new DecimalFormat("#0.00 €") ;
 
         //PANEL 1
         Panel root = new Panel();
@@ -71,15 +69,14 @@ public class ViewOperationView extends DialogWindow {
 
         //TABLEAU DE REPARTITION
         fields.addComponent(new Label("For whom:").addTo(root));
-        labelForWhom = new Label("").addTo(fields);
 
-        DecimalFormat df = new DecimalFormat("#.00 €");
 
         tabForWhom = new ObjectTable<>(
                 new ColumnSpec<>("Participant", Repartition::getUser),
                 new ColumnSpec<>("Weight", Repartition::getWeight),
-                new ColumnSpec<>(String.format("%10s", "Amount"), m -> String.format("%10s", df.format(controller.rightAmount(operation))))
+                new ColumnSpec<>(String.format("%10s", "Amount"), m -> String.format("%10s", df.format(controller.rightAmount(m.getOperation(),m.getUser()))))
         );
+
 
         fields.addComponent(tabForWhom);
         reloadData();
@@ -105,7 +102,8 @@ public class ViewOperationView extends DialogWindow {
 
     private void editOperation() {
         controller.editOperation();
-        close();
+        refresh();
+        //close();
     }
 
     private void upButton() {
@@ -121,13 +119,13 @@ public class ViewOperationView extends DialogWindow {
         tabForWhom.clear();
         var repartitions = controller.getRepartitionx();
         tabForWhom.add(repartitions);
-        System.out.println("je met à jour.");
+        //System.out.println("Je mets à jour.");
     }
 
     private void refresh() {
         if (user != null) {
 
-            DecimalFormat df = new DecimalFormat("#.00 €") ;
+            DecimalFormat df = new DecimalFormat("#0.00 €") ;
 
             labelTitle.setText(operation.getTitle());
             labelTitle.addStyle(SGR.BOLD);
@@ -142,6 +140,8 @@ public class ViewOperationView extends DialogWindow {
 
             labelPaidBy.setText(user.getFullName());
             labelPaidBy.addStyle(SGR.BOLD);
+
+            reloadData();
 
         }
     }

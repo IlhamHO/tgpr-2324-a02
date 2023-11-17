@@ -108,6 +108,7 @@ public class ViewTricountView extends DialogWindow {
             lblTitle.setText(tricount.getTitle());
             if (tricount.getDescription() != null && !tricount.getDescription().isEmpty()) {
                 lblDescription.setText(tricount.getDescription());
+                lblDescription.removeStyle(SGR.ITALIC);
             } else {
                 lblDescription.setText("No description");
                 lblDescription.addStyle(SGR.ITALIC);
@@ -134,7 +135,7 @@ private void fillBalance(){
     if (d < 0) {
         lblMyBalance.setForegroundColor(TextColor.ANSI.RED);
     } else {
-        lblMyBalance.setForegroundColor(TextColor.ANSI.BLACK);
+        lblMyBalance.setForegroundColor(TextColor.ANSI.GREEN );
     }
     d = controller.myExpenses();
     lblMyExpenses.setText(df.format(d));

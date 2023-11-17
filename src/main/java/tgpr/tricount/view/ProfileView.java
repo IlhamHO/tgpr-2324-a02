@@ -30,33 +30,47 @@ public class ProfileView extends DialogWindow {
         setHints(List.of(Hint.CENTERED));
         setCloseWindowWithEscape(true);
 
-        //PANEL 1
+        //PANEL
         Panel root = new Panel();
         setComponent(root);
-        Panel fields = new Panel().setLayoutManager(new GridLayout(2).setTopMarginSize(1)).addTo(root);
+
+        new EmptySpace().addTo(root);
 
 
-        fields.addComponent(new Label("Hey ").addTo(root));
-        labelFullName = new Label("").addTo(fields);
+        Panel p2 = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL)).addTo(root);
+
+        p2.addComponent(new Label("Hey ").setLayoutData(LinearLayout.createLayoutData(LinearLayout.Alignment.Fill)).addTo(p2));
+        labelFullName = new Label("").addTo(p2);
+        p2.addComponent(new Label("!").addTo(p2));
 
 
         new EmptySpace().addTo(root);
 
-        fields.addComponent(new Label("I know your email adress is  ").addTo(root));
-        labelEmail= new Label("").addTo(fields);
+        Panel p3 = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL)).addTo(root);
+
+        p3.addComponent(new Label("I know your email adress is  ").addTo(p3));
+        labelEmail= new Label("").addTo(p3);
+        p3.addComponent(new Label(".").addTo(p3));
 
 
         new EmptySpace().addTo(root);
 
-        fields.addComponent(new Label("What can I do for you ?").addTo(root));
+        Panel p4 = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL)).addTo(root);
+
+        p4.addComponent(new Label("What can I do for you ?").addTo(p4));
+
+        new EmptySpace().addTo(root);
+
+
 
         //BUTTONS
 
         var buttons = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL));
-        //bouton pour editer le profil, attente du merge de editProfil
+
+        //bouton pour editer le profil
         new Button("Edit profile", this::editProfile).addTo(buttons);
 
-        //bouton pour changer le mdp à compléter
+        //bouton pour changer le mdp
         new Button("Change password", this::changePassword).addTo(buttons);
 
         //bouton close (fonctionne)
@@ -66,6 +80,8 @@ public class ProfileView extends DialogWindow {
 
         refresh();
     }
+
+
     private void closeWindow(){
         controller.listTricountsView.followsTxtBoxFilter();
         controller.listTricountsView.setTitle(controller.listTricountsView.getTitleMailAndRole());

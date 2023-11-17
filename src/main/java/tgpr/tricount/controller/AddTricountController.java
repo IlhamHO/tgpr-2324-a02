@@ -24,10 +24,19 @@ public class AddTricountController extends Controller {
     public String sanitizeSql(String sql){
         return sql.replaceAll("'","\'");
     }
+
+    public static boolean tricountsEndsWithSpace(String title){
+        return title.endsWith(" ");
+    }
+    public static boolean tricountStartsWithSpace(String title){
+        return title.startsWith(" ");
+    }
     public static boolean tricountExists(String title){
         var listOfAllTricounts = Tricount.getAll();
         for (int i = 0 ; i < listOfAllTricounts.size() ; ++i){
-            if (listOfAllTricounts.get(i).getTitle().equals(title))
+            var newTitle = listOfAllTricounts.get(i).getTitle();
+            newTitle = newTitle.trim();
+            if (newTitle.equalsIgnoreCase(title))
                 return true;
         }
         return false;
@@ -36,17 +45,26 @@ public class AddTricountController extends Controller {
         //Is title defined ?
         if (title == null)
             errorList.add("You must define a title",AddTricountController.Errors.TITLE);
-            //If yes, is title long enough ?
+        //If yes, does it start with space?
+        else if (tricountStartsWithSpace(title))
+            errorList.add("title cant start with space", AddTricountController.Errors.TITLE);
+        //If not, is title long enough ?
         else if (title.length() < 3)
             errorList.add("minimum 3 chars", AddTricountController.Errors.TITLE);
-            //If yes, is title unique ?
+        //If yes, is title unique ?
         else if (tricountExists(title))
             errorList.add("this title is already taken", AddTricountController.Errors.TITLE);
+        //If yes, does it end with space?
+        else if (tricountsEndsWithSpace(title))
+            errorList.add("title can't end with space", AddTricountController.Errors.TITLE);
     }
     public void descriptionValidation(String description, ErrorList errorList){
         //Is description long enough ?
         if (description != null && description.length() < 3)
             errorList.add("optional but minimum 3 chars",AddTricountController.Errors.DESCRIPTION);
+        //Is description too long?
+        if(description != null && description.length() > 1023)
+            errorList.add("this description is too long, please reduce it", Errors.DESCRIPTION);
     }
     @Override
     public Window getView() {
