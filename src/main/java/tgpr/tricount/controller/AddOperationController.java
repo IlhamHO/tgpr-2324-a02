@@ -9,6 +9,7 @@ import tgpr.tricount.model.*;
 import tgpr.tricount.view.AddOperationView;
 import tgpr.tricount.view.ViewTricountView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class AddOperationController extends Controller {
@@ -52,20 +53,50 @@ public class AddOperationController extends Controller {
         //Context Variables Initialization
         currentUsers = getParticipantsList();
         currentTemplates = getTemplatesList();
-        currentRepartitions = generateRepartitions();
+        currentRepartitions = generateRepartitions(Repartition.getTriUserByKey(currentTricount.getId(),Security.getLoggedUserId()));
 
     }
 
-    public CheckBoxList<Repartition> generateRepartitions(){
+    public CheckBoxList<Repartition> generateRepartitions(List<Repartition> repartitions){
         CheckBoxList<Repartition> res = new CheckBoxList<>();
-        for (int i = 0 ; i < currentUsers.getItemCount() ; ++i){
-            Repartition rep = new Repartition();
-            rep.setUserId(currentUsers.getItem(i).getId());
-            rep.setWeight(1);
-            res.addItem(rep,true);
+        List<User> users = new ArrayList<>();
+        List<User> participants = currentTricount.getParticipants();
+        for (int i = 0; i < repartitions.size(); ++i) {
+            res.addItem(repartitions.get(i), true);
+            users.add(repartitions.get(i).getUser());
+        }
+
+        int i = res.getItemCount();
+        for (User participant : participants) {
+            if (!users.contains(participant)) {
+                Repartition repartition = new Repartition();
+                repartition.setWeight(1);
+                repartition.setUserId(participant.getId());
+                repartition.setOperationId(currentOperation.getId());
+                res.addItem(repartition, true);
+                i++;
+            }
         }
         return res;
     }
+    public Template addTemplate(){
+        var controller = new EditTemplateController(currentTricount);
+        navigateTo(controller);
+        return controller.getTemplate();
+    }
+    public Template saveRepartitionAsTemplate(List<Repartition>repartitions){
+        Template template = addTemplate();
+        template = template.save();
+        for(Repartition repartition : repartitions){
+            TemplateItem templateItem = new TemplateItem();
+            templateItem.setTemplateId(template.getId());
+            templateItem.setUserId(repartition.getUserId());
+            templateItem.setWeight(repartition.getWeight());
+            templateItem.save();
+        }
+        return template;
+    }
+
     public int whereIsCurrentUserInParticipantsListIdx(ComboBox<User> combo){
         var user = Security.getLoggedUser().getId();
 
