@@ -15,6 +15,7 @@ import tgpr.tricount.model.Tricount;
 
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
@@ -102,7 +103,7 @@ public class ViewTricountView extends DialogWindow {
 
     private void fillTricount() {
 
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 
         if (tricount != null) {
             lblTitle.setText(tricount.getTitle());
@@ -144,6 +145,7 @@ private void fillBalance(){
         DecimalFormat df = new DecimalFormat("#0.00 €");
         df.setRoundingMode(RoundingMode.HALF_DOWN);
 
+
         lblNoOperationYet = new Label("  No operation yet!").setForegroundColor(TextColor.ANSI.RED);
         lblNoOperationYet.addTo(root);
 
@@ -153,7 +155,7 @@ private void fillBalance(){
                 new ColumnSpec<>("Operation               ", Operation::getTitle),
                 new ColumnSpec<>(String.format("%10s", "Amount"), m -> String.format("%10s", df.format(m.getAmount()))),
                 new ColumnSpec<>("Paid by    ", Operation::getInitiator),
-                new ColumnSpec<Operation>("Date", m -> m.getOperationDate().toString())
+                new ColumnSpec<Operation>("Date", m -> formatDate(m.getOperationDate()))
         );
 
         tabOperation.setSelectAction(() -> {
@@ -164,6 +166,11 @@ private void fillBalance(){
         });
         root.addComponent(2, tabOperation);
         tabOperation.setPreferredSize(new TerminalSize(ViewManager.getTerminalColumns(), 20));
+
+    }
+    private String formatDate(LocalDate date) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        return date.format(formatter);
     }
 
     private void fillOperationsView() {
