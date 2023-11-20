@@ -174,7 +174,7 @@ public class EditOperationView extends DialogWindow {
         return true;
     }
 
-    
+
     //construction de l'interface d'affichage du formulaire
     private void createForm(){
         setHints(List.of(Hint.CENTERED, Hint.MODAL));
