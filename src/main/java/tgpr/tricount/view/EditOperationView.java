@@ -273,7 +273,7 @@ public class EditOperationView extends DialogWindow {
         var errors = new ErrorList();
 
         //Title
-        if (txtTitle.getText().isEmpty() || txtTitle.getText().length() < 3) {
+        if (txtTitle.getText().isEmpty() || txtTitle.getText().length() < 3|| txtTitle.getText().isBlank()) {
             titleError.setVisible(true);
             errors.add("wrong title", errorsFields.title);
         } else {
