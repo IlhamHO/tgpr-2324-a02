@@ -109,11 +109,11 @@ public class ListTricountsView extends BasicWindow {
         Panel paginationLine = Panel.horizontalPanel();
 
         //LEFT PART : CREATE NEW TRICOUT
-        Panel paginationLineLeft = new Panel().addTo(paginationLine).sizeTo(60);
+        Panel paginationLineLeft = new Panel().addTo(paginationLine).sizeTo(48);
         btnCreateTricount.addTo(paginationLineLeft);
 
         //RIGHT PART : PAGINATION
-        paginator.addTo(paginationLine).sizeTo(40);
+        paginator.addTo(paginationLine).sizeTo(48);
 
         return paginationLine;
     }
