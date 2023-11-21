@@ -1,6 +1,7 @@
 package tgpr.tricount.view;
 
 import com.googlecode.lanterna.SGR;
+import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.gui2.*;
 import com.googlecode.lanterna.gui2.menu.Menu;
@@ -31,7 +32,8 @@ public class ListTricountsView extends BasicWindow {
 
     //GRAPHICAL ELEMENTS
         //ROOT PANEL
-        private Panel root = Panel.verticalPanel(1);
+        private Panel root = Panel.verticalPanel(0)
+            .setPreferredSize(new TerminalSize(98,32));
 
         //MENU
         private final Menu menuFile = new Menu("File");
@@ -57,12 +59,13 @@ public class ListTricountsView extends BasicWindow {
 
         //Fenêtre principale
         setTitle(getTitleMailAndRole());
-        setHints(List.of(Hint.EXPANDED));
+        setHints(List.of(Hint.CENTERED));
 
         setComponent(root);
 
             //Menu
             createMenu().addTo(root);
+            root.addEmpty();
 
             //Ligne avec filtre
             createSearchLine().addTo(root);
@@ -106,11 +109,11 @@ public class ListTricountsView extends BasicWindow {
         Panel paginationLine = Panel.horizontalPanel();
 
         //LEFT PART : CREATE NEW TRICOUT
-        Panel paginationLineLeft = new Panel().addTo(paginationLine).sizeTo(70);
+        Panel paginationLineLeft = new Panel().addTo(paginationLine).sizeTo(60);
         btnCreateTricount.addTo(paginationLineLeft);
 
         //RIGHT PART : PAGINATION
-        paginator.addTo(paginationLine).sizeTo(100);
+        paginator.addTo(paginationLine).sizeTo(40);
 
         return paginationLine;
     }
@@ -119,9 +122,6 @@ public class ListTricountsView extends BasicWindow {
     }
     private void createTricount(){
         navigateTo(new AddTricountController(this));
-    }
-    private void editTricount(){
-        Controller.navigateTo(new EditTricountController(Tricount.getByKey(4), User.getByKey(2)));
     }
     public void followsTxtBoxFilter(){
         //RUN QUERY
@@ -150,7 +150,7 @@ public class ListTricountsView extends BasicWindow {
         for (int i = paginator.getStart(); i < paginator.getStart() + paginator.getPageSize(); ++i) {
 
             //TRICOUNT CONTAINER
-            Panel tricount = Panel.verticalPanel().sizeTo(33, 5);
+            Panel tricount = Panel.verticalPanel().sizeTo(30, 5);
             Border border = tricount.withBorder(Borders.singleLine());
 
 
