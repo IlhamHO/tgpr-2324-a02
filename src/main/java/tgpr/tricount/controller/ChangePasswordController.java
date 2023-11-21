@@ -3,13 +3,10 @@ package tgpr.tricount.controller;
 import com.googlecode.lanterna.gui2.Window;
 import tgpr.framework.Controller;
 import tgpr.framework.ErrorList;
-import tgpr.framework.Model;
 import tgpr.framework.Tools;
 import tgpr.tricount.model.Security;
 import tgpr.tricount.model.User;
 import tgpr.tricount.view.ChangePasswordView;
-
-import java.util.Objects;
 
 public class ChangePasswordController extends Controller{
     public enum Fields{ OldPassword, Password, PasswordConfirm}
@@ -73,9 +70,14 @@ public class ChangePasswordController extends Controller{
                 if (containsOneDigit(pwd)){
                     //Contais a special character ?
                     if (containsSpecialChar(pwd)){
-                        //Different from actual password ?
-                        if (pwdHash.equals(userPwdHash))
-                            errors.add("must be different", errorField);
+                        //Contains an upper letter ?
+                        if (containsCapitalLetter(pwd)){
+                            //Different from actual password ?
+                            if (pwdHash.equals(userPwdHash))
+                                errors.add("must be different", errorField);
+                        } else {
+                            errors.add("missing capital letter", errorField);
+                        }
                     } else {
                         errors.add("missing a special char", errorField);
                     }
@@ -109,6 +111,18 @@ public class ChangePasswordController extends Controller{
                 return true;
             }
 
+        }
+        return false;
+    }
+    private boolean containsCapitalLetter(String txt){
+        for (int i = 0 ; i < txt.length() ; ++i){
+
+            int c = txt.charAt(i);
+            int A = 'A';
+            int Z = 'Z';
+
+            if (c >= A && c <= Z)
+                return true;
         }
         return false;
     }
