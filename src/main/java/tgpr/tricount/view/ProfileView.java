@@ -19,6 +19,8 @@ public class ProfileView extends DialogWindow {
     private final Label labelFullName;
     private final Label labelEmail;
 
+    private final Button btnClose = new Button("Close");
+
     public ProfileView(ProfileController controller, User user) {
         super("View Profile");
         this.controller = controller;
@@ -74,8 +76,8 @@ public class ProfileView extends DialogWindow {
         //bouton pour changer le mdp
         new Button("Change password", this::changePassword).addTo(buttons);
 
-        //bouton close (fonctionne)
-        new Button("Close", this::closeWindow).addTo(buttons);
+        //bouton close
+        btnClose.addTo(buttons).addListener(button -> this.close());
 
         root.addComponent(buttons, LinearLayout.createLayoutData(LinearLayout.Alignment.Center));
 
@@ -83,11 +85,6 @@ public class ProfileView extends DialogWindow {
     }
 
 
-    private void closeWindow(){
-        controller.listTricountsView.followsTxtBoxFilter();
-        controller.listTricountsView.setTitle(controller.listTricountsView.getTitleMailAndRole());
-        close();
-    }
     private void editProfile(){
         Controller.navigateTo(new SignupController(SignupController.Enum.EDIT_PROFILE,this));
     }
@@ -101,7 +98,6 @@ public class ProfileView extends DialogWindow {
 
             labelEmail.setText(user.getMail());
             labelEmail.setForegroundColor(TextColor.ANSI.BLUE).addStyle(SGR.BOLD);
-
         }
     }
 }
