@@ -242,20 +242,20 @@ public class AddOperationView extends DialogWindow {
         Character key = keyStroke.getCharacter();
         KeyType type = keyStroke.getKeyType();
 
-        if (key == null){
+       // if (key == null){
             var selected = controller.currentRepartitions.getSelectedItem();
             var idxSelected = repartitions.getSelectedIndex();
 
-            if (type == KeyType.ArrowLeft && selected.getWeight() > 0){
+            if ((type == KeyType.ArrowLeft || key == Character.valueOf('-')) && selected.getWeight() > 0){
                 selected.setWeight(selected.getWeight()-1);
                 if (selected.getWeight()==0)
                     repartitions.setChecked(selected,false);
-            } else if (type == KeyType.ArrowRight) {
+            } else if (type == KeyType.ArrowRight || key == Character.valueOf('+')) {
                 if (selected.getWeight()==0)
                     repartitions.setChecked(selected, true);
                 selected.setWeight(selected.getWeight()+1);
             }
-        }
+       // }
 
         validate();
         return true;
