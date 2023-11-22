@@ -60,7 +60,7 @@ public class ViewOperationView extends DialogWindow {
         labelAmount = new Label("").addTo(fields);
 
         fields.addComponent(new Label("Date:").addTo(root));
-        //labelDate = new Label("").addTo(fields);
+        labelDate = new Label("").addTo(fields);
 
         fields.addComponent(new Label("Paid by:").addTo(root));
         labelPaidBy = new Label("").addTo(fields);
