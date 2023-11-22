@@ -22,6 +22,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import static java.lang.Double.parseDouble;
@@ -292,7 +293,7 @@ public class AddOperationView extends DialogWindow {
         List<Repartition> repartitionsList;
         repartitions.takeFocus();
         addKeyboardListener(repartitions, this::weightAjustByKeystroke);
-        repartitionsList = repartitions.getCheckedItems();
+        repartitionsList = repartitions.getItems();
         template = controller.saveRepartitionAsTemplate(repartitionsList);
         if(template != null) {
             templatesComboBox.addItem(template);
