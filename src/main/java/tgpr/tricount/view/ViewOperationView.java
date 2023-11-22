@@ -11,6 +11,7 @@ import tgpr.tricount.model.Repartition;
 import tgpr.tricount.model.User;
 
 import java.text.DecimalFormat;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class ViewOperationView extends DialogWindow {
@@ -130,7 +131,7 @@ public class ViewOperationView extends DialogWindow {
             labelTitle.setText(operation.getTitle());
             labelTitle.addStyle(SGR.BOLD);
 
-            labelDate.setText(operation.getOperationDate().toString());
+            labelDate.setText(operation.getOperationDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")).toString());;
             labelDate.addStyle(SGR.BOLD);
 
             double operationAmount = operation.getAmount();
