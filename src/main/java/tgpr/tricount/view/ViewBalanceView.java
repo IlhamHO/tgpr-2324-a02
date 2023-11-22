@@ -45,10 +45,15 @@ public class ViewBalanceView extends DialogWindow {
         List<Balance> balances = this.controller.balances();
         // adapter la hauteur de la dialogbox au nombre des participants
         setFixedSize(new TerminalSize(4+(maxLength*2), 3 + balances.size()));
-
+        double maxBalance = 0.0;
+        for(Balance balance : balances){
+            if(maxBalance<balance.value()){
+                maxBalance=balance.value();
+            }
+        }
         for (Balance balance : balances) {
             participantFullName = balance.getParticipant().getFullName();
-            balancePourcentage = balance.pourcentage();
+            balancePourcentage = balance.value()/maxBalance;
             balanceText = df.format(balance.value());
 
             if (Objects.equals(loggedUser.getFullName(), participantFullName)) {

@@ -31,12 +31,16 @@ public class AddTricountController extends Controller {
     public static boolean tricountStartsWithSpace(String title){
         return title.startsWith(" ");
     }
-    public static boolean tricountExists(String title){
+    public static boolean tricountExistsWithSameCreator(String title){
         var listOfAllTricounts = Tricount.getAll();
         for (int i = 0 ; i < listOfAllTricounts.size() ; ++i){
-            var existingTitle = listOfAllTricounts.get(i).getTitle();
-            existingTitle = existingTitle.trim();
-            if (existingTitle.equalsIgnoreCase(title))
+
+            var existingTricount = listOfAllTricounts.get(i);
+            var existingTricountTitle = existingTricount.getTitle().trim();
+            var existingTricountCreator = existingTricount.getCreator();
+            var currentUser = Security.getLoggedUser();
+
+            if (existingTricountTitle.equalsIgnoreCase(title) && existingTricountCreator.equals(currentUser) )
                 return true;
         }
         return false;
@@ -52,7 +56,7 @@ public class AddTricountController extends Controller {
         else if (title.length() < 3)
             errorList.add("minimum 3 chars", AddTricountController.Errors.TITLE);
         //If yes, is title unique ?
-        else if (tricountExists(title))
+        else if (tricountExistsWithSameCreator(title))
             errorList.add("this title is already taken", AddTricountController.Errors.TITLE);
         //If yes, does it end with space?
         else if (tricountsEndsWithSpace(title))

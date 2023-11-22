@@ -144,24 +144,37 @@ public class EditOperationView extends DialogWindow {
         Character key = keyStroke.getCharacter();
         KeyType type = keyStroke.getKeyType();
 
-        if (key == null){
-            var selected = repartitionsCheckBoxList.getSelectedItem();
-            var idxSelected = repartitionsCheckBoxList.getSelectedIndex();
 
-            if (type == KeyType.ArrowLeft && selected.getWeight() > 0){
-                selected.setWeight(selected.getWeight()-1);
-                if (selected.getWeight()==0)
-                    repartitionsCheckBoxList.setChecked(selected,false);
+    if (key == null) {
+            var selected = repartitionsCheckBoxList.getSelectedItem();
+
+            if (type == KeyType.ArrowLeft && selected.getWeight() > 0) {
+                selected.setWeight(selected.getWeight() - 1);
+                if (selected.getWeight() == 0)
+                    repartitionsCheckBoxList.setChecked(selected, false);
             } else if (type == KeyType.ArrowRight) {
-                if (selected.getWeight()==0)
+                if (selected.getWeight() == 0)
                     repartitionsCheckBoxList.setChecked(selected, true);
-                selected.setWeight(selected.getWeight()+1);
+                selected.setWeight(selected.getWeight() + 1);
+            }
+        } else if (key == '+' || key == '-') {
+            var selected = repartitionsCheckBoxList.getSelectedItem();
+            int currentWeight = selected.getWeight();
+            int newWeight = (key == '+') ? currentWeight + 1 : Math.max(0, currentWeight - 1);
+            selected.setWeight(newWeight);
+
+            if (newWeight == 0) {
+                repartitionsCheckBoxList.setChecked(selected, false);
+            } else {
+                repartitionsCheckBoxList.setChecked(selected, true);
             }
         }
 
         validateForm();
         return true;
     }
+
+
     //construction de l'interface d'affichage du formulaire
     private void createForm(){
         setHints(List.of(Hint.CENTERED, Hint.MODAL));
@@ -260,7 +273,7 @@ public class EditOperationView extends DialogWindow {
         var errors = new ErrorList();
 
         //Title
-        if (txtTitle.getText().isEmpty() || txtTitle.getText().length() < 3) {
+        if (txtTitle.getText().isEmpty() || txtTitle.getText().length() < 3|| txtTitle.getText().isBlank()) {
             titleError.setVisible(true);
             errors.add("wrong title", errorsFields.title);
         } else {
