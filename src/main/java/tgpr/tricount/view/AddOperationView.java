@@ -188,15 +188,20 @@ public class AddOperationView extends DialogWindow {
             errors.add("you must define an amount",errorsFields.amount);
             amountError.setVisible(true).setText(errors.getFirstErrorMessage(errorsFields.amount));
         } else {
-            if (!txtAmount.getText().isValidDouble()){
-                errors.add("amount must be valid number",errorsFields.amount);
+            try {
+                // Utilisez la virgule en tant que séparateur décimal
+                double amount = Double.parseDouble(txtAmount.getText().replace(',', '.'));
+
+                if (amount <= 0) {
+                    errors.add("amount must be positive", errorsFields.amount);
+                    amountError.setVisible(true).setText(errors.getFirstErrorMessage(errorsFields.amount));
+                } else {
+                    amountError.setVisible(false);
+                    errors.clear(errorsFields.amount);
+                }
+            } catch (NumberFormatException e) {
+                errors.add("amount must be a valid number", errorsFields.amount);
                 amountError.setVisible(true).setText(errors.getFirstErrorMessage(errorsFields.amount));
-            }else if (parseDouble(txtAmount.getText()) <= 0){
-                errors.add("amount must be positive",errorsFields.amount);
-                amountError.setVisible(true).setText(errors.getFirstErrorMessage(errorsFields.amount));
-            } else {
-                amountError.setVisible(false);
-                errors.clear(errorsFields.amount);
             }
         }
 
@@ -266,7 +271,8 @@ public class AddOperationView extends DialogWindow {
 
             //Add user data to operation
             curOp.setTitle(txtTitle.getText());
-            curOp.setAmount(parseDouble(txtAmount.getText()));
+            double amount = Double.parseDouble(txtAmount.getText().replace(',', '.'));
+            curOp.setAmount(amount);
             curOp.setOperationDate((LocalDate.parse(txtDate.getText(),DateTimeFormatter.ofPattern("dd-MM-yyyy"))));
             curOp.setCreatedAt(LocalDateTime.now());
             curOp.setInitiatorId(paidByUsers.getSelectedItem().getId());
