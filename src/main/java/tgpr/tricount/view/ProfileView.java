@@ -39,18 +39,19 @@ public class ProfileView extends DialogWindow {
 
         Panel p2 = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL)).addTo(root);
 
-        p2.addComponent(new Label("Hey ").setLayoutData(LinearLayout.createLayoutData(LinearLayout.Alignment.Fill)).addTo(p2));
+        p2.addComponent(new Label("Hey").setLayoutData(LinearLayout.createLayoutData(LinearLayout.Alignment.Fill)));
         labelFullName = new Label("").addTo(p2);
-        p2.addComponent(new Label("!").addTo(p2));
+        p2.addComponent(new Label("!"));
 
 
         new EmptySpace().addTo(root);
 
         Panel p3 = new Panel().setLayoutManager(new LinearLayout(Direction.HORIZONTAL)).addTo(root);
 
-        p3.addComponent(new Label("I know your email adress is  ").addTo(p3));
-        labelEmail= new Label("").addTo(p3);
-        p3.addComponent(new Label(".").addTo(p3));
+
+        p3.addComponent(new Label("I know your email adress is"));
+        labelEmail = new Label("").addTo(p3);
+        new Label(".").addTo(p3);
 
 
         new EmptySpace().addTo(root);
