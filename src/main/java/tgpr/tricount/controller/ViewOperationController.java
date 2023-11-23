@@ -12,8 +12,10 @@ import tgpr.tricount.view.ViewTricountView;
 
 
 import java.text.DecimalFormat;
+import java.util.Comparator;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Collections;
 
 import static tgpr.tricount.model.Operation.getOperationsForTricount;
 
@@ -73,6 +75,9 @@ public class ViewOperationController extends Controller {
                 filteredRepartitions.add(repartition);
             }
         }
+
+        //Tri par ordre alphabétique
+        Collections.sort(filteredRepartitions, Comparator.comparing(r -> r.getUser().toString()));
 
         return filteredRepartitions;
 
