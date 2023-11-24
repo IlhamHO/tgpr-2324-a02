@@ -125,9 +125,11 @@ public class TemplatesView extends DialogWindow {
 
         btnSave = new Button("Save", () -> {
             if(!templates.isEmpty() && templatesTable.getSelected() != null) {
+                int selectedTemplateRow = templatesTable.getSelectedRow();
                 controller.updateTemplateItems(controller.templatesListByTricount(),templatesTable.getSelected());
                 lblRepartition.setText("Repartition");
                 lblRepartition.addTo(root);
+                templatesTable.setSelectedRow(selectedTemplateRow);
             }
         }).addTo(panelButtons);
 
