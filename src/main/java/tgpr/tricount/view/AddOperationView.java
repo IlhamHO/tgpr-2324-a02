@@ -277,9 +277,12 @@ public class AddOperationView extends DialogWindow {
             curOp.save();
 
             //Repartition saving
-            List<Repartition> repartitionList = repartitions.getItems();
-            for(Repartition repartition : repartitionList){
-                repartition.save();
+            var curRep = repartitions.getCheckedItems();
+            curOp.save();
+            for (int i = 0 ; i < curRep.size() ; ++i){
+                Repartition rep = curRep.get(i);
+                rep.setOperationId(curOp.getId());
+                rep.save();
             }
 
         controller.viewTricountView.reloadData();
@@ -305,7 +308,7 @@ public class AddOperationView extends DialogWindow {
         List<User> participants = controller.currentTricount.getParticipants();
 
         for (int i = 0; i < repartitionss.size() ; ++i){
-            repartitions.addItem(repartitionss.get(i), true);
+            repartitions.addItem(repartitionss.get(i), repartitionss.get(i).getWeight()>0);
             users.add(repartitionss.get(i).getUser());
         }
 
