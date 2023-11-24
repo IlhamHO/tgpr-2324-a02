@@ -64,7 +64,7 @@ public class EditTemplateController extends Controller {
     public Error isValidateTitle(String title){
         if(title == null || title.isBlank())
             return new Error("title required", Template.Fields.Title);
-        if(!Pattern.matches("[a-zA-Z !@#$%^&*)(\\s]{3,}",title))
+        if(!Pattern.matches("[a-zA-Z0-9 !@#$%^&*)(\\s]{3,}",title))
             return new Error("minimum 3 chars",Template.Fields.Title);
         if(templateAlreadyExists(title))
             return new Error("this title already exists", Template.Fields.Title);
@@ -76,8 +76,8 @@ public class EditTemplateController extends Controller {
 
         return Error.NOERROR;
     }
-    public static boolean templateAlreadyExists(String templateName){
-        var listOfAllTemplates = Template.getAll();
+    public boolean templateAlreadyExists(String templateName){
+        var listOfAllTemplates = tricount.getTemplates();
         for(int i = 0; i < listOfAllTemplates.size(); ++i){
             var existingTemp = listOfAllTemplates.get(i).getTitle();
             if(templateName.equalsIgnoreCase(existingTemp))
