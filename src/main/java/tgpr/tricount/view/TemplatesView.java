@@ -39,6 +39,7 @@ public class TemplatesView extends DialogWindow {
     private final Button btnDelete;
     private final Button btnSave;
     private final Button btnClose;
+    private boolean isModified = false;
 
     public TemplatesView(TemplatesController controller, Tricount tricount) {
         super("Tricount Repartition Templates");
@@ -131,7 +132,7 @@ public class TemplatesView extends DialogWindow {
                 lblRepartition.addTo(root);
                 templatesTable.setSelectedRow(selectedTemplateRow);
             }
-        }).addTo(panelButtons);
+        }).setEnabled(false).addTo(panelButtons);
 
         btnClose = new Button("Close", this::close).addTo(panelButtons);
 
@@ -219,9 +220,6 @@ public class TemplatesView extends DialogWindow {
 
         Template selectedTemplate = templatesTable.getSelected();
 
-        //USE BOOLEAN TO TRACK EDIT STATUS
-        boolean isModified = false;
-
         for (int i = 0; i < selectedTemplate.getTemplateItems().size(); ++i) {
             if(selectedTemplateItem.equals(selectedTemplate.getTemplateItems().get(i)))
                 weight = selectedTemplate.getTemplateItems().get(i).getWeight();
@@ -261,7 +259,11 @@ public class TemplatesView extends DialogWindow {
 
         //UPDATE THE LABEL
         if (isModified) {
+            btnSave.setEnabled(true);
             lblRepartition.setText("Repartition(modified):");
+        }else{
+            btnSave.setEnabled(false);
+            lblRepartition.setText("Repartition:");
         }
 
         //INVALIDATE THE LIST
