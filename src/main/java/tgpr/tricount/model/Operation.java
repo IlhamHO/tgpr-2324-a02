@@ -212,4 +212,9 @@ public class Operation extends Model {
         Assert.isTrue(c == 1, "Something went wrong");
     }
 
+    public static List<Operation> getOperationsForTricount(int tricountId) {
+        return queryList(Operation.class, "select * from operations where tricount=:tricountId ORDER BY created_at DESC",
+                new Params("tricountId", tricountId));
+    }
+
 }
