@@ -248,6 +248,11 @@ public class AddOperationView extends DialogWindow {
         KeyType type = keyStroke.getKeyType();
         var selected = controller.currentRepartitions.getSelectedItem();
 
+        if (type == KeyType.Character && key == Character.valueOf(' ') || type == KeyType.Enter) {
+            return false;
+        }
+
+
         if ((type == KeyType.ArrowLeft || key == Character.valueOf('-')) && selected.getWeight() > 0){
             selected.setWeight(selected.getWeight()-1);
             if (selected.getWeight()==0)

@@ -13,7 +13,10 @@ public abstract class UserValidator{
         if (mail == null || mail.isBlank())
             return new Error("Email required", User.Fields.Mail);
 
-        if (!Pattern.matches("^[A-Za-z0-9+_.-]+@[^.].*\\.[a-z]+$", mail))
+        // Expression régulière mise à jour
+        String mailRegex = "^[A-Za-z0-9+_.-]+@[A-Za-z]+(?:\\s[A-Za-z]+)*\\.[a-z]+$";
+
+        if (!Pattern.matches(mailRegex, mail))
             return new Error("Invalid email", User.Fields.Mail);
 
         return Error.NOERROR;
@@ -31,8 +34,14 @@ public abstract class UserValidator{
             return new Error("Full Name required", User.Fields.FullName);
         if(fullName.length()<3)
             return new Error("minimum 3 characters", User.Fields.FullName);
-        if(!Pattern.matches("^[\\p{L}\\s-]+$", fullName))
+        //if(!Pattern.matches("^[\\p{L}\\s-]+$", fullName))
+        if(!Pattern.matches("^[a-zA-Z0-9 !@#$%^&*)(\\s-]+$", fullName))
             return new Error("Invalid name", User.Fields.FullName);
+        if(fullName.startsWith(" "))
+            return new Error("Name shouldn't start with space!", User.Fields.FullName);
+        if(fullName.endsWith(" "))
+            return new Error("Name shouldn't end with space!", User.Fields.FullName);
+
         return Error.NOERROR;
     }
     public static Error fullNameAlreadyExist(String fullName){
@@ -45,8 +54,17 @@ public abstract class UserValidator{
     public static Error isValidIban(String iban){
         if(iban == null || iban.isBlank())
             return Error.NOERROR;
-        if(!Pattern.matches("^[A-Za-z]{2}\\d{14}$", iban))
+
+        // Expression régulière pour IBAN sans espace
+        String ibanWithoutSpaceRegex = "^[A-Za-z]{2}\\d{14}$";
+
+        // Expression régulière pour IBAN avec espaces facultatifs entre les chiffres
+        String ibanWithSpaceRegex = "^[A-Z]{2}(?:\\s?[0-9]){14}$";
+
+        if(!Pattern.matches(ibanWithoutSpaceRegex, iban) && !Pattern.matches(ibanWithSpaceRegex, iban))
+
             return new Error("Invalid Iban", User.Fields.Iban);
+
         return Error.NOERROR;
     }
     public static Error isValidPassword(String password){
