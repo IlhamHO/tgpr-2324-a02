@@ -80,7 +80,7 @@ public class EditTemplateController extends Controller {
         var listOfAllTemplates = tricount.getTemplates();
         for(int i = 0; i < listOfAllTemplates.size(); ++i){
             var existingTemp = listOfAllTemplates.get(i).getTitle();
-            if(templateName.equalsIgnoreCase(existingTemp))
+            if(templateName.equalsIgnoreCase(existingTemp) && isNew)
                 return true;
         }
         return false;
