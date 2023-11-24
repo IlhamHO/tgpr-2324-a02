@@ -60,17 +60,12 @@ public class AddOperationController extends Controller {
     public CheckBoxList<Repartition> generateRepartitions(List<Repartition> repartitions){
         CheckBoxList<Repartition> res = new CheckBoxList<>();
 
-        List<User> users = new ArrayList<>();
-        List<User> participants = currentTricount.getParticipants();
-
-
         for (int i = 0 ; i < currentUsers.getItemCount() ; ++i) {
                 Repartition repartition = new Repartition();
                 repartition.setWeight(1);
                 repartition.setUserId(currentUsers.getItem(i).getId());
                 repartition.setOperationId(currentOperation.getId());
                 res.addItem(repartition, true);
-
             }
 
         return res;

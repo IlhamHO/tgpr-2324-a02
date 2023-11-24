@@ -246,21 +246,22 @@ public class AddOperationView extends DialogWindow {
     private Boolean weightAjustByKeystroke(KeyStroke keyStroke) {
         Character key = keyStroke.getCharacter();
         KeyType type = keyStroke.getKeyType();
+        var selected = controller.currentRepartitions.getSelectedItem();
 
-       // if (key == null){
-            var selected = controller.currentRepartitions.getSelectedItem();
-            var idxSelected = repartitions.getSelectedIndex();
+        if (type == KeyType.Character && key == Character.valueOf(' ') || type == KeyType.Enter) {
+            return false;
+        }
 
-            if ((type == KeyType.ArrowLeft || key == Character.valueOf('-')) && selected.getWeight() > 0){
-                selected.setWeight(selected.getWeight()-1);
-                if (selected.getWeight()==0)
-                    repartitions.setChecked(selected,false);
-            } else if (type == KeyType.ArrowRight || key == Character.valueOf('+')) {
-                if (selected.getWeight()==0)
-                    repartitions.setChecked(selected, true);
-                selected.setWeight(selected.getWeight()+1);
-            }
-       // }
+
+        if ((type == KeyType.ArrowLeft || key == Character.valueOf('-')) && selected.getWeight() > 0){
+            selected.setWeight(selected.getWeight()-1);
+            if (selected.getWeight()==0)
+                repartitions.setChecked(selected,false);
+        } else if (type == KeyType.ArrowRight || key == Character.valueOf('+')) {
+            if (selected.getWeight()==0)
+                repartitions.setChecked(selected, true);
+            selected.setWeight(selected.getWeight()+1);
+        }
 
         validate();
         return true;
@@ -278,15 +279,16 @@ public class AddOperationView extends DialogWindow {
             curOp.setInitiatorId(paidByUsers.getSelectedItem().getId());
 
             //Save & get index automatically !
-            curOp = curOp.save();
+            curOp.save();
 
-        //Repartition saving
-        var curRep = repartitions;
-        for (int i = 0 ; i < curRep.getItemCount() ; ++i){
-            Repartition rep = curRep.getItemAt(i);
-            rep.setOperationId(curOp.getId());
-            rep.save();
-        }
+            //Repartition saving
+            var curRep = repartitions.getCheckedItems();
+            curOp.save();
+            for (int i = 0 ; i < curRep.size() ; ++i){
+                Repartition rep = curRep.get(i);
+                rep.setOperationId(curOp.getId());
+                rep.save();
+            }
 
         controller.viewTricountView.reloadData();
         controller.viewTricountView.refresh();
@@ -297,8 +299,6 @@ public class AddOperationView extends DialogWindow {
         //Faire redirection
         Template template;
         List<Repartition> repartitionsList;
-        repartitions.takeFocus();
-        addKeyboardListener(repartitions, this::weightAjustByKeystroke);
         repartitionsList = repartitions.getItems();
         template = controller.saveRepartitionAsTemplate(repartitionsList);
         if(template != null) {
@@ -311,9 +311,9 @@ public class AddOperationView extends DialogWindow {
         repartitions = new CheckBoxList<>();
         List<User> users = new ArrayList<>();
         List<User> participants = controller.currentTricount.getParticipants();
-        //System.out.println(repartitionss);
+
         for (int i = 0; i < repartitionss.size() ; ++i){
-            repartitions.addItem(repartitionss.get(i), true);
+            repartitions.addItem(repartitionss.get(i), repartitionss.get(i).getWeight()>0);
             users.add(repartitionss.get(i).getUser());
         }
 
@@ -321,10 +321,10 @@ public class AddOperationView extends DialogWindow {
         for (User participant : participants){
             if (!users.contains(participant)){
                 Repartition repartition = new Repartition();
-                repartition.setWeight(0);
+                repartition.setWeight(1);
                 repartition.setUserId(participant.getId());
                 repartition.setOperationId(controller.currentOperation.getId());
-                repartitions.addItem(repartition, false);
+                repartitions.addItem(repartition, true);
                 i++;
             }
         }
@@ -341,7 +341,6 @@ public class AddOperationView extends DialogWindow {
             repartition.setUserId(templateItem.getUserId());
             repartitionss.add(repartition);
         }
-        //System.out.println(repartitions.getPosition() + " - " + repartitions.getGlobalPosition() + " - " + repartitions.getSize());
 
         TerminalPosition terminalPosition = repartitions.getPosition();
         TerminalSize size = repartitions.getSize();
@@ -351,6 +350,6 @@ public class AddOperationView extends DialogWindow {
         repartitions.setPosition(terminalPosition);
         repartitions.setSize(size);
         repartitions.addTo(grid);
-        //System.out.println(repartitions.getPosition() + " - " + repartitions.getGlobalPosition() + " - " + repartitions.getSize());
+
     }
 }
