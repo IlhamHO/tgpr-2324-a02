@@ -22,11 +22,7 @@
        a changé d'emplacement (raison possible...)
    4. (15/apply_template): Une fois un template appliqué, les répartitions ne sont plus accessibles de façon normale ;
       et utiliser les flèches gauche droite sur une répartition change la répartition du dessus.
-   5. (17/add_template): Quand on finit d'indiquer par des chiffres, le message d'erreur est erroné 
-       (3 chars minimum)
-   6. (17/add_template): Impossible de créer un template qui porterait le même nom que le template d'un autre tricount.
-   7. (18/edit_template): Note immédiatement une erreur lors d'une tentative de renommage.
-
+   
 
 ### Liste des fonctionnalités supplémentaires
 
