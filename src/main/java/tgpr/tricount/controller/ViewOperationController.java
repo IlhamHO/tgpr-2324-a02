@@ -12,6 +12,7 @@ import tgpr.tricount.view.ViewTricountView;
 
 
 import java.text.DecimalFormat;
+import java.time.format.DateTimeFormatter;
 import java.util.Comparator;
 import java.util.List;
 import java.util.ArrayList;
@@ -166,7 +167,9 @@ public class ViewOperationController extends Controller {
         view.labelTitle.setText(operation.getTitle());
         view.labelAmount.setText(df.format(operation.getAmount()));
 
-        view.labelDate.setText(operation.getOperationDate().toString());
+
+
+        view.labelDate.setText(operation.getOperationDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")).toString());
         view.labelPaidBy.setText(operation.getInitiator().getFullName());
 
         List<Repartition> repartitions = getRepartitionx();
