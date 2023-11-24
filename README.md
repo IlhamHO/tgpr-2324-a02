@@ -18,21 +18,15 @@
     en arrière.
    2. (11/view_operation): Boutons up&down : la mise à jour de la visibilité des boutons n'est pas immédiate après l'appel
       de up ou down, il faut appuyer à nouveau dessus pour qu'ils se désactivent.
-   3. (12/add_operation): Quand on fait "barre espace" sur une répartition, ça la désactive sans la remettre à zéro 
-       par la même occasion.
-   4. (15/apply_template): Lorsqu'on applique un template, la fenêtre change légèrement et le errorLabel de "at least one" 
+   3. (15/apply_template): Lorsqu'on applique un template, la fenêtre change légèrement et le errorLabel de "at least one" 
        a changé d'emplacement (raison possible...)
-   5. (15/apply_template): Une fois un template appliqué, les répartitions ne sont plus accessibles de façon normale ;
+   4. (15/apply_template): Une fois un template appliqué, les répartitions ne sont plus accessibles de façon normale ;
       et utiliser les flèches gauche droite sur une répartition change la répartition du dessus.
-   6. (17/add_template): Quand on finit d'indiquer par des chiffres, le message d'erreur est erroné 
+   5. (17/add_template): Quand on finit d'indiquer par des chiffres, le message d'erreur est erroné 
        (3 chars minimum)
-   7. (17/add_template): Impossible de créer un template qui porterait le même nom que le template d'un autre tricount.
-   8. (18/edit_template): Quand on finit d'indiquer par des chiffres, le message d'erreur est erroné
-      (3 chars minimum).
-   9. (18/edit_template): Note immédiatement une erreur lors d'une tentative de renommage.
-   10. (18/edit_template): Impossible de créer un template qui porterait le même nom que le template d'un autre tricount.
-   11. (22/edit_profile): Il est possible de mettre des espaces dans le nom de domaine (par exemple test@E  P  F  C.eu).
-   12. (22/edit_profile): Il est possible d'introduire "  A" (espace/espace/A) en full name.
+   6. (17/add_template): Impossible de créer un template qui porterait le même nom que le template d'un autre tricount.
+   7. (18/edit_template): Note immédiatement une erreur lors d'une tentative de renommage.
+
 
 ### Liste des fonctionnalités supplémentaires
 
